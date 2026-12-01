@@ -367,11 +367,18 @@ describe('OrderComponent rendered timeline', () => {
     expect(root.querySelector('app-order-information')).toBeNull();
     expect(root.querySelector('.shipment-tracking a')).toBeNull();
 
-    order.update((value) => ({ ...value!, trackingNumber: '99.12.123456.12345678' }));
+    order.update((value) => ({
+      ...value!,
+      trackingNumber: '99.12.123456.12345678',
+    }));
     fixture.detectChanges();
     const link = root.querySelector<HTMLAnchorElement>('.shipment-tracking a');
-    expect(link?.closest('.payment-summary')).toBe(root.querySelector('.payment-summary'));
-    expect(link?.textContent).toContain('Segui la spedizione sulla Posta Svizzera');
+    expect(link?.closest('.payment-summary')).toBe(
+      root.querySelector('.payment-summary'),
+    );
+    expect(link?.textContent).toContain(
+      'Segui la spedizione sulla Posta Svizzera',
+    );
     expect(link?.target).toBe('_blank');
     expect(link?.rel).toBe('noopener noreferrer');
     expect(link?.href).toBe(

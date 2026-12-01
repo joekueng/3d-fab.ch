@@ -590,17 +590,24 @@
                 name="trackingNumber"
                 [compact]="true"
                 [label]="'ADMIN_ORDERS.TRACKING_NUMBER' | translate"
-                [error]="trackingNumberError ? (trackingNumberError | translate) : null"
+                [error]="
+                  trackingNumberError ? (trackingNumberError | translate) : null
+                "
                 [maxLength]="64"
                 [spellcheck]="false"
                 [disabled]="detailLoading || savingTrackingNumber"
                 [ngModel]="trackingNumberDraft"
-                (ngModelChange)="trackingNumberDraft = $event; trackingNumberError = null"
+                (ngModelChange)="
+                  trackingNumberDraft = $event; trackingNumberError = null
+                "
               ></app-input>
               <app-button
                 type="submit"
                 [loading]="savingTrackingNumber"
-                [disabled]="detailLoading || trackingNumberDraft.trim() === savedTrackingNumber"
+                [disabled]="
+                  detailLoading ||
+                  trackingNumberDraft.trim() === savedTrackingNumber
+                "
               >
                 {{ "ADMIN_ORDERS.SAVE_TRACKING_NUMBER" | translate }}
               </app-button>

@@ -394,7 +394,9 @@ export class AdminDashboardComponent implements OnInit {
   updateTrackingNumber(): void {
     const orderId = this.selectedOrder?.id;
     if (
-      !orderId || this.detailLoading || this.savingTrackingNumber ||
+      !orderId ||
+      this.detailLoading ||
+      this.savingTrackingNumber ||
       this.trackingNumberDraft.trim() === this.savedTrackingNumber
     ) {
       return;

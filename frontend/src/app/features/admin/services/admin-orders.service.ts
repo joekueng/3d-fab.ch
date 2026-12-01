@@ -190,7 +190,10 @@ export class AdminOrdersService {
     );
   }
 
-  updateTrackingNumber(orderId: string, trackingNumber: string): Observable<AdminOrder> {
+  updateTrackingNumber(
+    orderId: string,
+    trackingNumber: string,
+  ): Observable<AdminOrder> {
     return this.http.patch<AdminOrder>(
       `${this.baseUrl}/${orderId}/tracking`,
       { trackingNumber },

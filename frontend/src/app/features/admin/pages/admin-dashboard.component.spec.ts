@@ -119,7 +119,10 @@ describe('Admin orders responsive layout', () => {
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('de', deTranslations);
     translate.use('de');
-    const update = spyOn(TestBed.inject(AdminOrdersService), 'updateTrackingNumber').and.callThrough();
+    const update = spyOn(
+      TestBed.inject(AdminOrdersService),
+      'updateTrackingNumber',
+    ).and.callThrough();
     fixture.componentInstance.openDetails(order.id, false);
     fixture.componentInstance.mobileDetailOpen = true;
     fixture.detectChanges();
@@ -128,8 +131,12 @@ describe('Admin orders responsive layout', () => {
     const input = element('input#order-tracking-number') as HTMLInputElement;
     const panel = input.closest('details')!;
     panel.open = true;
-    expect(panel.querySelector('summary')?.textContent).toContain('Zahlung und Dokumente');
-    const save = panel.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    expect(panel.querySelector('summary')?.textContent).toContain(
+      'Zahlung und Dokumente',
+    );
+    const save = panel.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    )!;
 
     for (const value of ['99.12.123456.12345678', '']) {
       input.value = value;
@@ -149,20 +156,25 @@ describe('Admin orders responsive layout', () => {
 
   it('keeps the tracking number for retry and distinguishes validation from a server failure', () => {
     let status = 500;
-    spyOn(TestBed.inject(AdminOrdersService), 'updateTrackingNumber').and.callFake(
-      () => throwError(() => new HttpErrorResponse({ status })),
-    );
+    spyOn(
+      TestBed.inject(AdminOrdersService),
+      'updateTrackingNumber',
+    ).and.callFake(() => throwError(() => new HttpErrorResponse({ status })));
     const component = fixture.componentInstance;
     component.openDetails(order.id, false);
     component.trackingNumberDraft = '99.12.123456.12345678';
 
     component.updateTrackingNumber();
-    expect(component.trackingNumberError).toBe('ADMIN_ORDERS.TRACKING_SAVE_ERROR');
+    expect(component.trackingNumberError).toBe(
+      'ADMIN_ORDERS.TRACKING_SAVE_ERROR',
+    );
     expect(component.trackingNumberDraft).toBe('99.12.123456.12345678');
 
     status = 400;
     component.updateTrackingNumber();
-    expect(component.trackingNumberError).toBe('ADMIN_ORDERS.TRACKING_INVALID_NUMBER');
+    expect(component.trackingNumberError).toBe(
+      'ADMIN_ORDERS.TRACKING_INVALID_NUMBER',
+    );
   });
 
   it('shows an asynchronous model response without another click', async () => {

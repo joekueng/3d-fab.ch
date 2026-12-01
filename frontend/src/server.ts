@@ -83,7 +83,12 @@ app.get('/{*path}', (req, res, next) => {
 });
 
 app.get(
-  ['/co/:orderId', '/order/:orderId', '/:lang/co/:orderId', '/:lang/order/:orderId'],
+  [
+    '/co/:orderId',
+    '/order/:orderId',
+    '/:lang/co/:orderId',
+    '/:lang/order/:orderId',
+  ],
   (_req, res, next) => {
     res.setHeader('Cache-Control', 'private, no-store');
     next();

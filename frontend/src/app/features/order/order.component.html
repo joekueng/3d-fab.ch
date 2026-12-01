@@ -184,7 +184,9 @@
         <app-card *ngIf="shippingTrackingUrl() as trackingUrl">
           <div class="shipment-tracking">
             <dl>
-              <dt class="summary-label">{{ "TRACKING.SHIPMENT_NUMBER" | translate }}</dt>
+              <dt class="summary-label">
+                {{ "TRACKING.SHIPMENT_NUMBER" | translate }}
+              </dt>
               <dd>{{ o.trackingNumber }}</dd>
             </dl>
             <a
