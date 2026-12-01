@@ -1,8 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Component, input } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { StlViewerComponent } from '../../../shared/components/stl-viewer/stl-viewer.component';
-import { provideTranslateService } from '@ngx-translate/core';
-import { of, Subject } from 'rxjs';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { of, Subject, throwError } from 'rxjs';
 import { AdminDashboardComponent } from './admin-dashboard.component';
 import { LanguageService } from '../../../core/services/language.service';
 import {
@@ -10,6 +11,7 @@ import {
   AdminOrdersService,
   ReviewRequestPreview,
 } from '../services/admin-orders.service';
+import deTranslations from '../../../../assets/i18n/de.json';
 
 @Component({ selector: 'app-stl-viewer', template: '' })
 class StlViewerStubComponent {
@@ -63,6 +65,8 @@ describe('Admin orders responsive layout', () => {
             listOrders: () =>
               of({ items: [order], page: 0, size: 25, totalElements: 51 }),
             getOrder: () => of(order),
+            updateTrackingNumber: (_id: string, trackingNumber: string) =>
+              of({ ...order, trackingNumber }),
             getStatistics: () => of(null),
             getUnreadInformation: () => of([]),
             previewReviewRequest: () => of(null),
@@ -109,6 +113,69 @@ describe('Admin orders responsive layout', () => {
       frame.contentWindow!.requestAnimationFrame(() => resolve()),
     );
   }
+
+  it('saves and clears the tracking number under payment and documents on mobile', async () => {
+    frame.style.width = '390px';
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('de', deTranslations);
+    translate.use('de');
+    const update = spyOn(
+      TestBed.inject(AdminOrdersService),
+      'updateTrackingNumber',
+    ).and.callThrough();
+    fixture.componentInstance.openDetails(order.id, false);
+    fixture.componentInstance.mobileDetailOpen = true;
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const input = element('input#order-tracking-number') as HTMLInputElement;
+    const panel = input.closest('details')!;
+    panel.open = true;
+    expect(panel.querySelector('summary')?.textContent).toContain(
+      'Zahlung und Dokumente',
+    );
+    const save = panel.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    )!;
+
+    for (const value of ['99.12.123456.12345678', '']) {
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.trackingNumberDraft).toBe(value);
+      expect(save.disabled).toBeFalse();
+      save.click();
+      fixture.detectChanges();
+      expect(update).toHaveBeenCalledWith(order.id, value);
+    }
+    await waitForFrameLayout();
+    expect(panel.scrollWidth).toBeLessThanOrEqual(panel.clientWidth + 1);
+  });
+
+  it('keeps the tracking number for retry and distinguishes validation from a server failure', () => {
+    let status = 500;
+    spyOn(
+      TestBed.inject(AdminOrdersService),
+      'updateTrackingNumber',
+    ).and.callFake(() => throwError(() => new HttpErrorResponse({ status })));
+    const component = fixture.componentInstance;
+    component.openDetails(order.id, false);
+    component.trackingNumberDraft = '99.12.123456.12345678';
+
+    component.updateTrackingNumber();
+    expect(component.trackingNumberError).toBe(
+      'ADMIN_ORDERS.TRACKING_SAVE_ERROR',
+    );
+    expect(component.trackingNumberDraft).toBe('99.12.123456.12345678');
+
+    status = 400;
+    component.updateTrackingNumber();
+    expect(component.trackingNumberError).toBe(
+      'ADMIN_ORDERS.TRACKING_INVALID_NUMBER',
+    );
+  });
 
   it('shows an asynchronous model response without another click', async () => {
     fixture.autoDetectChanges();
@@ -332,6 +399,22 @@ describe('Admin orders responsive layout', () => {
     expect(list.right).toBeLessThan(detail.left);
     expect(list.top).toBe(detail.top);
     expect(detail.right).toBeLessThanOrEqual(1100);
+  });
+
+  it('keeps order actions in the page scroll on desktop and mobile', async () => {
+    fixture.componentInstance.openDetails(order.id, false);
+    fixture.componentInstance.mobileDetailOpen = true;
+    fixture.detectChanges();
+
+    const actions = element('.print-actions');
+    for (const width of [1440, 390]) {
+      frame.style.width = `${width}px`;
+      await waitForFrameLayout();
+      expect(actions.getBoundingClientRect().height).toBeGreaterThan(0);
+      expect(frame.contentWindow!.getComputedStyle(actions).position).toBe(
+        'static',
+      );
+    }
   });
 
   it('copies the shipping address next to print details while customer details stay closed', async () => {

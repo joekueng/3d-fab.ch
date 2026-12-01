@@ -258,7 +258,7 @@ describe('OrderComponent rendered timeline', () => {
         { provide: Router, useValue: {} },
         {
           provide: OrderInformationService,
-          useValue: { resumeOrder: () => Promise.resolve() },
+          useValue: {},
         },
         {
           provide: QuoteEstimatorService,
@@ -282,6 +282,7 @@ describe('OrderComponent rendered timeline', () => {
         STEP_PAID: 'Pagato',
         STEP_PRODUCTION: 'In produzione',
         STEP_SHIPPED: 'Spedito',
+        FOLLOW_SWISS_POST: 'Segui la spedizione sulla Posta Svizzera',
         PAID_DESCRIPTION: 'Pagamento confermato. In attesa di produzione.',
         STATUS_CANCELLED: 'Ordine annullato',
       },
@@ -353,4 +354,42 @@ describe('OrderComponent rendered timeline', () => {
     expect(root.textContent).toContain('Ordine annullato');
     fixture.destroy();
   }));
+
+  it('hides instructions after shipping and shows the postal link only while shipped', () => {
+    const fixture = TestBed.createComponent(OrderComponent);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    expect(root.querySelector('app-order-information')).not.toBeNull();
+
+    const order = fixture.componentInstance.order;
+    order.set({ id: 'fixture', status: 'SHIPPED' });
+    fixture.detectChanges();
+    expect(root.querySelector('app-order-information')).toBeNull();
+    expect(root.querySelector('.shipment-tracking a')).toBeNull();
+
+    order.update((value) => ({
+      ...value!,
+      trackingNumber: '99.12.123456.12345678',
+    }));
+    fixture.detectChanges();
+    const link = root.querySelector<HTMLAnchorElement>('.shipment-tracking a');
+    expect(link?.closest('.payment-summary')).toBe(
+      root.querySelector('.payment-summary'),
+    );
+    expect(link?.textContent).toContain(
+      'Segui la spedizione sulla Posta Svizzera',
+    );
+    expect(link?.target).toBe('_blank');
+    expect(link?.rel).toBe('noopener noreferrer');
+    expect(link?.href).toBe(
+      'https://www.post.ch/swisspost-tracking?formattedParcelCodes=99.12.123456.12345678&lang=it',
+    );
+
+    order.update((value) => ({ ...value!, status: 'COMPLETED' }));
+    fixture.detectChanges();
+    expect(root.querySelector('app-order-information')).toBeNull();
+    expect(root.querySelector('.shipment-tracking a')).toBeNull();
+    expect(root.textContent).not.toContain('99.12.123456.12345678');
+    fixture.destroy();
+  });
 });

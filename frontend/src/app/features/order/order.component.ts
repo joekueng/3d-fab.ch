@@ -14,6 +14,7 @@ import {
   HostListener,
   DestroyRef,
   PLATFORM_ID,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -36,6 +37,7 @@ import {
   PriceBreakdownRow,
 } from '../../shared/components/price-breakdown/price-breakdown.component';
 import { downloadBlobInBrowser } from '../../core/utils/browser-download';
+import { normalizeSupportedLanguage } from '../../core/i18n/language-resolution';
 
 interface PublicOrderItem {
   clientModelKey?: string;
@@ -92,6 +94,7 @@ interface PublicOrder {
   id: string;
   orderNumber?: string;
   status?: string;
+  trackingNumber?: string;
   paymentStatus?: string;
   paymentMethod?: string;
   subtotalChf?: number;
@@ -157,6 +160,20 @@ export class OrderComponent implements OnInit, OnDestroy {
   orderId: string | null = null;
   selectedPaymentMethod: 'twint' | 'bill' | null = 'twint';
   order = signal<PublicOrder | null>(null);
+  readonly isShippedOrCompleted = computed(() => {
+    const status = this.order()?.status;
+    return status === 'SHIPPED' || status === 'COMPLETED';
+  });
+  readonly shippingTrackingUrl = computed(() => {
+    const order = this.order();
+    if (order?.status !== 'SHIPPED' || !order.trackingNumber) return null;
+
+    const params = new URLSearchParams({
+      formattedParcelCodes: order.trackingNumber,
+      lang: normalizeSupportedLanguage(this.translate.currentLang()) ?? 'it',
+    });
+    return `https://www.post.ch/swisspost-tracking?${params}`;
+  });
   loading = signal(true);
   error = signal<string | null>(null);
   twintOpenUrl = signal<string | null>(null);
@@ -178,20 +195,8 @@ export class OrderComponent implements OnInit, OnDestroy {
           replaceUrl: true,
         });
       }
-      if (this.isBrowser) {
-        void this.informationService
-          .resumeOrder(this.orderId)
-          .catch(() => undefined)
-          .finally(() => {
-            if (!this.destroyed) {
-              this.loadOrder();
-              this.loadTwintPayment();
-            }
-          });
-      } else {
-        this.loadOrder();
-        this.loadTwintPayment();
-      }
+      this.loadOrder();
+      this.loadTwintPayment();
     } else {
       this.error.set('ORDER.ERR_ID_NOT_FOUND');
       this.loading.set(false);

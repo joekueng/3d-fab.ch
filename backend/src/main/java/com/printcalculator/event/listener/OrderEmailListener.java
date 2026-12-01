@@ -574,7 +574,7 @@ public class OrderEmailListener {
                 templateData.put("greetingText", "Hi " + templateData.get("customerName") + ",");
                 templateData.put("introText", "Good news: your package has left our workshop and is on its way.");
                 templateData.put("statusText", "Current status: Shipped.");
-                templateData.put("orderDetailsCtaText", "View order status");
+                templateData.put("orderDetailsCtaText", "Check your order status and, if available, track your shipment");
                 templateData.put("supportText", "If you need assistance, reply to this email.");
                 templateData.put("footerText", "Automated message from 3D-Fab.");
                 templateData.put("labelOrderNumber", "Order number");
@@ -587,7 +587,7 @@ public class OrderEmailListener {
                 templateData.put("greetingText", "Hallo " + templateData.get("customerName") + ",");
                 templateData.put("introText", "Gute Nachricht: Ihr Paket hat unsere Werkstatt verlassen und ist unterwegs.");
                 templateData.put("statusText", "Aktueller Status: Versandt.");
-                templateData.put("orderDetailsCtaText", "Bestellstatus ansehen");
+                templateData.put("orderDetailsCtaText", "Verfolgen Sie den Status Ihrer Bestellung und, falls verfügbar, Ihrer Sendung");
                 templateData.put("supportText", "Wenn Sie Hilfe benoetigen, antworten Sie auf diese E-Mail.");
                 templateData.put("footerText", "Automatische Nachricht von 3D-Fab.");
                 templateData.put("labelOrderNumber", "Bestellnummer");
@@ -600,7 +600,7 @@ public class OrderEmailListener {
                 templateData.put("greetingText", "Bonjour " + templateData.get("customerName") + ",");
                 templateData.put("introText", "Bonne nouvelle: votre colis a quitte notre atelier et est en route.");
                 templateData.put("statusText", "Statut actuel: Expediee.");
-                templateData.put("orderDetailsCtaText", "Voir le statut de la commande");
+                templateData.put("orderDetailsCtaText", "Suivez l’état de votre commande et, si le suivi est disponible, celui de votre colis");
                 templateData.put("supportText", "Si vous avez besoin d'aide, repondez a cet email.");
                 templateData.put("footerText", "Message automatique de 3D-Fab.");
                 templateData.put("labelOrderNumber", "Numero de commande");
@@ -613,7 +613,7 @@ public class OrderEmailListener {
                 templateData.put("greetingText", "Ciao " + templateData.get("customerName") + ",");
                 templateData.put("introText", "Buone notizie: il tuo pacco e' partito dal nostro laboratorio ed e' in viaggio.");
                 templateData.put("statusText", "Stato attuale: spedito.");
-                templateData.put("orderDetailsCtaText", "Visualizza stato ordine");
+                templateData.put("orderDetailsCtaText", "Segui lo stato del tuo ordine e, se disponibile, il tracciamento della spedizione");
                 templateData.put("supportText", "Se hai bisogno di assistenza, rispondi a questa email.");
                 templateData.put("footerText", "Messaggio automatico di 3D-Fab.");
                 templateData.put("labelOrderNumber", "Numero ordine");

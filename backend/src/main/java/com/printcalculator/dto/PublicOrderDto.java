@@ -1,5 +1,7 @@
 package com.printcalculator.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
@@ -28,6 +30,7 @@ public class PublicOrderDto {
     private String currency;
     private BigDecimal setupCostChf;
     private BigDecimal shippingCostChf;
+    private String trackingNumber;
     private BigDecimal discountChf;
     private BigDecimal subtotalChf;
     private Boolean isCadOrder;
@@ -72,6 +75,10 @@ public class PublicOrderDto {
 
     public BigDecimal getShippingCostChf() { return shippingCostChf; }
     public void setShippingCostChf(BigDecimal shippingCostChf) { this.shippingCostChf = shippingCostChf; }
+
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public String getTrackingNumber() { return trackingNumber; }
+    public void setTrackingNumber(String trackingNumber) { this.trackingNumber = trackingNumber; }
 
     public BigDecimal getDiscountChf() { return discountChf; }
     public void setDiscountChf(BigDecimal discountChf) { this.discountChf = discountChf; }

@@ -2,6 +2,7 @@ import { AppDialogComponent } from '../../../shared/components/app-dialog/app-di
 import { OrderInformationComponent } from '../../order-information/order-information.component';
 import { InformationModel } from '../../order-information/order-information.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   ChangeDetectorRef,
   Component,
@@ -85,6 +86,10 @@ export class AdminDashboardComponent implements OnInit {
   detailLoading = false;
   shippingAddressCopyStatus: 'copied' | 'failed' | 'missing' | null = null;
   confirmingPayment = false;
+  trackingNumberDraft = '';
+  savedTrackingNumber = '';
+  savingTrackingNumber = false;
+  trackingNumberError: string | null = null;
   updatingStatus = false;
   uploadingCadFiles = false;
   errorMessage: string | null = null;
@@ -309,6 +314,9 @@ export class AdminDashboardComponent implements OnInit {
       this.selectedOrder = summaryOrder;
       this.selectedStatus = summaryOrder.status;
       this.selectedPaymentMethod = summaryOrder.paymentMethod || 'OTHER';
+      this.trackingNumberDraft = '';
+      this.savedTrackingNumber = '';
+      this.trackingNumberError = null;
     }
     if (revealOnMobile && this.isMobileViewport()) {
       this.listScrollPosition = window.scrollY;
@@ -329,6 +337,9 @@ export class AdminDashboardComponent implements OnInit {
           this.selectedOrder = order;
           this.selectedStatus = order.status;
           this.selectedPaymentMethod = order.paymentMethod || 'OTHER';
+          this.savedTrackingNumber = order.trackingNumber ?? '';
+          this.trackingNumberDraft = this.savedTrackingNumber;
+          this.trackingNumberError = null;
           this.detailLoading = false;
           this.changeDetector.markForCheck();
         },
@@ -376,6 +387,44 @@ export class AdminDashboardComponent implements OnInit {
         error: () => {
           this.confirmingPayment = false;
           this.errorMessage = 'Aggiornamento metodo pagamento non riuscito.';
+        },
+      });
+  }
+
+  updateTrackingNumber(): void {
+    const orderId = this.selectedOrder?.id;
+    if (
+      !orderId ||
+      this.detailLoading ||
+      this.savingTrackingNumber ||
+      this.trackingNumberDraft.trim() === this.savedTrackingNumber
+    ) {
+      return;
+    }
+
+    this.trackingNumberError = null;
+    this.savingTrackingNumber = true;
+    this.adminOrdersService
+      .updateTrackingNumber(orderId, this.trackingNumberDraft)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (updatedOrder) => {
+          this.savingTrackingNumber = false;
+          if (this.selectedOrder?.id === orderId) {
+            this.savedTrackingNumber = updatedOrder.trackingNumber ?? '';
+            this.trackingNumberDraft = this.savedTrackingNumber;
+          }
+          this.changeDetector.markForCheck();
+        },
+        error: (error: unknown) => {
+          this.savingTrackingNumber = false;
+          if (this.selectedOrder?.id === orderId) {
+            this.trackingNumberError =
+              error instanceof HttpErrorResponse && error.status === 400
+                ? 'ADMIN_ORDERS.TRACKING_INVALID_NUMBER'
+                : 'ADMIN_ORDERS.TRACKING_SAVE_ERROR';
+          }
+          this.changeDetector.markForCheck();
         },
       });
   }

@@ -11,15 +11,21 @@ import com.printcalculator.service.email.EmailSendResult;
 import com.printcalculator.service.payment.InvoicePdfRenderingService;
 import com.printcalculator.service.payment.QrBillService;
 import com.printcalculator.service.email.EmailNotificationService;
+import org.jsoup.Jsoup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.thymeleaf.context.Context;
+import org.thymeleaf.spring6.SpringTemplateEngine;
+import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import java.nio.charset.StandardCharsets;
 import java.math.BigDecimal;
@@ -97,8 +103,34 @@ class OrderEmailListenerTest {
         ReflectionTestUtils.setField(orderEmailListener, "adminMailAddress", "admin@printcalculator.local");
         ReflectionTestUtils.setField(orderEmailListener, "frontendBaseUrl", "https://3d-fab.ch");
 
-        when(invoicePdfRenderingService.generateDocumentPdf(eq(order), anyList(), eq(true), eq(qrBillService), isNull()))
+        lenient().when(invoicePdfRenderingService.generateDocumentPdf(eq(order), anyList(), eq(true), eq(qrBillService), isNull()))
                 .thenReturn("PDF".getBytes(StandardCharsets.UTF_8));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"en, track your shipment", "de, falls verfügbar", "fr, si le suivi est disponible", "it, il tracciamento della spedizione"})
+    void shippedEmailRendersTrackingCopyWithCustomerOrderLink(String language, String trackingCopy) {
+        order.setPreferredLanguage(language);
+        order.setTrackingNumber("99.12.123456.12345678");
+        orderEmailListener.sendOrderShippedEmail(order, EmailAuditService.ORIGIN_SYSTEM, null);
+
+        verify(emailNotificationService).sendEmail(eq("john.doe@test.com"), anyString(), eq("order-shipped"),
+                templateDataCaptor.capture());
+        var resolver = new ClassLoaderTemplateResolver();
+        resolver.setPrefix("templates/");
+        resolver.setSuffix(".html");
+        resolver.setCharacterEncoding("UTF-8");
+        var engine = new SpringTemplateEngine();
+        engine.setTemplateResolver(resolver);
+        var context = new Context();
+        context.setVariables(templateDataCaptor.getValue());
+        context.setVariable("logoUrl", "https://3d-fab.ch/assets/images/SVG/logo-giallo-spesso.svg");
+        var content = Jsoup.parse(engine.process("email/order-shipped", context)).selectFirst(".content");
+
+        assertNotNull(content);
+        assertTrue(content.text().contains(trackingCopy));
+        assertEquals("https://3d-fab.ch/" + language + "/co/" + order.getId(), content.selectFirst("a").attr("href"));
+        assertEquals(1, content.select("a").size());
     }
 
     @Test

@@ -60,7 +60,23 @@ class OrderInformationServiceTest {
     private Order order(InformationDto.Credential credential) throws IOException {
         QuoteSession session = new QuoteSession(); session.setInformationDraftId(credential.id());
         Order order = new Order(); order.setId(UUID.randomUUID()); order.setSourceQuoteSession(session);
+        when(orders.findLockedById(order.getId())).thenReturn(Optional.of(order));
         service.snapshot(new OrderCreatedEvent(this, order)); return order;
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"SHIPPED", "COMPLETED"})
+    void rejectsNewCustomerInstructionsAfterShipping(String status) throws Exception {
+        var order = order(service.create());
+        service.append(order.getId(), order.getInformationToken(), entry("Original"), List.of());
+        order.setStatus(status);
+
+        var error = assertThrows(ResponseStatusException.class, () -> service.append(
+                order.getId(), order.getInformationToken(), entry("Too late"), List.of(pdf())));
+
+        assertEquals(409, error.getStatusCode().value());
+        assertEquals(1, service.getOrder(order.getId(), null, true).entries().size());
+        verify(antivirus, never()).scanRequired(any());
     }
     @Test void recoversStoredNotesAndDiskFilesFromTheSessionAssociation() throws Exception {
         var credential = service.create();

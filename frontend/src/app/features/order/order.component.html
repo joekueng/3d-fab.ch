@@ -55,7 +55,7 @@
 
     <div
       class="payment-layout ui-two-column-layout"
-      [class.payment-layout--summary-only]="o.status !== 'PENDING_PAYMENT'"
+      [class.payment-layout--instructions-hidden]="isShippedOrCompleted()"
     >
       <div class="payment-main" *ngIf="o.status === 'PENDING_PAYMENT'">
         <app-card class="mb-6">
@@ -175,11 +175,30 @@
       </div>
 
       <app-order-information
+        *ngIf="!isShippedOrCompleted()"
         class="order-information"
         [orderId]="o.id"
         [models]="informationModels"
       />
       <div class="payment-summary">
+        <app-card *ngIf="shippingTrackingUrl() as trackingUrl">
+          <div class="shipment-tracking">
+            <dl>
+              <dt class="summary-label">
+                {{ "TRACKING.SHIPMENT_NUMBER" | translate }}
+              </dt>
+              <dd>{{ o.trackingNumber }}</dd>
+            </dl>
+            <a
+              class="ui-button ui-button--outline"
+              [href]="trackingUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ "TRACKING.FOLLOW_SWISS_POST" | translate }}
+            </a>
+          </div>
+        </app-card>
         <app-card class="sticky-card">
           <div class="ui-card-header">
             <h3 class="ui-card-title">

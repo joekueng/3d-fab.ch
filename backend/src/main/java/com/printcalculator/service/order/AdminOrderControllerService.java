@@ -14,6 +14,7 @@ import com.printcalculator.entity.Payment;
 import com.printcalculator.entity.QuoteLineItem;
 import com.printcalculator.entity.QuoteSession;
 import com.printcalculator.event.OrderShippedEvent;
+import com.printcalculator.event.OrderTrackingChangedEvent;
 import com.printcalculator.event.listener.OrderEmailListener;
 import com.printcalculator.repository.EmailLogRepository;
 import com.printcalculator.repository.OrderItemRepository;
@@ -52,6 +53,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
@@ -200,6 +202,21 @@ public class AdminOrderControllerService {
     }
 
     @Transactional
+    public OrderDto updateTrackingNumber(UUID orderId, String trackingNumber) {
+        Order order = orderRepo.findLockedById(orderId)
+                .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Order not found"));
+        String normalized = trackingNumber.replace(" ", "").toUpperCase(Locale.ROOT);
+        String updatedNumber = normalized.isEmpty() ? null : normalized;
+        if (!Objects.equals(order.getTrackingNumber(), updatedNumber)) {
+            order.setTrackingNumber(updatedNumber);
+            if (order.isShipped()) {
+                eventPublisher.publishEvent(new OrderTrackingChangedEvent(orderId));
+            }
+        }
+        return toOrderDto(order, true);
+    }
+
+    @Transactional
     public OrderDto resendEmail(UUID orderId, UUID emailLogId) {
         Order order = getOrderOrThrow(orderId);
         EmailLog emailLog = emailLogRepo.findById(emailLogId)
@@ -334,6 +351,9 @@ public class AdminOrderControllerService {
         dto.setCurrency(order.getCurrency());
         dto.setSetupCostChf(order.getSetupCostChf());
         dto.setShippingCostChf(order.getShippingCostChf());
+        if (includeEmailLogs) {
+            dto.setTrackingNumber(order.getTrackingNumber());
+        }
         dto.setDiscountChf(order.getDiscountChf());
         dto.setSubtotalChf(order.getSubtotalChf());
         dto.setIsCadOrder(order.getIsCadOrder());

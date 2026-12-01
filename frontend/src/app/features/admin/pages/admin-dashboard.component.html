@@ -583,6 +583,36 @@
               </app-button>
             </div>
           </div>
+          <form class="actions-block" (ngSubmit)="updateTrackingNumber()">
+            <div class="status-editor">
+              <app-input
+                [id]="'order-tracking-number'"
+                name="trackingNumber"
+                [compact]="true"
+                [label]="'ADMIN_ORDERS.TRACKING_NUMBER' | translate"
+                [error]="
+                  trackingNumberError ? (trackingNumberError | translate) : null
+                "
+                [maxLength]="64"
+                [spellcheck]="false"
+                [disabled]="detailLoading || savingTrackingNumber"
+                [ngModel]="trackingNumberDraft"
+                (ngModelChange)="
+                  trackingNumberDraft = $event; trackingNumberError = null
+                "
+              ></app-input>
+              <app-button
+                type="submit"
+                [loading]="savingTrackingNumber"
+                [disabled]="
+                  detailLoading ||
+                  trackingNumberDraft.trim() === savedTrackingNumber
+                "
+              >
+                {{ "ADMIN_ORDERS.SAVE_TRACKING_NUMBER" | translate }}
+              </app-button>
+            </div>
+          </form>
           <div class="doc-actions">
             <app-button
               type="button"
