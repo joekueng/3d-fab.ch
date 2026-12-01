@@ -655,34 +655,6 @@ export class OrderComponent implements OnInit, OnDestroy {
     });
   }
 
-  orderKind(order: PublicOrder | null): 'SHOP' | 'CALCULATOR' | 'MIXED' {
-    const items = order?.items ?? [];
-    const hasShop = items.some((item) => this.isShopItem(item));
-    const hasPrint = items.some((item) => !this.isShopItem(item));
-
-    if (hasShop && hasPrint) {
-      return 'MIXED';
-    }
-    if (hasShop) {
-      return 'SHOP';
-    }
-    return 'CALCULATOR';
-  }
-
-  orderKindLabel(order: PublicOrder | null): string {
-    if (order?.serviceLines?.length && !order.items?.length) {
-      return this.translate.instant('CAD_ORGANIZATION.SERVICES');
-    }
-    switch (this.orderKind(order)) {
-      case 'SHOP':
-        return this.translate.instant('ORDER.TYPE_SHOP');
-      case 'MIXED':
-        return this.translate.instant('ORDER.TYPE_MIXED');
-      default:
-        return this.translate.instant('ORDER.TYPE_CALCULATOR');
-    }
-  }
-
   private isHexColor(value?: string): boolean {
     return (
       typeof value === 'string' &&

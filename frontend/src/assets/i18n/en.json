@@ -1504,11 +1504,8 @@
     "CAD_FILES_LOCKED": "Available after payment confirmation.",
     "DOWNLOAD_CAD_FILES": "Download CAD files",
     "ITEMS_TITLE": "Order items",
-    "ORDER_TYPE_LABEL": "Order type",
-    "ITEM_COUNT": "Lines",
     "TYPE_SHOP": "Shop",
     "TYPE_CALCULATOR": "Calculator",
-    "TYPE_MIXED": "Mixed",
     "NOT_AVAILABLE": "N/A"
   },
   "ADMIN_LINKEDIN": {

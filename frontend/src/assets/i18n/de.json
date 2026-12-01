@@ -1517,11 +1517,8 @@
     "CAD_FILES_LOCKED": "Verfügbar nach Zahlungsbestätigung.",
     "DOWNLOAD_CAD_FILES": "CAD-Dateien herunterladen",
     "ITEMS_TITLE": "Bestellartikel",
-    "ORDER_TYPE_LABEL": "Bestelltyp",
-    "ITEM_COUNT": "Positionen",
     "TYPE_SHOP": "Shop",
     "TYPE_CALCULATOR": "Rechner",
-    "TYPE_MIXED": "Gemischt",
     "NOT_AVAILABLE": "N/V"
   },
   "ADMIN_LINKEDIN": {

@@ -1517,11 +1517,8 @@
     "CAD_FILES_LOCKED": "Disponibile dopo conferma pagamento.",
     "DOWNLOAD_CAD_FILES": "Scarica file CAD",
     "ITEMS_TITLE": "Articoli dell'ordine",
-    "ORDER_TYPE_LABEL": "Tipo ordine",
-    "ITEM_COUNT": "Righe",
     "TYPE_SHOP": "Shop",
     "TYPE_CALCULATOR": "Calcolatore",
-    "TYPE_MIXED": "Misto",
     "NOT_AVAILABLE": "N/D"
   },
   "ADMIN_LINKEDIN": {
