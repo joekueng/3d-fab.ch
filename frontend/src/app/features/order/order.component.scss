@@ -10,11 +10,6 @@
   margin-bottom: var(--space-6);
 }
 
-.payment-layout--summary-only {
-  grid-template-columns: minmax(0, 440px);
-  justify-content: center;
-}
-
 .payment-details {
   margin-bottom: var(--space-6);
 
@@ -126,6 +121,7 @@
 
 .payment-summary {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
@@ -224,6 +220,7 @@
 .order-item-name {
   font-size: 0.96rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .order-item-kind {
@@ -345,11 +342,13 @@
   position: relative;
   z-index: 2;
   flex: 1;
+  min-width: 0;
   text-align: center;
 
   .circle {
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
     border-radius: 50%;
     background: var(--color-neutral-100);
     border: 2px solid var(--color-border);
@@ -398,10 +397,6 @@
     padding-top: calc(var(--space-8) + var(--space-4));
   }
 
-  .payment-layout--summary-only {
-    grid-template-columns: 1fr;
-  }
-
   .status-timeline {
     margin-top: var(--space-4);
     margin-bottom: var(--space-8);
@@ -421,6 +416,7 @@
     .timeline-step {
       flex-direction: row;
       gap: var(--space-3);
+      text-align: start;
 
       .circle {
         margin-bottom: 0;
@@ -450,12 +446,50 @@
 .payment-layout {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
+
+.payment-layout.payment-layout--instructions-hidden {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
 .payment-main {
   grid-column: 1 / -1;
 }
 .order-information {
   min-width: 0;
 }
+
+.shipment-tracking {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-button {
+    justify-self: start;
+    max-width: 100%;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 600px) {
+    .ui-button {
+      justify-self: stretch;
+    }
+  }
+}
+
 @media (max-width: 767px) {
   .payment-layout {
     grid-template-columns: minmax(0, 1fr);

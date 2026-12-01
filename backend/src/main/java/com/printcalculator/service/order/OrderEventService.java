@@ -1,6 +1,7 @@
 package com.printcalculator.service.order;
 
 import com.printcalculator.event.OrderStatusChangedEvent;
+import com.printcalculator.event.OrderTrackingChangedEvent;
 import com.printcalculator.event.PaymentConfirmedEvent;
 import com.printcalculator.event.PaymentReportedEvent;
 import com.printcalculator.repository.OrderRepository;
@@ -50,6 +51,9 @@ public class OrderEventService {
 
     @TransactionalEventListener
     public void statusChanged(OrderStatusChangedEvent event) { changed(event.orderId()); }
+
+    @TransactionalEventListener
+    public void trackingChanged(OrderTrackingChangedEvent event) { changed(event.orderId()); }
 
     private void changed(UUID orderId) {
         subscriptions.values().stream().filter(s -> s.orderId.equals(orderId))

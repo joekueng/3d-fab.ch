@@ -6,6 +6,7 @@ import com.printcalculator.service.order.OrderControllerService;
 import com.printcalculator.service.LegalConsentRequestService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.core.io.Resource;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
@@ -47,7 +48,7 @@ public class OrderController {
     @GetMapping("/{orderId}")
     public ResponseEntity<PublicOrderDto> getOrder(@PathVariable UUID orderId) {
         return orderControllerService.getOrder(orderId)
-                .map(ResponseEntity::ok)
+                .map(order -> ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(order))
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -58,7 +59,7 @@ public class OrderController {
             @RequestBody Map<String, String> payload
     ) {
         return orderControllerService.reportPayment(orderId, payload.get("method"))
-                .map(ResponseEntity::ok)
+                .map(order -> ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(order))
                 .orElse(ResponseEntity.notFound().build());
     }
 

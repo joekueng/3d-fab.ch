@@ -78,6 +78,7 @@ export interface AdminOrder {
   currency?: string | null;
   setupCostChf?: number;
   shippingCostChf?: number;
+  trackingNumber?: string | null;
   discountChf?: number;
   subtotalChf?: number;
   totalChf: number;
@@ -185,6 +186,14 @@ export class AdminOrdersService {
     return this.http.post<AdminOrder>(
       `${this.baseUrl}/${orderId}/status`,
       payload,
+      { withCredentials: true },
+    );
+  }
+
+  updateTrackingNumber(orderId: string, trackingNumber: string): Observable<AdminOrder> {
+    return this.http.patch<AdminOrder>(
+      `${this.baseUrl}/${orderId}/tracking`,
+      { trackingNumber },
       { withCredentials: true },
     );
   }

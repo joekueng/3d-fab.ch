@@ -162,7 +162,11 @@ public class OrderInformationService {
         return dto(value);
     }
     public InformationDto append(UUID id, String token, InformationDto.EntryRequest request, List<MultipartFile> files) throws IOException {
+        Order customerOrder = orders.findLockedById(id).orElseThrow(() -> new ResponseStatusException(NOT_FOUND));
         OrderInformation value = order(id, token, false);
+        if (customerOrder.isShippedOrCompleted()) {
+            throw new ResponseStatusException(CONFLICT, "ORDER_INFORMATION_CLOSED");
+        }
         if (value.getEntries().size() >= 100) throw new ResponseStatusException(BAD_REQUEST, "INFORMATION_LIMIT");
         if (request.attachments() != null && !request.attachments().isEmpty()) throw new ResponseStatusException(BAD_REQUEST);
         validateModel(value.getOrderId(), request.modelKey());

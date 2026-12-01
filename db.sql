@@ -958,6 +958,9 @@ ALTER TABLE orders
 ALTER TABLE orders
     ADD COLUMN IF NOT EXISTS cad_total_chf numeric(12, 2) NOT NULL DEFAULT 0.00;
 
+ALTER TABLE orders
+    ADD COLUMN IF NOT EXISTS tracking_number varchar(64);
+
 -- =========================
 -- ORDER ITEMS (1 file 3D = 1 riga, file salvato su disco)
 -- =========================

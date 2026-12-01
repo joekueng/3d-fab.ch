@@ -1368,7 +1368,9 @@
     "STEP_PENDING": "Pending",
     "STEP_REPORTED": "Received",
     "STEP_PRODUCTION": "Production",
-    "STEP_SHIPPED": "Shipped"
+    "STEP_SHIPPED": "Shipped",
+    "SHIPMENT_NUMBER": "Tracking number",
+    "FOLLOW_SWISS_POST": "Track shipment with Swiss Post"
   },
   "ORDER_CONFIRMED": {
     "TITLE": "Order Confirmed",
@@ -1602,6 +1604,10 @@
     "ITEMS_AND_FILES": "Items and files",
     "CUSTOMER_AND_ADDRESSES": "Customer and addresses",
     "PAYMENT_AND_DOCUMENTS": "Payment and documents",
+    "TRACKING_NUMBER": "Swiss Post tracking number",
+    "SAVE_TRACKING_NUMBER": "Save tracking number",
+    "TRACKING_SAVE_ERROR": "Could not save the tracking number. Try again.",
+    "TRACKING_INVALID_NUMBER": "Check the format of the Swiss Post tracking number.",
     "EMAIL_HISTORY": "Email history",
     "REVIEW_REQUEST_TITLE": "Google review",
     "REVIEW_REQUEST_HELP": "Send a personal request after the customer has received the work.",

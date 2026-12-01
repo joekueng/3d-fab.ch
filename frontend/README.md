@@ -285,6 +285,13 @@ Generic Standard/Technical labels are used only when no custom suffix is supplie
 
 The order page keeps `PAID` (awaiting production) separate from `IN_PRODUCTION`.
 Cancelled orders replace the progress timeline with an explicit terminal status.
+Orders display the Swiss Post link while `SHIPPED` if a tracking number has been
+saved under Payment and documents in the admin order detail. The tracking card
+shares the order summary column. The link uses the unprefixed `www.post.ch`
+address and passes the language as a query parameter, following the
+[Swiss Post Track & Trace form](https://www.post.ch/en/receiving-mail/track-consignments).
+It opens a new tab and suppresses the referring URL. The customer instructions and attachments card
+is hidden in `SHIPPED` and `COMPLETED`.
 `OrderEventsService` opens one SSE subscription while the order page is visible.
 `order-changed` invalidations reload the existing public order API; native
 EventSource reconnection receives an initial invalidation to recover missed changes.

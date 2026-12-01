@@ -141,6 +141,10 @@ export class OrderInformationComponent implements OnChanges, OnDestroy {
     this.error.set('');
     if (!id) return;
     try {
+      if (!this.admin() && !this.service.orderToken(id)) {
+        await this.service.resumeOrder(id);
+        if (generation !== this.generation || this.destroyed) return;
+      }
       const value = await this.service.getOrder(id, this.admin());
       if (generation !== this.generation || this.destroyed) return;
       this.information.set(value);

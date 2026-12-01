@@ -27,8 +27,14 @@ generation. `GET /api/orders/{id}/confirmation` serves the QR payment PDF only f
 document after payment. The page already hides the download outside
 `PENDING_PAYMENT`. Email attachments and authenticated admin document downloads
 use their separate generation paths and remain available after payment.
-Information-area access is unchanged; its messages and attachments may contain
-customer-provided personal data.
+Information-area messages and attachments may contain customer-provided personal data.
+
+Swiss Post tracking uses an optional, nullable `orders.tracking_number` column.
+The authenticated admin order detail can save or clear it at `/tracking`.
+The customer order response exposes the number only while the order is `SHIPPED`.
+Changes to a visible tracking number invalidate the customer order
+after commit. Customer instruction submissions lock the order and are rejected
+in `SHIPPED` and `COMPLETED`. Admins can still open the instruction history.
 
 QR bills use the creditor IBAN configured by `QR_BILL_IBAN`, defaulting to
 `CH2608307000480269300`. Changing it affects newly generated documents; PDFs

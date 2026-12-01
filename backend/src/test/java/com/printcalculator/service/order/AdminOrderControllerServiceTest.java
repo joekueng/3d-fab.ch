@@ -9,6 +9,7 @@ import com.printcalculator.entity.Order;
 import com.printcalculator.entity.OrderItem;
 import com.printcalculator.entity.Payment;
 import com.printcalculator.event.OrderShippedEvent;
+import com.printcalculator.event.OrderTrackingChangedEvent;
 import com.printcalculator.event.listener.OrderEmailListener;
 import com.printcalculator.repository.EmailLogRepository;
 import com.printcalculator.repository.OrderItemRepository;
@@ -38,9 +39,11 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -78,6 +81,29 @@ class AdminOrderControllerServiceTest {
 
     @InjectMocks
     private AdminOrderControllerService service;
+
+    @Test
+    void savesAndClearsTrackingWithoutSendingAnotherShippingEmail() {
+        UUID orderId = UUID.randomUUID();
+        Order order = buildOrder(orderId, "IN_PRODUCTION");
+        when(orderRepo.findLockedById(orderId)).thenReturn(Optional.of(order));
+
+        assertEquals("99.12.123456.12345678",
+                service.updateTrackingNumber(orderId, " 99.12. 123456.12345678 ").getTrackingNumber());
+        verify(eventPublisher, never()).publishEvent(any(OrderTrackingChangedEvent.class));
+
+        order.setStatus("SHIPPED");
+        assertEquals("AB123456789CH", service.updateTrackingNumber(orderId, "ab123456789ch").getTrackingNumber());
+        assertNull(service.updateTrackingNumber(orderId, "").getTrackingNumber());
+        assertNull(order.getTrackingNumber());
+        assertEquals("SHIPPED", order.getStatus());
+
+        order.setStatus("COMPLETED");
+        assertEquals("AB123456789CH", service.updateTrackingNumber(orderId, "AB123456789CH").getTrackingNumber());
+        assertEquals("AB123456789CH", order.getTrackingNumber());
+        verify(eventPublisher, times(2)).publishEvent(new OrderTrackingChangedEvent(orderId));
+        verify(eventPublisher, never()).publishEvent(any(OrderShippedEvent.class));
+    }
 
     @Test
     void reviewRequest_requiresFulfilledOrder() {

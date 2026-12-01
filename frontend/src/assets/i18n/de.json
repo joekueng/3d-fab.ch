@@ -1381,7 +1381,9 @@
     "STEP_PENDING": "Ausstehend",
     "STEP_REPORTED": "In Prüfung",
     "STEP_PRODUCTION": "In Produktion",
-    "STEP_SHIPPED": "Versendet"
+    "STEP_SHIPPED": "Versendet",
+    "SHIPMENT_NUMBER": "Sendungsnummer",
+    "FOLLOW_SWISS_POST": "Sendung bei der Schweizerischen Post verfolgen"
   },
   "ORDER_CONFIRMED": {
     "TITLE": "Bestellung bestätigt",
@@ -1615,6 +1617,10 @@
     "ITEMS_AND_FILES": "Artikel und Dateien",
     "CUSTOMER_AND_ADDRESSES": "Kunde und Adressen",
     "PAYMENT_AND_DOCUMENTS": "Zahlung und Dokumente",
+    "TRACKING_NUMBER": "Sendungsnummer der Schweizerischen Post",
+    "SAVE_TRACKING_NUMBER": "Sendungsnummer speichern",
+    "TRACKING_SAVE_ERROR": "Die Sendungsnummer konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+    "TRACKING_INVALID_NUMBER": "Prüfen Sie das Format der Sendungsnummer der Schweizerischen Post.",
     "EMAIL_HISTORY": "E-Mail-Verlauf",
     "REVIEW_REQUEST_TITLE": "Google-Rezension",
     "REVIEW_REQUEST_HELP": "Senden Sie eine persönliche Anfrage, nachdem der Kunde die Arbeit erhalten hat.",

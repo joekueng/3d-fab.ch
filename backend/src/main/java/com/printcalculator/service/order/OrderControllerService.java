@@ -179,6 +179,9 @@ public class OrderControllerService {
         dto.setCurrency(order.getCurrency());
         dto.setSetupCostChf(order.getSetupCostChf());
         dto.setShippingCostChf(order.getShippingCostChf());
+        if (order.isShipped()) {
+            dto.setTrackingNumber(order.getTrackingNumber());
+        }
         dto.setDiscountChf(order.getDiscountChf());
         dto.setSubtotalChf(order.getSubtotalChf());
         dto.setIsCadOrder(order.getIsCadOrder());

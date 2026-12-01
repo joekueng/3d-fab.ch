@@ -1531,7 +1531,9 @@
     "STEP_PENDING": "En attente",
     "STEP_REPORTED": "En vérification",
     "STEP_PRODUCTION": "En production",
-    "STEP_SHIPPED": "Expédié"
+    "STEP_SHIPPED": "Expédié",
+    "SHIPMENT_NUMBER": "Numéro de suivi",
+    "FOLLOW_SWISS_POST": "Suivre l’envoi auprès de la Poste suisse"
   },
   "ORDER_CONFIRMED": {
     "TITLE": "Commande confirmée",
@@ -1622,6 +1624,10 @@
     "ITEMS_AND_FILES": "Articles et fichiers",
     "CUSTOMER_AND_ADDRESSES": "Client et adresses",
     "PAYMENT_AND_DOCUMENTS": "Paiement et documents",
+    "TRACKING_NUMBER": "Numéro de suivi de la Poste suisse",
+    "SAVE_TRACKING_NUMBER": "Enregistrer le numéro de suivi",
+    "TRACKING_SAVE_ERROR": "Impossible d’enregistrer le numéro de suivi. Réessayez.",
+    "TRACKING_INVALID_NUMBER": "Vérifiez le format du numéro de suivi de la Poste suisse.",
     "EMAIL_HISTORY": "Historique des e-mails",
     "REVIEW_REQUEST_TITLE": "Avis Google",
     "REVIEW_REQUEST_HELP": "Envoyez une demande personnelle après réception du travail par le client.",

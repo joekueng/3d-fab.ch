@@ -32,13 +32,17 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
 import org.springframework.transaction.support.DefaultTransactionStatus;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -77,6 +81,40 @@ class AdminOrderControllerSecurityTest {
 
     @MockitoBean
     private com.printcalculator.service.information.OrderInformationService informationService;
+
+    @Test
+    void trackingUpdateRequiresAdminAndCsrfAndValidatesTheNumber() throws Exception {
+        UUID orderId = UUID.randomUUID();
+        String path = "/api/admin/orders/{id}/tracking";
+        String body = """
+                {"trackingNumber":"99.12.123456.12345678"}
+                """;
+        mockMvc.perform(patch(path, orderId).header(HttpHeaders.ORIGIN, ALLOWED_ORIGIN)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isUnauthorized());
+
+        Cookie admin = loginAndExtractCookie();
+        mockMvc.perform(patch(path, orderId).cookie(admin).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(patch(path, orderId).cookie(admin).header(HttpHeaders.ORIGIN, ALLOWED_ORIGIN)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"trackingNumber\":\"https://example.test\"}"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(patch(path, orderId).cookie(admin).header(HttpHeaders.ORIGIN, ALLOWED_ORIGIN)
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+
+        OrderDto order = new OrderDto();
+        order.setTrackingNumber("99.12.123456.12345678");
+        when(adminOrderControllerService.updateTrackingNumber(orderId, order.getTrackingNumber())).thenAnswer(invocation -> {
+            assertTrue(TransactionSynchronizationManager.isActualTransactionActive());
+            assertFalse(TransactionSynchronizationManager.isCurrentTransactionReadOnly());
+            return order;
+        });
+        mockMvc.perform(patch(path, orderId).cookie(admin).header(HttpHeaders.ORIGIN, ALLOWED_ORIGIN)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.trackingNumber").value(order.getTrackingNumber()));
+    }
 
     @Test
     void orderSearch_requiresAdminSessionAndTrustedOriginAndReturnsFilteredPage() throws Exception {
