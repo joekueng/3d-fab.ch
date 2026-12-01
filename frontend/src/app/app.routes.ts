@@ -82,6 +82,13 @@ const appChildRoutes: Routes = [
     },
   },
   {
+    path: '3d-printing',
+    loadChildren: () =>
+      import('./features/local-printing/local-printing.routes').then(
+        (m) => m.LOCAL_PRINTING_ROUTES,
+      ),
+  },
+  {
     path: 'contact',
     loadChildren: () =>
       import('./features/contact/contact.routes').then((m) => m.CONTACT_ROUTES),

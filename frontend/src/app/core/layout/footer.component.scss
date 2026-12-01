@@ -20,7 +20,7 @@
 .footer-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) repeat(
-      2,
+      3,
       minmax(0, 1fr)
     );
   align-items: start;
@@ -37,7 +37,7 @@
 
 @media (max-width: 900px) {
   .footer-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     text-align: center;
     gap: var(--space-8);
   }

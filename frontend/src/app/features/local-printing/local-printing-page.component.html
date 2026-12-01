@@ -1,0 +1,52 @@
+@let region = area();
+@let copy = region.translationKey;
+
+<main class="ui-page-surface ui-guide-page">
+  <div class="container ui-simple-hero">
+    <h1 class="ui-simple-hero__title">{{ copy + '.TITLE' | translate }}</h1>
+    <p class="ui-simple-hero__subtitle">{{ copy + '.INTRO' | translate }}</p>
+    <div class="ui-simple-hero__actions ui-inline-actions">
+      <a
+        class="ui-button"
+        [routerLink]="languageService.localizedPath('/calculator/basic')"
+        >{{ 'GUIDE_LINKS.CALCULATE' | translate }}</a
+      >
+      <a
+        class="ui-button ui-button--outline"
+        [routerLink]="languageService.localizedPath('/contact')"
+        [queryParams]="{ requestType: 'consult' }"
+        >{{ 'GUIDE_LINKS.CONSULT' | translate }}</a
+      >
+    </div>
+  </div>
+
+  <div class="container ui-page-surface__body ui-guide-body">
+    <section class="ui-guide-section" aria-labelledby="local-service-title">
+      <h2 class="ui-guide-title" id="local-service-title">
+        {{ copy + '.SERVICE_TITLE' | translate }}
+      </h2>
+      <p>{{ copy + '.SERVICE_TEXT' | translate }}</p>
+      @if (region.addressKey; as addressKey) {
+        <p>{{ addressKey | translate }}</p>
+      }
+    </section>
+
+    <section class="ui-guide-section" aria-labelledby="local-project-title">
+      <h2 class="ui-guide-title" id="local-project-title">
+        {{ copy + '.PROJECT_TITLE' | translate }}
+      </h2>
+      <p>{{ copy + '.PROJECT_TEXT' | translate }}</p>
+      <nav
+        class="ui-inline-actions ui-guide-links"
+        [attr.aria-label]="'NAV.PRINT_GUIDES' | translate"
+      >
+        <a class="ui-button ui-button--text" [routerLink]="languageService.localizedPath('/materials')">
+          {{ 'FOOTER.MATERIALS' | translate }}
+        </a>
+        <a class="ui-button ui-button--text" [routerLink]="languageService.localizedPath('/pricing')">
+          {{ 'GUIDE_LINKS.PRICING' | translate }}
+        </a>
+      </nav>
+    </section>
+  </div>
+</main>

@@ -997,6 +997,42 @@
       "SLIDE_LABEL": "Show LinkedIn post {{number}}"
     }
   },
+  "LOCAL_PRINTING": {
+    "AREAS": "Areas we serve",
+    "TICINO": {
+      "NAME": "Ticino",
+      "TITLE": "3D printing in Ticino",
+      "SEO_TITLE": "3D Printing in Ticino and Bellinzona | 3D Fab",
+      "SEO_DESCRIPTION": "Custom 3D printing from Biasca with delivery to Bellinzona and across Ticino. Get an online quote or ask for help recreating a spare part.",
+      "INTRO": "From Biasca, we make prototypes, spare parts and custom components for customers in Ticino. Start with a 3D file or ask us for help with the design.",
+      "SERVICE_TITLE": "Delivery to Bellinzona and across Ticino",
+      "SERVICE_TEXT": "If you order from Bellinzona or another municipality in Ticino, we can deliver to the address that you enter at checkout. Shipping charges are shown separately where applicable. Our Ticino location is in Biasca.",
+      "PROJECT_TITLE": "Recreate a hard-to-find spare part",
+      "PROJECT_TEXT": "For a discontinued part, send us photos from several angles, the main dimensions and a description of how the part fits. If you already have an STL, 3MF, OBJ or STEP file, upload it to the calculator to estimate the printing cost."
+    },
+    "ZURICH": {
+      "NAME": "Zurich",
+      "TITLE": "3D printing for Zurich",
+      "SEO_TITLE": "3D Printing with Delivery to Zurich | 3D Fab",
+      "SEO_DESCRIPTION": "Order functional prototypes and custom components with delivery to Zurich. Upload a model for a quote or ask for help preparing it.",
+      "INTRO": "Upload your 3D model online and have the finished part delivered to Zurich. We use FDM 3D printing for functional prototypes and custom components.",
+      "SERVICE_TITLE": "From file to delivery in Zurich",
+      "SERVICE_TEXT": "Use the calculator to compare materials, print quality and quantities before ordering. Enter your delivery address in the city or canton of Zurich at checkout. If your parcel needs a custom shipping quote, contact us before ordering.",
+      "PROJECT_TITLE": "Check the fit before ordering a batch",
+      "PROJECT_TEXT": "If your prototype needs to fit into an assembly, tell us the mating surfaces, required clearance and expected loads. We can help you select a material and make a first part to check the fit."
+    },
+    "BIEL_BIENNE": {
+      "NAME": "Biel/Bienne",
+      "TITLE": "3D printing for Biel/Bienne",
+      "SEO_TITLE": "3D Printing for Biel/Bienne and Nidau | 3D Fab",
+      "SEO_DESCRIPTION": "3D printing for prototypes, workshop tooling and small batches in the Biel/Bienne region. The 3D Fab address is in Nidau.",
+      "INTRO": "We help professionals and businesses in the Biel/Bienne region make workshop components, prototypes and small batches.",
+      "SERVICE_TITLE": "Our address in Nidau",
+      "SERVICE_TEXT": "Our Biel/Bienne location is in Nidau. You can order online for delivery in the region. To discuss a project, send us a model or drawing through the contact form.",
+      "PROJECT_TITLE": "From a sample to a small batch",
+      "PROJECT_TEXT": "For a batch of jigs, brackets or housings, share the quantity, critical dimensions and conditions of use. We can arrange for you to check a first sample before we make the remaining parts."
+    }
+  },
   "LOCATIONS": {
     "TITLE": "Our Locations",
     "SUBTITLE": "We have two locations to serve you better. Select a location to see details.",

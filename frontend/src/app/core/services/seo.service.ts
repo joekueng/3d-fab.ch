@@ -39,6 +39,7 @@ type SeoTextDataKey =
   providedIn: 'root',
 })
 export class SeoService {
+  private routeSeoActive = false;
   private readonly defaultTitleByLang: Record<SupportedLang, string> = {
     it: '3D fab | Stampa 3D su misura',
     en: '3D fab | Custom 3D Printing',
@@ -90,9 +91,18 @@ export class SeoService {
       .subscribe(() => {
         this.applyRouteSeo(this.router.routerState.snapshot.root);
       });
+    this.translate.onLangChange.subscribe(({ lang }) => {
+      if (
+        this.routeSeoActive &&
+        lang === this.resolveLangFromPath(this.getCleanPath(this.router.url))
+      ) {
+        this.applyRouteSeo(this.router.routerState.snapshot.root);
+      }
+    });
   }
 
   applyPageSeo(override: PageSeoOverride): void {
+    this.routeSeoActive = false;
     const cleanPath = this.getCleanPath(this.router.url);
     const lang = this.resolveLangFromPath(cleanPath);
     const { title, description, robots, ogTitle, ogDescription } =
@@ -115,6 +125,7 @@ export class SeoService {
   }
 
   applyResolvedSeo(override: ResolvedPageSeo): void {
+    this.routeSeoActive = false;
     const cleanPath = this.getCleanPath(this.router.url);
     const lang = this.resolveLangFromPath(cleanPath);
     const { title, description, robots, ogTitle, ogDescription } =
@@ -140,6 +151,7 @@ export class SeoService {
   }
 
   private applyRouteSeo(rootSnapshot: ActivatedRouteSnapshot): void {
+    this.routeSeoActive = true;
     const mergedData = this.getMergedRouteData(rootSnapshot);
     const cleanPath = this.getCleanPath(this.router.url);
     const lang = this.resolveLangFromPath(cleanPath);

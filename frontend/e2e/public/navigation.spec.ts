@@ -68,3 +68,24 @@ test('PUBLIC-005: the hero jump moves keyboard focus into the process section', 
   await page.keyboard.press('Tab');
   await expect(page.locator('#home-process .path-picker button').first()).toBeFocused();
 });
+
+test('PUBLIC-006: service area links open localized pages and fit a narrow viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/it/3d-printing/ticino');
+  const footer = page.locator('footer nav[aria-labelledby="footer-service-areas-title"]');
+  await expect(page.getByRole('heading', { name: 'Consegna a Bellinzona e in Ticino' })).toBeVisible();
+  await expect(footer.getByRole('link', { name: 'Ticino' })).toHaveAttribute('aria-current', 'page');
+
+  await footer.getByRole('link', { name: 'Zurigo' }).click();
+  await expect(page.getByRole('heading', { name: 'Stampa 3D per Zurigo', level: 1 })).toBeVisible();
+  await page.locator('header select.lang-switch').selectOption('de');
+  await expect(page).toHaveURL(/\/de\/3d-printing\/zurich$/);
+  await expect(page.getByRole('heading', { name: '3D-Druck für Zürich', level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle('3D-Druck für Zürich mit Lieferung | 3D Fab');
+  await expect(page.locator('main a[href="/de/calculator/basic"]')).toBeVisible();
+  await expect(page.locator('main a[href="/de/contact?requestType=consult"]')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
+  await footer.getByRole('link', { name: 'Biel/Bienne' }).click();
+  await expect(page.getByRole('heading', { name: 'Unsere Adresse in Nidau' })).toBeVisible();
+});

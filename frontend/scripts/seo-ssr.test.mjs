@@ -80,6 +80,7 @@ test('public SSR language redirects and missing pages', async (t) => {
         ['/fr/terms', 200],
         ['/de/about/missing-page', 404],
         ['/fr/calculator/missing-page', 404],
+        ['/it/3d-printing/missing-area', 404],
         ['/en/privacy/missing-page', 404],
       ];
       await Promise.all(paths.map(async ([path, status]) => {
@@ -92,6 +93,46 @@ test('public SSR language redirects and missing pages', async (t) => {
           assert.match(html, /content="index, follow"/);
         }
       }));
+    });
+
+    await t.test('serves localized print service areas with canonical URLs and sitemap alternates', async () => {
+      const languages = ['it', 'en', 'de', 'fr'];
+      const areas = [
+        ['ticino', 'TICINO'],
+        ['zurich', 'ZURICH'],
+        ['biel-bienne', 'BIEL_BIENNE'],
+      ];
+      const sitemap = await (await request('/sitemap-static.xml')).text();
+      for (const lang of languages) {
+        const translations = JSON.parse(await readFile(
+          new URL(`../src/assets/i18n/${lang}.json`, import.meta.url), 'utf8',
+        ));
+        for (const [slug, key] of areas) {
+          const path = `/${lang}/3d-printing/${slug}`;
+          const response = await request(path);
+          assert.equal(response.status, 200, path);
+          const html = await response.text();
+          const copy = translations.LOCAL_PRINTING[key];
+          assert.ok(html.includes(`<title>${copy.SEO_TITLE}</title>`), path);
+          assert.ok(html.includes(`name="description" content="${copy.SEO_DESCRIPTION}"`), path);
+          assert.ok(html.includes(`>${copy.TITLE}</h1>`), path);
+          assert.ok(html.includes(copy.SERVICE_TITLE), path);
+          assert.ok(html.includes(copy.PROJECT_TEXT), path);
+          assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
+          assert.match(html, /<meta name="robots" content="index, follow"/);
+          assert.doesNotMatch(html, /LOCAL_PRINTING\./);
+          const entry = sitemap.match(/<url>[\s\S]*?<\/url>/g)?.find((url) =>
+            url.includes(`<loc>https://3d-fab.ch${path}</loc>`),
+          );
+          assert.ok(entry, path);
+          for (const alternate of [...languages, 'x-default']) {
+            const locale = alternate === 'x-default' ? alternate : `${alternate}-CH`;
+            const target = `/${alternate === 'x-default' ? 'it' : alternate}/3d-printing/${slug}`;
+            assert.ok(html.includes(`hreflang="${locale}" href="${origin}${target}"`), path);
+            assert.ok(entry.includes(`hreflang="${locale}" href="https://3d-fab.ch${target}"`), path);
+          }
+        }
+      }
     });
   } finally {
     if (frontend?.listening) {

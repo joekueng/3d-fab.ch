@@ -1160,6 +1160,42 @@
       "SLIDE_LABEL": "Afficher la publication LinkedIn {{number}}"
     }
   },
+  "LOCAL_PRINTING": {
+    "AREAS": "Zones desservies",
+    "TICINO": {
+      "NAME": "Tessin",
+      "TITLE": "Impression 3D au Tessin",
+      "SEO_TITLE": "Impression 3D au Tessin et à Bellinzone | 3D Fab",
+      "SEO_DESCRIPTION": "Impression 3D sur mesure depuis Biasca, avec livraison à Bellinzone et dans le Tessin. Calcule un devis ou demande de l’aide pour recréer une pièce.",
+      "INTRO": "Depuis Biasca, nous réalisons des prototypes, des pièces de rechange et des composants sur mesure pour nos clients au Tessin. Pars d’un fichier 3D ou demande-nous de l’aide pour la conception.",
+      "SERVICE_TITLE": "Livraison à Bellinzone et dans le Tessin",
+      "SERVICE_TEXT": "Pour une commande à Bellinzone ou dans une autre commune du Tessin, nous livrons à l’adresse saisie lors de la commande. Les frais d’expédition sont indiqués séparément, le cas échéant. Notre adresse au Tessin se trouve à Biasca.",
+      "PROJECT_TITLE": "Faire reproduire une pièce de rechange difficile à trouver",
+      "PROJECT_TEXT": "Pour une pièce qui n’est plus fabriquée, envoie-nous des photos sous plusieurs angles, les principales dimensions et une description du montage. Si tu disposes déjà d’un fichier STL, 3MF, OBJ ou STEP, importe-le dans le calculateur pour estimer le coût d’impression."
+    },
+    "ZURICH": {
+      "NAME": "Zurich",
+      "TITLE": "Impression 3D pour Zurich",
+      "SEO_TITLE": "Impression 3D avec livraison à Zurich | 3D Fab",
+      "SEO_DESCRIPTION": "Commande des prototypes fonctionnels et des pièces sur mesure avec livraison à Zurich. Importe un modèle pour obtenir un devis ou demande de l’aide.",
+      "INTRO": "Importe ton modèle 3D en ligne et reçois la pièce finie à Zurich. Nous fabriquons des prototypes fonctionnels et des composants sur mesure en impression 3D FDM.",
+      "SERVICE_TITLE": "Du fichier à la livraison à Zurich",
+      "SERVICE_TEXT": "Compare les matériaux, la qualité d’impression et les quantités dans le calculateur avant de commander. Saisis ton adresse dans la ville ou le canton de Zurich lors de la commande. Si ton colis nécessite un devis de transport personnalisé, contacte-nous avant de commander.",
+      "PROJECT_TITLE": "Vérifier l’ajustement avant de lancer une série",
+      "PROJECT_TEXT": "Si ton prototype doit s’intégrer dans un assemblage, indique-nous les surfaces en contact, le jeu nécessaire et les charges prévues. Nous pouvons t’aider à choisir le matériau et fabriquer une première pièce pour vérifier le montage."
+    },
+    "BIEL_BIENNE": {
+      "NAME": "Biel/Bienne",
+      "TITLE": "Impression 3D pour Bienne",
+      "SEO_TITLE": "Impression 3D pour Bienne et Nidau | 3D Fab",
+      "SEO_DESCRIPTION": "Impression 3D de prototypes, d’outillage et de petites séries dans la région de Bienne. L’adresse de 3D Fab se trouve à Nidau.",
+      "INTRO": "Nous aidons les professionnels et les entreprises de la région de Bienne à fabriquer des composants d’atelier, des prototypes et des petites séries.",
+      "SERVICE_TITLE": "Notre adresse à Nidau",
+      "SERVICE_TEXT": "Notre adresse pour la région de Bienne se trouve à Nidau. Tu peux commander en ligne pour une livraison dans la région. Pour discuter d’un projet, envoie-nous ton modèle ou ton dessin via le formulaire de contact.",
+      "PROJECT_TITLE": "De l’échantillon à la petite série",
+      "PROJECT_TEXT": "Pour une série de gabarits, de supports ou de boîtiers, indique-nous la quantité, les dimensions critiques et les conditions d’utilisation. Nous pouvons convenir d’un premier échantillon à vérifier avant de fabriquer les autres pièces."
+    }
+  },
   "LOCATIONS": {
     "TITLE": "Nos sites",
     "SUBTITLE": "Nous sommes présents sur deux sites. Sélectionnez le site pour voir les détails.",

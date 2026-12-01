@@ -23,6 +23,20 @@
       }
     </nav>
 
+    <nav class="col links" aria-labelledby="footer-service-areas-title">
+      <h2 id="footer-service-areas-title" class="footer-group-title">
+        {{ 'LOCAL_PRINTING.AREAS' | translate }}
+      </h2>
+      @for (area of printServiceAreas; track area.slug) {
+        <a
+          [routerLink]="languageService.localizedPath('/3d-printing/' + area.slug)"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >{{ area.translationKey + '.NAME' | translate }}</a
+        >
+      }
+    </nav>
+
     <nav class="col links" aria-labelledby="footer-information-title">
       <h2 id="footer-information-title" class="footer-group-title">
         {{ "FOOTER.INFORMATION" | translate }}

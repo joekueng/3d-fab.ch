@@ -1,0 +1,10 @@
+.ui-guide-section p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.ui-guide-section p + p {
+  margin-top: var(--space-4);
+}

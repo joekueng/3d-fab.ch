@@ -1,7 +1,7 @@
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { Subject } from 'rxjs';
-import { TranslateService } from '@ngx-translate/core';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { SeoService } from './seo.service';
 
 describe('SeoService', () => {
@@ -35,12 +35,15 @@ describe('SeoService', () => {
     title: jasmine.SpyObj<Title>;
     router: Router;
     events$: Subject<unknown>;
+    languageChanges$: Subject<LangChangeEvent>;
   } {
     const events$ = new Subject<unknown>();
+    const languageChanges$ = new Subject<LangChangeEvent>();
     const title = jasmine.createSpyObj<Title>('Title', ['setTitle']);
     const meta = jasmine.createSpyObj<Meta>('Meta', ['updateTag']);
     const translate = {
       instant: (key: string) => options.translations[key] ?? key,
+      onLangChange: languageChanges$.asObservable(),
     } as TranslateService;
     const router = {
       url: options.url,
@@ -56,7 +59,7 @@ describe('SeoService', () => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const service = new SeoService(router, title, meta, translate, document);
 
-    return { service, meta, title, router, events$ };
+    return { service, meta, title, router, events$, languageChanges$ };
   }
 
   beforeEach(() => {
@@ -250,8 +253,24 @@ describe('SeoService', () => {
     expect(document.documentElement.lang).toBe('en-CH');
   });
 
+  it('refreshes route metadata when that URL’s language finishes loading', () => {
+    const translations = { 'ABOUT.TITLE': 'Chi siamo' };
+    const { languageChanges$, title } = createService({
+      url: '/de/about',
+      data: { seoTitleKey: 'ABOUT.TITLE' },
+      translations,
+    });
+    title.setTitle.calls.reset();
+    languageChanges$.next({ lang: 'fr', translations: {} });
+    expect(title.setTitle).not.toHaveBeenCalled();
+
+    translations['ABOUT.TITLE'] = 'Über uns';
+    languageChanges$.next({ lang: 'de', translations });
+    expect(title.setTitle).toHaveBeenCalledOnceWith('Über uns');
+  });
+
   it('applies canonical and hreflang values resolved from localized paths', () => {
-    const { service } = createService({
+    const { service, title, languageChanges$ } = createService({
       url: '/it/shop/p/12345678-supporto-cavo-scrivania',
       data: {},
       translations: {},
@@ -271,6 +290,9 @@ describe('SeoService', () => {
       },
       xDefault: '/it/shop/p/12345678-supporto-cavo-scrivania',
     });
+    title.setTitle.calls.reset();
+    languageChanges$.next({ lang: 'it', translations: {} });
+    expect(title.setTitle).not.toHaveBeenCalled();
 
     const canonical = document.head.querySelector(
       'link[rel="canonical"]',

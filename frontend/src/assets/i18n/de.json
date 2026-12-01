@@ -1010,6 +1010,42 @@
       "SLIDE_LABEL": "LinkedIn-Beitrag {{number}} anzeigen"
     }
   },
+  "LOCAL_PRINTING": {
+    "AREAS": "Lieferregionen",
+    "TICINO": {
+      "NAME": "Tessin",
+      "TITLE": "3D-Druck im Tessin",
+      "SEO_TITLE": "3D-Druck im Tessin und in Bellinzona | 3D Fab",
+      "SEO_DESCRIPTION": "3D-Druck nach Mass aus Biasca mit Lieferung nach Bellinzona und ins Tessin. Berechne deinen Preis online oder lass dir beim Nachbau eines Ersatzteils helfen.",
+      "INTRO": "In Biasca fertigen wir Prototypen, Ersatzteile und individuelle Bauteile für Kunden im Tessin. Du kannst mit einer 3D-Datei starten oder uns um Hilfe beim Entwurf bitten.",
+      "SERVICE_TITLE": "Lieferung nach Bellinzona und ins Tessin",
+      "SERVICE_TEXT": "Bei einer Bestellung aus Bellinzona oder einer anderen Tessiner Gemeinde liefern wir an die Adresse, die du beim Bestellen angibst. Allfällige Versandkosten werden separat ausgewiesen. Unser Standort im Tessin ist in Biasca.",
+      "PROJECT_TITLE": "Ein schwer erhältliches Ersatzteil nachbauen lassen",
+      "PROJECT_TEXT": "Schick uns für ein nicht mehr erhältliches Ersatzteil Fotos aus mehreren Blickwinkeln, die wichtigsten Masse und eine Beschreibung der Montage. Wenn du bereits eine STL-, 3MF-, OBJ- oder STEP-Datei hast, kannst du damit die Druckkosten online berechnen."
+    },
+    "ZURICH": {
+      "NAME": "Zürich",
+      "TITLE": "3D-Druck für Zürich",
+      "SEO_TITLE": "3D-Druck für Zürich mit Lieferung | 3D Fab",
+      "SEO_DESCRIPTION": "3D-Druckservice für Zürich mit Lieferung. Lade dein Modell für einen Preis hoch oder frag uns nach Hilfe für funktionale Prototypen und individuelle Bauteile.",
+      "INTRO": "Lade dein 3D-Modell online hoch und lass dir das fertige Teil nach Zürich liefern. Wir fertigen funktionale Prototypen und individuelle Bauteile im FDM-3D-Druck.",
+      "SERVICE_TITLE": "Von der Datei bis zur Lieferung nach Zürich",
+      "SERVICE_TEXT": "Im Kalkulator kannst du vor der Bestellung Materialien, Druckqualität und Stückzahl vergleichen. Gib bei der Bestellung deine Lieferadresse in der Stadt oder im Kanton Zürich an. Falls ein Paket eine individuelle Versandofferte erfordert, melde dich vor der Bestellung bei uns.",
+      "PROJECT_TITLE": "Die Passform vor der Serie prüfen",
+      "PROJECT_TEXT": "Wenn dein Prototyp in eine Baugruppe passen soll, nenne uns die Kontaktflächen, das gewünschte Spiel und die erwarteten Belastungen. Wir helfen dir bei der Materialwahl und können ein erstes Teil zur Montageprüfung herstellen."
+    },
+    "BIEL_BIENNE": {
+      "NAME": "Biel/Bienne",
+      "TITLE": "3D-Druck für Biel/Bienne",
+      "SEO_TITLE": "3D-Druck für Biel/Bienne und Nidau | 3D Fab",
+      "SEO_DESCRIPTION": "3D-Druck für Prototypen, Werkstatthilfen und Kleinserien in der Region Biel/Bienne. Die Adresse von 3D Fab ist in Nidau.",
+      "INTRO": "Wir helfen Fachleuten und Unternehmen in der Region Biel/Bienne bei der Fertigung von Werkstattteilen, Prototypen und Kleinserien.",
+      "SERVICE_TITLE": "Unsere Adresse in Nidau",
+      "SERVICE_TEXT": "Unser Standort für Biel/Bienne ist in Nidau. Für eine Lieferung in der Region kannst du online bestellen. Wenn du ein Projekt besprechen möchtest, schick uns dein Modell oder deine Zeichnung über das Kontaktformular.",
+      "PROJECT_TITLE": "Vom Muster zur Kleinserie",
+      "PROJECT_TEXT": "Für eine Serie von Schablonen, Halterungen oder Gehäusen brauchen wir Stückzahl, kritische Masse und Einsatzbedingungen. Wir können ein erstes Muster vereinbaren, das du vor der Fertigung der übrigen Teile prüfst."
+    }
+  },
   "LOCATIONS": {
     "TITLE": "Unsere Standorte",
     "SUBTITLE": "Wir sind an zwei Standorten vertreten. Wählen Sie einen Standort, um Details zu sehen.",

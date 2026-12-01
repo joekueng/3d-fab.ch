@@ -118,12 +118,30 @@ the homepage or publish invented language alternates for them. The Express bridg
 propagates the status and disables caching, as it does for shop errors.
 Verify production HTTP responses with `npm run build && npm run check:seo-ssr`.
 
+## Print service areas
+
+Regional printing pages use `/[language]/3d-printing/[area]` and the same
+area slug in all four locales. `features/local-printing/print-service-areas.ts`
+defines the available routes and footer links. Localize each page’s copy and
+metadata in all four catalogs and add its language URLs and alternates to
+`public/sitemap-static.xml`. Use a distinct page when it can answer a distinct
+customer need in the area. The Ticino page includes Bellinzona delivery and the
+published Biasca address. Use a physical address only where the business has
+published it. The pages reuse the informational guide layout.
+
+Run `npm run build && npm run check:seo-ssr` for rendered content, metadata and
+sitemap parity. Browser scenario `PUBLIC-006` covers the footer links, language
+switching, quote and contact links, and the narrow layout.
+
 ## Product structured data
 
 `SeoService` must wait for the first completed router navigation before generating
 route metadata. Before that event, `router.url` is `/` even on a deep link;
 rewriting metadata then would temporarily replace the SSR canonical with `/it`
 during hydration. Preserve the SSR head until the actual route is available.
+If route translations load after navigation, refresh the route metadata when
+the URL's language becomes active. Page-specific SEO overrides own their metadata
+until the next navigation.
 
 The Express `CommonEngine` bridge must explicitly provide the request-local
 `REQUEST` token. The origin interceptor uses its path and headers to route shop

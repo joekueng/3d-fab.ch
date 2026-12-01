@@ -1153,6 +1153,42 @@
       "SLIDE_LABEL": "Mostra il post LinkedIn {{number}}"
     }
   },
+  "LOCAL_PRINTING": {
+    "AREAS": "Zone servite",
+    "TICINO": {
+      "NAME": "Ticino",
+      "TITLE": "Stampa 3D in Ticino",
+      "SEO_TITLE": "Stampa 3D in Ticino e a Bellinzona | 3D Fab",
+      "SEO_DESCRIPTION": "Stampa 3D su misura con base a Biasca e consegna a Bellinzona e in Ticino. Calcola il preventivo online o chiedi aiuto per riprodurre un ricambio.",
+      "INTRO": "Da Biasca realizziamo prototipi, ricambi e pezzi su misura per clienti in Ticino. Puoi partire da un file 3D oppure chiederci una mano con il disegno.",
+      "SERVICE_TITLE": "Consegna a Bellinzona e in Ticino",
+      "SERVICE_TEXT": "Se ordini da Bellinzona o da un altro comune del Ticino, puoi ricevere i pezzi all’indirizzo indicato nel checkout. Il costo di spedizione, quando applicabile, è indicato separatamente. Il nostro riferimento in Ticino è a Biasca.",
+      "PROJECT_TITLE": "Fa’ riprodurre un pezzo difficile da trovare",
+      "PROJECT_TEXT": "Per un ricambio fuori produzione, inviaci foto da più lati, le misure principali e una descrizione di come si monta. Se hai già un file STL, 3MF, OBJ o STEP, puoi caricarlo nel calcolatore per stimare il costo della stampa."
+    },
+    "ZURICH": {
+      "NAME": "Zurigo",
+      "TITLE": "Stampa 3D per Zurigo",
+      "SEO_TITLE": "Stampa 3D per Zurigo con consegna | 3D Fab",
+      "SEO_DESCRIPTION": "Ordina prototipi funzionali e componenti su misura con consegna a Zurigo. Carica il modello per un preventivo o chiedi supporto per prepararlo.",
+      "INTRO": "Carica online il tuo modello e ricevi il pezzo a Zurigo. Realizziamo prototipi funzionali e componenti su misura con stampa 3D FDM.",
+      "SERVICE_TITLE": "Dal file alla consegna a Zurigo",
+      "SERVICE_TEXT": "Nel calcolatore puoi confrontare materiali, qualità di stampa e quantità prima di ordinare. Per la consegna in città o nel canton Zurigo, inserisci il tuo indirizzo in fase di ordine. Per pacchi che richiedono un preventivo di spedizione personalizzato, contattaci prima di ordinare.",
+      "PROJECT_TITLE": "Verifica gli incastri prima della serie",
+      "PROJECT_TEXT": "Per un prototipo destinato a un assemblaggio, indicaci le superfici di contatto, il gioco richiesto e i carichi previsti. Possiamo aiutarti a scegliere il materiale e preparare un primo pezzo con cui verificare il montaggio."
+    },
+    "BIEL_BIENNE": {
+      "NAME": "Biel/Bienne",
+      "TITLE": "Stampa 3D per Biel/Bienne",
+      "SEO_TITLE": "Stampa 3D per Biel/Bienne e Nidau | 3D Fab",
+      "SEO_DESCRIPTION": "Stampa 3D per prototipi, attrezzature e piccole serie nella regione di Biel/Bienne. L’indirizzo di 3D Fab è a Nidau.",
+      "INTRO": "Aiutiamo professionisti e aziende nella regione di Biel/Bienne a realizzare componenti per officina, prototipi e piccole serie.",
+      "SERVICE_TITLE": "Il nostro indirizzo a Nidau",
+      "SERVICE_TEXT": "Il nostro riferimento per Biel/Bienne è a Nidau. Per una consegna nella regione puoi ordinare online. Per discutere un progetto, inviaci il modello o un disegno tramite il modulo di contatto.",
+      "PROJECT_TITLE": "Da un campione a una piccola serie",
+      "PROJECT_TEXT": "Per una serie di dime, supporti o alloggiamenti, inviaci quantità, misure critiche e condizioni d’uso. Possiamo concordare un primo campione da verificare prima di produrre gli altri pezzi."
+    }
+  },
   "LOCATIONS": {
     "TITLE": "Le Nostre Sedi",
     "SUBTITLE": "Siamo presenti in due sedi. Seleziona la sede per vedere i dettagli.",
