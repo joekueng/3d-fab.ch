@@ -401,6 +401,22 @@ describe('Admin orders responsive layout', () => {
     expect(detail.right).toBeLessThanOrEqual(1100);
   });
 
+  it('keeps order actions in the page scroll on desktop and mobile', async () => {
+    fixture.componentInstance.openDetails(order.id, false);
+    fixture.componentInstance.mobileDetailOpen = true;
+    fixture.detectChanges();
+
+    const actions = element('.print-actions');
+    for (const width of [1440, 390]) {
+      frame.style.width = `${width}px`;
+      await waitForFrameLayout();
+      expect(actions.getBoundingClientRect().height).toBeGreaterThan(0);
+      expect(frame.contentWindow!.getComputedStyle(actions).position).toBe(
+        'static',
+      );
+    }
+  });
+
   it('copies the shipping address next to print details while customer details stay closed', async () => {
     const clipboard = spyOn(navigator.clipboard, 'writeText').and.resolveTo();
     fixture.componentInstance.selectedOrder = {
