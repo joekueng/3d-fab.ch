@@ -1,6 +1,7 @@
 package com.printcalculator.controller.admin;
 
 import com.printcalculator.dto.AdminOrderStatusUpdateRequest;
+import com.printcalculator.dto.AdminOrderTrackingUpdateRequest;
 import com.printcalculator.dto.AdminOrderStatisticsDto;
 import com.printcalculator.dto.AdminOrderSearchRequest;
 import com.printcalculator.dto.AdminPageDto;
@@ -80,6 +81,16 @@ public class AdminOrderController {
             @RequestBody AdminOrderStatusUpdateRequest payload
     ) {
         return ResponseEntity.ok(adminOrderControllerService.updateOrderStatus(orderId, payload));
+    }
+
+    @PatchMapping("/{orderId}/tracking")
+    @Transactional
+    public ResponseEntity<OrderDto> updateTrackingNumber(
+            @PathVariable UUID orderId,
+            @Valid @RequestBody AdminOrderTrackingUpdateRequest request
+    ) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(adminOrderControllerService.updateTrackingNumber(orderId, request.trackingNumber()));
     }
 
     @PostMapping("/{orderId}/email-logs/{emailLogId}/resend")

@@ -191,6 +191,7 @@ class OrderControllerPrivacyTest {
     void getOrder_excludesCustomerDataInEveryStatus(String orderStatus) throws Exception {
         UUID orderId = UUID.randomUUID();
         Order order = buildOrder(orderId, orderStatus);
+        order.setTrackingNumber("99.12.123456.12345678");
         OrderItem item = new OrderItem();
         item.setId(UUID.randomUUID());
         item.setOriginalFilename("part.stl");
@@ -200,7 +201,10 @@ class OrderControllerPrivacyTest {
         when(orderItemRepo.findByOrder_Id(orderId)).thenReturn(List.of(item));
 
         MvcResult result = mockMvc.perform(get("/api/orders/{id}", orderId))
-                .andExpect(status().isOk()).andReturn();
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .header().string("Cache-Control", "no-store"))
+                .andReturn();
 
         JsonNode response = assertPublicResponse(result, orderId, orderStatus);
         assertEquals("CHF", response.path("currency").asText());
@@ -212,6 +216,11 @@ class OrderControllerPrivacyTest {
         assertEquals("PLA", publicItem.path("materialCode").asText());
         assertEquals(2, publicItem.path("quantity").asInt());
         assertFalse(response.path("informationToken").isTextual());
+        if ("SHIPPED".equals(orderStatus)) {
+            assertEquals(order.getTrackingNumber(), response.path("trackingNumber").asText());
+        } else {
+            assertFalse(response.has("trackingNumber"));
+        }
     }
 
     @Test

@@ -140,6 +140,9 @@ public class Order {
     @Column(name = "shipping_cost_chf", nullable = false, precision = 12, scale = 2)
     private BigDecimal shippingCostChf;
 
+    @Column(name = "tracking_number", length = 64)
+    private String trackingNumber;
+
     @ColumnDefault("0.00")
     @Column(name = "discount_chf", nullable = false, precision = 12, scale = 2)
     private BigDecimal discountChf;
@@ -248,6 +251,14 @@ public class Order {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public boolean isShipped() {
+        return "SHIPPED".equals(status);
+    }
+
+    public boolean isShippedOrCompleted() {
+        return isShipped() || "COMPLETED".equals(status);
     }
 
     public Customer getCustomer() {
@@ -464,6 +475,14 @@ public class Order {
 
     public void setShippingCostChf(BigDecimal shippingCostChf) {
         this.shippingCostChf = shippingCostChf;
+    }
+
+    public String getTrackingNumber() {
+        return trackingNumber;
+    }
+
+    public void setTrackingNumber(String trackingNumber) {
+        this.trackingNumber = trackingNumber;
     }
 
     public BigDecimal getDiscountChf() {

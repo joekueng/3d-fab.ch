@@ -82,6 +82,14 @@ app.get('/{*path}', (req, res, next) => {
   res.redirect(308, `${targetPath}${querySuffix(req.originalUrl)}`);
 });
 
+app.get(
+  ['/co/:orderId', '/order/:orderId', '/:lang/co/:orderId', '/:lang/order/:orderId'],
+  (_req, res, next) => {
+    res.setHeader('Cache-Control', 'private, no-store');
+    next();
+  },
+);
+
 /**
  * Handle all other requests by rendering the Angular application.
  */
