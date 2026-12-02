@@ -11,14 +11,14 @@
 .service-content {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  grid-template-areas: 'intro quote' 'details details';
+  grid-template-areas: "intro quote" "details details";
   align-items: center;
   gap: clamp(var(--space-6), 5vw, var(--space-12));
   padding-block-start: clamp(var(--space-5), 5vw, var(--space-12));
 }
 
 .service-content--with-photo {
-  grid-template-areas: 'intro photo' 'details quote';
+  grid-template-areas: "intro photo" "details quote";
   padding-block-end: var(--space-10);
 }
 
@@ -119,11 +119,11 @@
   }
 
   .service-content {
-    grid-template-areas: 'intro' 'quote' 'details';
+    grid-template-areas: "intro" "quote" "details";
   }
 
   .service-content--with-photo {
-    grid-template-areas: 'intro' 'photo' 'quote' 'details';
+    grid-template-areas: "intro" "photo" "quote" "details";
   }
 
   .service-details {

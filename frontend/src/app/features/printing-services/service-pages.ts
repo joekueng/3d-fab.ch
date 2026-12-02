@@ -16,18 +16,21 @@ export const SERVICE_MEDIA = {
   SMALL_BATCHES: { usageKey: 'capability-small-series' },
   CAD: { usageKey: 'capability-cad' },
   ARCHITECTURE: { projectSlug: 'architettura' },
-} as const satisfies Record<PrintingService, { usageKey: string } | { projectSlug: string }>;
+} as const satisfies Record<
+  PrintingService,
+  { usageKey: string } | { projectSlug: string }
+>;
 
-export const PRINTING_SERVICE_ROUTES: Routes = Object.entries(SERVICE_PATHS).map(
-  ([service, path]) => ({
-    path,
-    loadComponent: () =>
-      import('./service-page.component').then((m) => m.ServicePageComponent),
-    data: {
-      service,
-      contentKey: `PRINTING_SERVICES.${service}`,
-      seoTitleKey: `PRINTING_SERVICES.${service}.TITLE`,
-      seoDescriptionKey: `PRINTING_SERVICES.${service}.INTRO`,
-    },
-  }),
-);
+export const PRINTING_SERVICE_ROUTES: Routes = Object.entries(
+  SERVICE_PATHS,
+).map(([service, path]) => ({
+  path,
+  loadComponent: () =>
+    import('./service-page.component').then((m) => m.ServicePageComponent),
+  data: {
+    service,
+    contentKey: `PRINTING_SERVICES.${service}`,
+    seoTitleKey: `PRINTING_SERVICES.${service}.TITLE`,
+    seoDescriptionKey: `PRINTING_SERVICES.${service}.INTRO`,
+  },
+}));

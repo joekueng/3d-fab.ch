@@ -133,7 +133,11 @@
             </picture>
           }
           <h3>
-            <a [routerLink]="languageService.localizedPath('/' + card.servicePath)">
+            <a
+              [routerLink]="
+                languageService.localizedPath('/' + card.servicePath)
+              "
+            >
               {{ card.titleKey | translate }}
             </a>
           </h3>

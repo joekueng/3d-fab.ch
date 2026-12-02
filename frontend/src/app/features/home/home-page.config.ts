@@ -1,5 +1,8 @@
 import { PublicMediaUsageCollectionMap } from '../../core/services/public-media.service';
-import { SERVICE_MEDIA, SERVICE_PATHS } from '../printing-services/service-pages';
+import {
+  SERVICE_MEDIA,
+  SERVICE_PATHS,
+} from '../printing-services/service-pages';
 import { HomeCapabilityConfig } from './home-page.types';
 
 export const EMPTY_MEDIA_COLLECTIONS: PublicMediaUsageCollectionMap = {};

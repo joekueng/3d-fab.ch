@@ -5,9 +5,17 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { map, Observable } from 'rxjs';
 import { HomeProjectService } from '../../core/services/home-project.service';
 import { LanguageService } from '../../core/services/language.service';
-import { buildPublicMediaUsageScopeKey, PublicMediaImage, PublicMediaService } from '../../core/services/public-media.service';
+import {
+  buildPublicMediaUsageScopeKey,
+  PublicMediaImage,
+  PublicMediaService,
+} from '../../core/services/public-media.service';
 import { environment } from '../../../environments/environment';
-import { mediaAvifUrl, mediaFallbackUrl, mediaWebpUrl } from '../home/home-image.util';
+import {
+  mediaAvifUrl,
+  mediaFallbackUrl,
+  mediaWebpUrl,
+} from '../home/home-image.util';
 import { withHomeMediaPreview } from '../home/home-media-preview';
 import { PrintingService, SERVICE_MEDIA, SERVICE_PATHS } from './service-pages';
 
@@ -30,7 +38,9 @@ export class ServicePageComponent {
   private readonly media = inject(PublicMediaService);
   private readonly source = SERVICE_MEDIA[this.service];
   private readonly failedPhotos = signal<ReadonlySet<string>>(new Set());
-  private readonly loadedPhoto = toSignal(this.loadPhoto(), { initialValue: null });
+  private readonly loadedPhoto = toSignal(this.loadPhoto(), {
+    initialValue: null,
+  });
 
   protected readonly languageService = inject(LanguageService);
   protected readonly contentKey: string = this.routeData['contentKey'];
@@ -39,10 +49,14 @@ export class ServicePageComponent {
   );
   private readonly previewPhoto = computed(() => {
     if (environment.production) return null;
-    const key = 'projectSlug' in this.source
-      ? buildPublicMediaUsageScopeKey('HOME_PROJECT', this.source.projectSlug)
-      : buildPublicMediaUsageScopeKey('HOME_SECTION', this.source.usageKey);
-    const preview = withHomeMediaPreview({}, this.languageService.currentLang());
+    const key =
+      'projectSlug' in this.source
+        ? buildPublicMediaUsageScopeKey('HOME_PROJECT', this.source.projectSlug)
+        : buildPublicMediaUsageScopeKey('HOME_SECTION', this.source.usageKey);
+    const preview = withHomeMediaPreview(
+      {},
+      this.languageService.currentLang(),
+    );
     return this.pickPhoto(preview[key] ?? []);
   });
   protected readonly photo = computed(() => {
@@ -60,28 +74,36 @@ export class ServicePageComponent {
   private loadPhoto(): Observable<ServicePhoto | null> {
     const source = this.source;
     if ('projectSlug' in source) {
-      return inject(HomeProjectService).getProjects().pipe(
-        map((projects) => {
-          const image = projects.find(({ slug }) => slug === source.projectSlug)?.image ?? null;
-          const fallbackUrl = mediaFallbackUrl(image);
-          return fallbackUrl ? {
-            avifUrl: mediaAvifUrl(image),
-            webpUrl: mediaWebpUrl(image),
-            fallbackUrl,
-            altText: image?.altText ?? image?.title ?? null,
-          } : null;
-        }),
-      );
+      return inject(HomeProjectService)
+        .getProjects()
+        .pipe(
+          map((projects) => {
+            const image =
+              projects.find(({ slug }) => slug === source.projectSlug)?.image ??
+              null;
+            const fallbackUrl = mediaFallbackUrl(image);
+            return fallbackUrl
+              ? {
+                  avifUrl: mediaAvifUrl(image),
+                  webpUrl: mediaWebpUrl(image),
+                  fallbackUrl,
+                  altText: image?.altText ?? image?.title ?? null,
+                }
+              : null;
+          }),
+        );
     }
 
-    return this.media.getUsageMedia('HOME_SECTION', source.usageKey).pipe(
-      map((items) => this.pickPhoto(items)),
-    );
+    return this.media
+      .getUsageMedia('HOME_SECTION', source.usageKey)
+      .pipe(map((items) => this.pickPhoto(items)));
   }
 
   private pickPhoto(items: readonly PublicMediaImage[]): ServicePhoto | null {
     const primary = this.media.pickPrimaryUsage(items);
     const image = primary ? this.media.toDisplayImage(primary, 'hero') : null;
-    return image ? { ...image.source, altText: image.altText ?? image.title } : null;
+    return image
+      ? { ...image.source, altText: image.altText ?? image.title }
+      : null;
   }
 }

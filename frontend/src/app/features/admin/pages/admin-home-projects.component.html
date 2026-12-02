@@ -131,7 +131,12 @@
               (htmlChange)="form.descriptions[form.activeLanguage] = $event"
             />
             @if (form.slug === architectureSlug) {
-              <app-button type="button" variant="ghost" size="sm" (click)="addArchitectureLink()">
+              <app-button
+                type="button"
+                variant="ghost"
+                size="sm"
+                (click)="addArchitectureLink()"
+              >
                 {{ "PRINTING_SERVICES.ADD_ARCHITECTURE_LINK" | translate }}
               </app-button>
             }

@@ -40,7 +40,10 @@ import {
   mergeLocalizedTextMap,
 } from '../../../shared/utils/admin-localization.util';
 import { AdminShopRichTextEditorComponent } from './admin-shop-rich-text-editor.component';
-import { SERVICE_MEDIA, SERVICE_PATHS } from '../../printing-services/service-pages';
+import {
+  SERVICE_MEDIA,
+  SERVICE_PATHS,
+} from '../../printing-services/service-pages';
 import {
   hasMeaningfulRichText,
   normalizeDescriptionForEditor,
@@ -140,13 +143,22 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
   protected addArchitectureLink(): void {
     if (!this.isBrowser) return;
     const language = this.form.activeLanguage;
-    const title = this.form.titles[language].trim() || this.form.titles.it.trim();
+    const title =
+      this.form.titles[language].trim() || this.form.titles.it.trim();
     if (!title) return;
 
-    const url = new URL(`/${language}/${SERVICE_PATHS.ARCHITECTURE}`, this.document.location.origin);
+    const url = new URL(
+      `/${language}/${SERVICE_PATHS.ARCHITECTURE}`,
+      this.document.location.origin,
+    );
     const description = this.form.descriptions[language];
     const parsed = new DOMParser().parseFromString(description, 'text/html');
-    if (Array.from(parsed.querySelectorAll('a')).some((link) => link.href === url.href)) return;
+    if (
+      Array.from(parsed.querySelectorAll('a')).some(
+        (link) => link.href === url.href,
+      )
+    )
+      return;
 
     const paragraph = this.document.createElement('p');
     const link = this.document.createElement('a');
