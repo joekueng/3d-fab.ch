@@ -130,6 +130,11 @@
               placeholder="Racconta cosa è stato realizzato e per quale uso."
               (htmlChange)="form.descriptions[form.activeLanguage] = $event"
             />
+            @if (form.slug === architectureSlug) {
+              <app-button type="button" variant="ghost" size="sm" (click)="addArchitectureLink()">
+                {{ "PRINTING_SERVICES.ADD_ARCHITECTURE_LINK" | translate }}
+              </app-button>
+            }
           </div>
           <app-checkbox
             label="Attivo in home"

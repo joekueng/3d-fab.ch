@@ -125,7 +125,16 @@ revalidate them when a deployment changes the content.
 
 Printing service pages reuse the guides layout. Their public routes and title
 keys are defined in `src/app/features/printing-services/service-pages.ts`.
-Keep each localized page linked from the homepage and in the static sitemap.
+Keep the service pages in the static sitemap. The homepage service cards link
+to prototyping, spare parts, small batches and CAD. Manage homepage links to
+the architecture service through the localized description in Progetti home.
+The Architecture project's shortcut inserts a link for the language being edited
+using the current site's origin. Save the project to publish the description.
+Service photos reuse the primary images from the corresponding home media slots.
+Architecture uses the main image of the active home project with slug
+\`architettura\`. The page renders its text and quote links when the photo is unavailable.
+Local development can use the homepage's public image preview references when the
+local image is missing or cannot load.
 The service-specific brief explains what customers should send for a quote.
 
 ## Product structured data

@@ -1940,6 +1940,7 @@
     "SAVE": "Änderungen speichern"
   },
   "PRINTING_SERVICES": {
+    "ADD_ARCHITECTURE_LINK": "Link zur Architekturseite hinzufügen",
     "BACK_HOME": "Zurück zur Startseite",
     "RELATED": "Weitere Leistungen im 3D-Druck",
     "PROTOTYPING": {

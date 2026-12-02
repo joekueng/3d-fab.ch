@@ -1,5 +1,35 @@
 {
   "it": {
+    "HOME_PROJECT::architettura": [
+      {
+        "altText": "foto di un Modellino in scala di una casa",
+        "card": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.webp"
+        },
+        "hero": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.webp"
+        },
+        "isPrimary": true,
+        "mediaAssetId": "d5da53ac-d5ef-4c9d-888b-95eaacd205a3",
+        "pricingExample": null,
+        "sortOrder": 0,
+        "thumb": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.webp"
+        },
+        "title": "Modellino in scala di una casa",
+        "usageKey": "architettura",
+        "usageType": "HOME_PROJECT"
+      }
+    ],
     "HOME_SECTION::capability-prototyping": [
       {
         "altText": "Contenitore nero stampato in 3D con scheda elettronica inserita.",
@@ -147,6 +177,36 @@
     ]
   },
   "en": {
+    "HOME_PROJECT::architettura": [
+      {
+        "altText": "photo of a scale model of a house",
+        "card": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.webp"
+        },
+        "hero": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.webp"
+        },
+        "isPrimary": true,
+        "mediaAssetId": "d5da53ac-d5ef-4c9d-888b-95eaacd205a3",
+        "pricingExample": null,
+        "sortOrder": 0,
+        "thumb": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.webp"
+        },
+        "title": "Scale model of a house",
+        "usageKey": "architettura",
+        "usageType": "HOME_PROJECT"
+      }
+    ],
     "HOME_SECTION::capability-prototyping": [
       {
         "altText": "Black 3D-printed enclosure with an electronic circuit board inside.",
@@ -294,6 +354,36 @@
     ]
   },
   "de": {
+    "HOME_PROJECT::architettura": [
+      {
+        "altText": "Foto eines Maßstabsmodells eines Hauses",
+        "card": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.webp"
+        },
+        "hero": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.webp"
+        },
+        "isPrimary": true,
+        "mediaAssetId": "d5da53ac-d5ef-4c9d-888b-95eaacd205a3",
+        "pricingExample": null,
+        "sortOrder": 0,
+        "thumb": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.webp"
+        },
+        "title": "Maßstabsmodell eines Hauses",
+        "usageKey": "architettura",
+        "usageType": "HOME_PROJECT"
+      }
+    ],
     "HOME_SECTION::capability-prototyping": [
       {
         "altText": "Schwarzes 3D-gedrucktes Gehäuse mit eingesetzter Elektronikplatine.",
@@ -441,6 +531,36 @@
     ]
   },
   "fr": {
+    "HOME_PROJECT::architettura": [
+      {
+        "altText": "photo d’une maquette à l’échelle d’une maison",
+        "card": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/card.webp"
+        },
+        "hero": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/hero.webp"
+        },
+        "isPrimary": true,
+        "mediaAssetId": "d5da53ac-d5ef-4c9d-888b-95eaacd205a3",
+        "pricingExample": null,
+        "sortOrder": 0,
+        "thumb": {
+          "avifUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.avif",
+          "jpegUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.jpg",
+          "pngUrl": null,
+          "webpUrl": "https://3d-fab.ch/media/2026/05/ab2ecc76-99c1-4733-9ac8-1d921802bcd9/thumb.webp"
+        },
+        "title": "Maquette à l’échelle d’une maison",
+        "usageKey": "architettura",
+        "usageType": "HOME_PROJECT"
+      }
+    ],
     "HOME_SECTION::capability-prototyping": [
       {
         "altText": "Boîtier noir imprimé en 3D avec une carte électronique intégrée.",

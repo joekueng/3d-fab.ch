@@ -1,4 +1,4 @@
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
@@ -8,6 +8,7 @@ import {
   inject,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { switchMap } from 'rxjs';
 import {
   AdminCreateMediaUsagePayload,
@@ -39,6 +40,7 @@ import {
   mergeLocalizedTextMap,
 } from '../../../shared/utils/admin-localization.util';
 import { AdminShopRichTextEditorComponent } from './admin-shop-rich-text-editor.component';
+import { SERVICE_MEDIA, SERVICE_PATHS } from '../../printing-services/service-pages';
 import {
   hasMeaningfulRichText,
   normalizeDescriptionForEditor,
@@ -96,6 +98,7 @@ const MEDIA_LANGUAGE_LABELS = ADMIN_LANGUAGE_LABELS satisfies Readonly<
   imports: [
     CommonModule,
     FormsModule,
+    TranslatePipe,
     AppButtonComponent,
     AppCheckboxComponent,
     AppInputComponent,
@@ -107,6 +110,7 @@ const MEDIA_LANGUAGE_LABELS = ADMIN_LANGUAGE_LABELS satisfies Readonly<
 })
 export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
   private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly projectService = inject(AdminHomeProjectService);
   private readonly mediaService = inject(AdminMediaService);
@@ -114,6 +118,7 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
 
   readonly mediaLanguages = SUPPORTED_MEDIA_LANGUAGES;
   readonly mediaLanguageLabels = MEDIA_LANGUAGE_LABELS;
+  protected readonly architectureSlug = SERVICE_MEDIA.ARCHITECTURE.projectSlug;
 
   projects: AdminHomeProject[] = [];
   loading = true;
@@ -130,6 +135,25 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.revokeImagePreview();
+  }
+
+  protected addArchitectureLink(): void {
+    if (!this.isBrowser) return;
+    const language = this.form.activeLanguage;
+    const title = this.form.titles[language].trim() || this.form.titles.it.trim();
+    if (!title) return;
+
+    const url = new URL(`/${language}/${SERVICE_PATHS.ARCHITECTURE}`, this.document.location.origin);
+    const description = this.form.descriptions[language];
+    const parsed = new DOMParser().parseFromString(description, 'text/html');
+    if (Array.from(parsed.querySelectorAll('a')).some((link) => link.href === url.href)) return;
+
+    const paragraph = this.document.createElement('p');
+    const link = this.document.createElement('a');
+    link.href = url.href;
+    link.textContent = title;
+    paragraph.append(link);
+    this.form.descriptions[language] = description + paragraph.outerHTML;
   }
 
   get selectedProject(): AdminHomeProject | null {

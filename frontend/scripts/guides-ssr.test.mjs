@@ -76,6 +76,19 @@ test("informative pages render all locales, real metadata contracts and error st
         ),
       );
     }
+    for (const [service, image] of [
+      ["prototyping", "sample-1.svg"],
+      ["spare-parts", "sample-1.svg"],
+      ["small-batches", "sample-1.svg"],
+      ["cad", "sample-1.svg"],
+      ["architecture", "sample-2.svg"],
+    ]) {
+      const response = await fetch(`${fixture.origin}/en/services/${service}`, options);
+      assert.equal(response.status, 200, service);
+      const html = await response.text();
+      const photo = html.match(/<picture[^>]+class="service-photo[^>]*>[\s\S]*?<\/picture>/)?.[0];
+      assert.ok(photo?.includes(`src="/__fixtures/${image}"`), service);
+    }
     fixture.state.hideExamples = true;
     let response = await fetch(`${fixture.origin}/it/pricing`, {
       ...options,
@@ -85,6 +98,12 @@ test("informative pages render all locales, real metadata contracts and error st
     assert.equal(response.status, 200);
     assert.doesNotMatch(html, /id="examples-title"/);
     assert.match(html, /Primo confronto gratuito/);
+    fixture.state.failMedia = true;
+    response = await fetch(`${fixture.origin}/fr/services/architecture`, options);
+    assert.equal(response.status, 200);
+    html = await response.text();
+    assert.doesNotMatch(html, /<picture[^>]+class="service-photo/);
+    assert.match(html, /href="\/fr\/contact\?requestType=consult"/);
     fixture.state.failOptions = true;
     response = await fetch(`${fixture.origin}/fr/colors-finishes`, {
       ...options,

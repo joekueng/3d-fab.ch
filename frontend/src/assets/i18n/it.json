@@ -1928,6 +1928,7 @@
     "SAVE": "Salva modifiche"
   },
   "PRINTING_SERVICES": {
+    "ADD_ARCHITECTURE_LINK": "Aggiungi link alla pagina Architettura",
     "BACK_HOME": "Torna alla homepage",
     "RELATED": "Altri servizi di stampa 3D",
     "PROTOTYPING": {

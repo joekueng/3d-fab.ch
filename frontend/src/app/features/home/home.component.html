@@ -140,12 +140,6 @@
           <p>{{ "HOME.JOURNEY.CAP_" + (i + 1) | translate }}</p>
         </article>
       </div>
-      <div class="ui-guide-links">
-        <a
-          class="ui-button ui-button--outline"
-          [routerLink]="languageService.localizedPath('/' + architectureServicePath)"
-        >{{ 'PRINTING_SERVICES.ARCHITECTURE.TITLE' | translate }}</a>
-      </div>
     </div>
   </section>
   @if (homeProjects().length) {

@@ -19,6 +19,19 @@ export async function startGuidesFixture() {
     if (url.pathname === "/api/calculator/options") {
       res.statusCode = state.failOptions ? 503 : 200;
       res.end(JSON.stringify(state.failOptions ? {} : options));
+    } else if (url.pathname === "/api/public/home/projects") {
+      const projects = [
+        { slug: "other", image: { hero: { jpegUrl: "/__fixtures/sample-0.svg" } } },
+        {
+          slug: "architettura",
+          image: {
+            altText: "Architectural model fixture",
+            hero: { jpegUrl: "/__fixtures/sample-2.svg" },
+          },
+        },
+      ];
+      res.statusCode = state.failMedia ? 503 : 200;
+      res.end(JSON.stringify(state.failMedia ? [] : projects));
     } else if (url.pathname === "/api/public/media/usages") {
       res.statusCode = state.failMedia ? 503 : 200;
       res.end(

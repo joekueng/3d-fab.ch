@@ -1927,6 +1927,7 @@
     "SAVE": "Save changes"
   },
   "PRINTING_SERVICES": {
+    "ADD_ARCHITECTURE_LINK": "Add a link to the architecture page",
     "BACK_HOME": "Back to the homepage",
     "RELATED": "Other 3D printing services",
     "PROTOTYPING": {

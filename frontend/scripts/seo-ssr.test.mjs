@@ -59,7 +59,9 @@ test('public SSR language redirects and missing pages', async (t) => {
         const homepage = await (await request(`/${lang}`)).text();
         for (const service of services) {
           const path = `/${lang}/services/${service}`;
-          assert.ok(homepage.includes(`href="${path}"`), path);
+          if (service !== 'architecture') {
+            assert.ok(homepage.includes(`href="${path}"`), path);
+          }
           assert.ok(sitemap.includes(`<loc>https://3d-fab.ch${path}</loc>`), path);
           const response = await request(path);
           assert.equal(response.status, 200, path);

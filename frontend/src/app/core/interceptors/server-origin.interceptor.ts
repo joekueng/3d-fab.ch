@@ -124,17 +124,19 @@ function resolveApiOrigin(
   const e2eRouteAllApi =
     (globalThis as { process?: { env?: Record<string, string | undefined> } })
       .process?.env?.['SSR_ROUTE_ALL_API_INTERNALLY'] === 'true';
+  const pagePath = readRequestPath(request) ?? '';
+  const apiPath = stripQueryAndHash(normalizeRelativePath(relativeUrl));
   const informationalPage =
-    /^\/(?:it|en|de|fr)\/(?:pricing|colors-finishes)\/?$/i.test(
-      readRequestPath(request) ?? '',
-    );
+    /^\/(?:it|en|de|fr)\/(?:pricing|colors-finishes)\/?$/i.test(pagePath);
   const informationalApi =
-    /^\/api\/(?:calculator\/options|public\/media\/usages)$/i.test(
-      stripQueryAndHash(normalizeRelativePath(relativeUrl)),
-    );
+    /^\/api\/(?:calculator\/options|public\/media\/usages)$/i.test(apiPath);
+  const serviceMediaRequest =
+    /^\/(?:it|en|de|fr)\/services\/[^/]+\/?$/i.test(pagePath) &&
+    /^\/api\/public\/(?:media\/usages|home\/projects)$/i.test(apiPath);
   if (
     internalOrigin &&
     ((informationalPage && informationalApi) ||
+      serviceMediaRequest ||
       (e2eRouteAllApi &&
         /^\/api\//i.test(normalizeRelativePath(relativeUrl))) ||
       (isPublicShopPageRequest(request) &&

@@ -1,42 +1,80 @@
-<article class="ui-page-surface ui-guide-page">
-  <div class="container ui-simple-hero">
+<article class="ui-page-surface">
+  <div class="container ui-page-surface__body service-layout">
     <a
-      class="ui-button ui-button--text"
+      class="service-back ui-button ui-button--text"
       [routerLink]="languageService.localizedPath('/')"
-    >{{ 'PRINTING_SERVICES.BACK_HOME' | translate }}</a>
-    <h1 class="ui-simple-hero__title">{{ contentKey + '.TITLE' | translate }}</h1>
-    <p class="ui-simple-hero__subtitle">{{ contentKey + '.INTRO' | translate }}</p>
-    <div class="ui-simple-hero__actions ui-inline-actions">
-      <a
-        class="ui-button"
-        [routerLink]="languageService.localizedPath('/contact')"
-        [queryParams]="{ requestType: 'consult' }"
-      >{{ 'GUIDE_LINKS.CONSULT' | translate }}</a>
-      <a
-        class="ui-button ui-button--outline"
-        [routerLink]="languageService.localizedPath('/calculator/basic')"
-      >{{ 'GUIDE_LINKS.CALCULATE' | translate }}</a>
-    </div>
-  </div>
-  <div class="container ui-page-surface__body ui-guide-body">
-    <section class="ui-guide-section" aria-labelledby="uses-title">
-      <h2 class="ui-guide-title" id="uses-title">{{ contentKey + '.USES_TITLE' | translate }}</h2>
-      <p class="ui-guide-note">{{ contentKey + '.USES' | translate }}</p>
-    </section>
-    <section class="ui-guide-section" aria-labelledby="brief-title">
-      <h2 class="ui-guide-title" id="brief-title">{{ contentKey + '.BRIEF_TITLE' | translate }}</h2>
-      <p class="ui-guide-note">{{ contentKey + '.BRIEF' | translate }}</p>
-    </section>
-    <nav class="ui-guide-section" aria-labelledby="related-services-title">
-      <h2 class="ui-guide-title" id="related-services-title">{{ 'PRINTING_SERVICES.RELATED' | translate }}</h2>
-      <div class="ui-inline-actions">
-        @for (service of relatedServices; track service[1]) {
+      >{{ 'PRINTING_SERVICES.BACK_HOME' | translate }}</a
+    >
+
+    <div class="service-content" [class.service-content--with-photo]="photo()">
+      <header class="service-intro">
+        <h1 class="ui-hero-display">{{ contentKey + '.TITLE' | translate }}</h1>
+        <p class="ui-copy-lead">{{ contentKey + '.INTRO' | translate }}</p>
+      </header>
+
+      @if (photo(); as image) {
+        <picture class="service-photo ui-media-frame">
+          @if (image.avifUrl) {
+            <source [srcset]="image.avifUrl" type="image/avif" />
+          }
+          @if (image.webpUrl) {
+            <source [srcset]="image.webpUrl" type="image/webp" />
+          }
+          <img
+            [src]="image.fallbackUrl"
+            [alt]="image.altText ?? ''"
+            fetchpriority="high"
+            (error)="hidePhoto(image.fallbackUrl)"
+          />
+        </picture>
+      }
+
+      <section class="service-quote ui-section-card" aria-labelledby="brief-title">
+        <h2 class="ui-guide-title" id="brief-title">
+          {{ contentKey + '.BRIEF_TITLE' | translate }}
+        </h2>
+        <p class="ui-guide-note">{{ contentKey + '.BRIEF' | translate }}</p>
+        <div class="service-quote-actions">
           <a
-            class="ui-button ui-button--outline"
-            [routerLink]="languageService.localizedPath('/' + service[1])"
-          >{{ 'PRINTING_SERVICES.' + service[0] + '.TITLE' | translate }}</a>
+            class="ui-button"
+            [routerLink]="languageService.localizedPath('/contact')"
+            [queryParams]="{ requestType: 'consult' }"
+            >{{ 'GUIDE_LINKS.CONSULT' | translate }}</a
+          >
+          <a
+            class="ui-button ui-button--text"
+            [routerLink]="languageService.localizedPath('/calculator/basic')"
+            >{{ 'GUIDE_LINKS.CALCULATE' | translate }}</a
+          >
+        </div>
+      </section>
+      <section class="service-details ui-guide-section" aria-labelledby="uses-title">
+        <h2 class="ui-guide-title" id="uses-title">
+          {{ contentKey + '.USES_TITLE' | translate }}
+        </h2>
+        <p class="ui-guide-note">{{ contentKey + '.USES' | translate }}</p>
+      </section>
+    </div>
+
+    <nav class="ui-guide-section" aria-labelledby="related-services-title">
+      <h2 class="ui-guide-title" id="related-services-title">
+        {{ 'PRINTING_SERVICES.RELATED' | translate }}
+      </h2>
+      <ul class="service-links">
+        @for (service of relatedServices; track service[1]) {
+          <li>
+            <a
+              class="ui-button ui-button--ghost"
+              [routerLink]="languageService.localizedPath('/' + service[1])"
+            >
+              <span>{{ 'PRINTING_SERVICES.' + service[0] + '.TITLE' | translate }}</span>
+              <svg class="ui-direction-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </a>
+          </li>
         }
-      </div>
+      </ul>
     </nav>
   </div>
 </article>
