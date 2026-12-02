@@ -1935,6 +1935,7 @@
     "SAVE": "Enregistrer les modifications"
   },
   "PRINTING_SERVICES": {
+    "BACK_HOME": "Retour à l’accueil",
     "RELATED": "Autres services d’impression 3D",
     "PROTOTYPING": {
       "TITLE": "Prototypage rapide par impression 3D",

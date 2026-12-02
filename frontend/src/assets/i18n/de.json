@@ -1940,6 +1940,7 @@
     "SAVE": "Änderungen speichern"
   },
   "PRINTING_SERVICES": {
+    "BACK_HOME": "Zurück zur Startseite",
     "RELATED": "Weitere Leistungen im 3D-Druck",
     "PROTOTYPING": {
       "TITLE": "Schnelle Prototypen aus dem 3D-Drucker",

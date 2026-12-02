@@ -1,5 +1,9 @@
 <article class="ui-page-surface ui-guide-page">
   <div class="container ui-simple-hero">
+    <a
+      class="ui-button ui-button--text"
+      [routerLink]="languageService.localizedPath('/')"
+    >{{ 'PRINTING_SERVICES.BACK_HOME' | translate }}</a>
     <h1 class="ui-simple-hero__title">{{ contentKey + '.TITLE' | translate }}</h1>
     <p class="ui-simple-hero__subtitle">{{ contentKey + '.INTRO' | translate }}</p>
     <div class="ui-simple-hero__actions ui-inline-actions">

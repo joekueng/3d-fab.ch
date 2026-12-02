@@ -1927,6 +1927,7 @@
     "SAVE": "Save changes"
   },
   "PRINTING_SERVICES": {
+    "BACK_HOME": "Back to the homepage",
     "RELATED": "Other 3D printing services",
     "PROTOTYPING": {
       "TITLE": "Rapid prototyping with 3D printing",

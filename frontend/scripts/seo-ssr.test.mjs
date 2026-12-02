@@ -53,6 +53,9 @@ test('public SSR language redirects and missing pages', async (t) => {
       const sitemap = await (await request('/sitemap-static.xml')).text();
       const services = ['prototyping', 'spare-parts', 'small-batches', 'cad', 'architecture'];
       for (const lang of ['it', 'en', 'de', 'fr']) {
+        const translations = JSON.parse(await readFile(
+          new URL(`../src/assets/i18n/${lang}.json`, import.meta.url), 'utf8',
+        ));
         const homepage = await (await request(`/${lang}`)).text();
         for (const service of services) {
           const path = `/${lang}/services/${service}`;
@@ -64,6 +67,9 @@ test('public SSR language redirects and missing pages', async (t) => {
           assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`), path);
           assert.match(html, /content="index, follow"/);
           assert.doesNotMatch(html, /PRINTING_SERVICES\./);
+          const servicePage = html.match(/<app-service-page\b[^>]*>([\s\S]*?)<\/app-service-page>/)?.[1] ?? '';
+          const homeLink = servicePage.match(new RegExp(`<a[^>]+href="/${lang}"[^>]*>([^<]+)</a>`));
+          assert.equal(homeLink?.[1].trim(), translations.PRINTING_SERVICES.BACK_HOME, path);
           assert.ok(html.includes(`href="/${lang}/contact?requestType=consult"`), path);
           assert.ok(html.includes(`href="/${lang}/calculator/basic"`), path);
         }
