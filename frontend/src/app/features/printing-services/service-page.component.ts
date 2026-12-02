@@ -11,7 +11,8 @@ import { SERVICE_PATHS } from './service-pages';
 })
 export class ServicePageComponent {
   protected readonly languageService = inject(LanguageService);
-  protected readonly contentKey: string = inject(ActivatedRoute).snapshot.data['contentKey'];
+  protected readonly contentKey: string =
+    inject(ActivatedRoute).snapshot.data['contentKey'];
   protected readonly relatedServices = Object.entries(SERVICE_PATHS).filter(
     ([service]) => `PRINTING_SERVICES.${service}` !== this.contentKey,
   );

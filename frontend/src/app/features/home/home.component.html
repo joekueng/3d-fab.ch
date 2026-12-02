@@ -133,7 +133,11 @@
             </picture>
           }
           <h3>
-            <a [routerLink]="languageService.localizedPath('/' + card.servicePath)">
+            <a
+              [routerLink]="
+                languageService.localizedPath('/' + card.servicePath)
+              "
+            >
               {{ card.titleKey | translate }}
             </a>
           </h3>
@@ -143,8 +147,11 @@
       <div class="ui-guide-links">
         <a
           class="ui-button ui-button--outline"
-          [routerLink]="languageService.localizedPath('/' + architectureServicePath)"
-        >{{ 'PRINTING_SERVICES.ARCHITECTURE.TITLE' | translate }}</a>
+          [routerLink]="
+            languageService.localizedPath('/' + architectureServicePath)
+          "
+          >{{ "PRINTING_SERVICES.ARCHITECTURE.TITLE" | translate }}</a
+        >
       </div>
     </div>
   </section>
