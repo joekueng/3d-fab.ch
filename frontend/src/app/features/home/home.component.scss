@@ -186,6 +186,11 @@
   font-size: 1.15rem;
   margin-bottom: 0.75rem;
 }
+.cap-card h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .cap-card p {
   font-size: 0.88rem;
   color: var(--color-text-muted);

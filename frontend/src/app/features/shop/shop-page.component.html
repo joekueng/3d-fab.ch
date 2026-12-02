@@ -18,29 +18,29 @@
           </div>
         </div>
 
-        <button
-          type="button"
+        <a
           class="category-link"
           [class.active]="!currentCategorySlug()"
-          (click)="navigateToCategory()"
+          [attr.aria-current]="!currentCategorySlug() ? 'page' : null"
+          [routerLink]="shopRouteService.shopRootCommands()"
         >
           <span class="category-name">{{
             "SHOP.ALL_CATEGORIES" | translate
           }}</span>
-        </button>
+        </a>
 
         <div class="category-list">
           @for (node of categoryNodes(); track trackByCategory($index, node)) {
-            <button
-              type="button"
+            <a
               class="category-link"
               [class.active]="node.current"
+              [attr.aria-current]="node.current ? 'page' : null"
               [style.--depth]="node.depth"
-              (click)="navigateToCategory(node.slug)"
+              [routerLink]="shopRouteService.shopRootCommands(node.slug)"
             >
               <span class="category-name">{{ node.name }}</span>
               <small class="category-count">{{ node.productCount }}</small>
-            </button>
+            </a>
           }
         </div>
       </app-card>

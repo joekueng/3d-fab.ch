@@ -1,4 +1,5 @@
 import { CanMatchFn, Routes } from '@angular/router';
+import { PRINTING_SERVICE_ROUTES } from './features/printing-services/service-pages';
 
 const SUPPORTED_LANGS = new Set(['it', 'en', 'de', 'fr']);
 
@@ -19,6 +20,7 @@ const appChildRoutes: Routes = [
       seoDescriptionKey: 'SEO.ROUTES.HOME.DESCRIPTION',
     },
   },
+  ...PRINTING_SERVICE_ROUTES,
   {
     path: 'calculator',
     loadChildren: () =>

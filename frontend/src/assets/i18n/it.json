@@ -39,8 +39,8 @@
     },
     "ROUTES": {
       "HOME": {
-        "TITLE": "Stampa 3D su misura in Ticino | Prototipi, ricambi e piccole serie - 3D fab",
-        "DESCRIPTION": "Servizio di stampa 3D in Ticino per prototipi, pezzi di ricambio e piccole serie. Shop tecnico e supporto CAD, con preventivo rapido da file STL."
+        "TITLE": "Stampa 3D su misura in Svizzera | 3D fab",
+        "DESCRIPTION": "Stampa 3D su misura in Ticino e in tutta la Svizzera. Prototipi, ricambi, piccole serie, plastici architettonici e progettazione CAD."
       },
       "CALCULATOR": {
         "TITLE": "Calcolatore preventivo stampa 3D | 3D fab",
@@ -605,9 +605,9 @@
   "HOME": {
     "JOURNEY": {
       "HERO_EYEBROW": "Stampa 3D, fatta in Svizzera",
-      "HERO_LINE_1": "Dalla tua idea.",
-      "HERO_LINE_2": "Al pezzo finito.",
-      "HERO_LEAD": "Carica il modello, scegli materiale e qualità e scopri il preventivo. Alla stampa e alla spedizione pensiamo noi.",
+      "HERO_LINE_1": "Stampa 3D",
+      "HERO_LINE_2": "su misura",
+      "HERO_LEAD": "Realizziamo prototipi, ricambi, piccole serie e modelli in scala per clienti in Ticino e in tutta la Svizzera. Carica il modello per un preventivo online o contattaci per la progettazione CAD.",
       "START_FILE": "Apri il calcolatore",
       "START_IDEA": "Parliamo della tua idea",
       "DISCOVER": "Scopri come funziona",
@@ -660,7 +660,7 @@
       "ARRIVE_TEXT": "Un prototipo da provare, un ricambio da montare o una piccola serie da utilizzare. Quello che era un file diventa una soluzione concreta.",
       "READY": "Il prossimo pezzo potrebbe essere il tuo.",
       "SERVICES_EYEBROW": "Pensato per quello che ti serve",
-      "SERVICES_TITLE": "Piccole idee. Possibilità concrete.",
+      "SERVICES_TITLE": "Servizi di stampa 3D e progettazione CAD",
       "CAP_1": "Verifica la forma, gli incastri e il funzionamento prima di passare alla produzione.",
       "CAP_2": "Ricambi, adattatori e componenti progettati per risolvere un’esigenza precisa.",
       "CAP_3": "Più pezzi dello stesso progetto, per test, attività e produzioni su misura.",
@@ -716,7 +716,7 @@
     "SEC_CAP_SUBTITLE": "Produzione su misura per prototipi, piccole serie e pezzi personalizzati.",
     "CAP_1_TITLE": "Prototipazione veloce",
     "CAP_1_TEXT": "Dal file digitale al modello fisico in 24/48 ore. Verifica ergonomia, incastri e funzionamento prima dello stampo definitivo.",
-    "CAP_2_TITLE": "Pezzi personalizzati",
+    "CAP_2_TITLE": "Ricambi e pezzi su misura",
     "CAP_2_TEXT": "Componenti unici impossibili da trovare in commercio. Riproduciamo parti rotte o creiamo adattamenti su misura.",
     "CAP_3_TITLE": "Piccole serie",
     "CAP_3_TEXT": "Produzione ponte o serie limitate (10-500 pezzi) con qualità ripetibile.",
@@ -1926,5 +1926,48 @@
     "CATALOG_ERROR": "Impossibile caricare le varianti. Ricarica i Media per riprovare.",
     "EDIT": "Modifica / sostituisci",
     "SAVE": "Salva modifiche"
+  },
+  "PRINTING_SERVICES": {
+    "RELATED": "Altri servizi di stampa 3D",
+    "PROTOTYPING": {
+      "TITLE": "Prototipazione rapida con stampa 3D",
+      "INTRO": "Realizziamo prototipi per verificare ingombri, incastri e funzionamento prima di passare alla produzione.",
+      "USES_TITLE": "Dal modello alla prova fisica",
+      "USES": "Per un prototipo di forma conta che le dimensioni e i dettagli siano leggibili. Per una prova funzionale conta anche come il pezzo viene montato e caricato. Possiamo valutare insieme il materiale, la qualità e l’orientamento di stampa in base a quello che vuoi verificare.",
+      "BRIEF_TITLE": "Cosa inviarci",
+      "BRIEF": "Carica il file 3D per calcolare il costo di una prima stampa. Se stai provando un meccanismo, indicaci le quote critiche, le parti che devono combaciare e cosa vuoi misurare nella prova. Puoi fare una prima iterazione su un singolo pezzo prima di ordinare più esemplari."
+    },
+    "SPARE_PARTS": {
+      "TITLE": "Ricambi e componenti stampati in 3D su misura",
+      "INTRO": "Realizziamo ricambi, adattatori e componenti personalizzati da un modello 3D, da un disegno quotato o a partire da un pezzo esistente.",
+      "USES_TITLE": "Come si ricostruisce un ricambio",
+      "USES": "Per un pomello, un distanziale o un adattatore occorre ricostruire soprattutto le superfici di contatto, i fori e gli agganci. La scelta del materiale dipende da come userai il pezzo e dall’esposizione a calore, carico o agenti esterni. Valutiamo la fattibilità in base a queste condizioni.",
+      "BRIEF_TITLE": "Cosa inviarci",
+      "BRIEF": "Inviaci foto da più lati con un riferimento di scala, le misure dei punti di montaggio e una descrizione del guasto o della modifica desiderata. Se hai già un file 3D pronto, puoi caricarlo nel calcolatore."
+    },
+    "SMALL_BATCHES": {
+      "TITLE": "Stampa 3D per piccole serie",
+      "INTRO": "Produciamo più esemplari dello stesso componente per assemblaggi, lotti pilota e piccole produzioni.",
+      "USES_TITLE": "Dal campione al lotto",
+      "USES": "Per pezzi che devono combaciare è utile provare un primo esemplare sul montaggio reale. Una volta approvato il campione possiamo concordare materiale, colore e impostazioni da riprendere per il lotto. Se sono previste varianti, indica quante unità servono per ciascuna.",
+      "BRIEF_TITLE": "Come chiedere un preventivo",
+      "BRIEF": "Per un modello pronto, imposta la quantità nel calcolatore. Per più versioni, una consegna in più riprese o verifiche sul primo pezzo, inviaci modello, quantità e data prevista. Le misure e i requisiti comuni vanno concordati prima di produrre l’intero lotto."
+    },
+    "CAD": {
+      "TITLE": "Progettazione e modellazione CAD per stampa 3D",
+      "INTRO": "Trasformiamo schizzi, foto, misure o pezzi esistenti in modelli 3D da stampare. Possiamo anche adattare un modello che hai già.",
+      "USES_TITLE": "Dal disegno al modello stampabile",
+      "USES": "Partiamo dalla funzione del pezzo e dai vincoli di montaggio. Un foro per una vite, una parete sottile e una superficie a vista richiedono scelte diverse. Definire questi dettagli prima di modellare aiuta a preparare un primo esemplare da provare.",
+      "BRIEF_TITLE": "Come descrivere il progetto",
+      "BRIEF": "Inviaci uno schizzo quotato o foto con le misure principali. Indica dove va montato il pezzo, che cosa deve fare e quali parti devono restare accessibili. Se il modello esiste già, allega il file originale e descrivi la modifica desiderata."
+    },
+    "ARCHITECTURE": {
+      "TITLE": "Stampa 3D di plastici architettonici",
+      "INTRO": "Stampiamo modelli in scala da file 3D per studi di volume e presentazioni di progetti architettonici.",
+      "USES_TITLE": "Scala, dettagli e assemblaggio",
+      "USES": "Per uno studio volumetrico contano la sagoma e i rapporti tra i volumi. Per un plastico da presentazione possono essere importanti anche facciate, aperture e parti removibili. Alla scala finale alcuni dettagli vanno semplificati o ispessiti. Per un modello grande valutiamo come dividere i volumi e dove far cadere le giunzioni.",
+      "BRIEF_TITLE": "Cosa inviare per valutare il plastico",
+      "BRIEF": "Mandaci il file 3D, la scala o le dimensioni finali, una vista di riferimento e la data di consegna desiderata. Indica quali elementi devono rimanere leggibili, il colore previsto e se base e volumi devono essere separati. Se hai ancora solo tavole o schizzi, contattaci per valutare la preparazione del modello."
+    }
   }
 }

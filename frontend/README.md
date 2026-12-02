@@ -118,6 +118,16 @@ the homepage or publish invented language alternates for them. The Express bridg
 propagates the status and disables caching, as it does for shop errors.
 Verify production HTTP responses with `npm run build && npm run check:seo-ssr`.
 
+List indexable public guides in `public/sitemap-static.xml` with their canonical
+URLs and reciprocal locale alternates. Express serves `robots.txt` and the two
+static sitemap files with `Cache-Control: no-cache` so crawlers and proxies can
+revalidate them when a deployment changes the content.
+
+Printing service pages reuse the guides layout. Their public routes and title
+keys are defined in `src/app/features/printing-services/service-pages.ts`.
+Keep each localized page linked from the homepage and in the static sitemap.
+The service-specific brief explains what customers should send for a quote.
+
 ## Product structured data
 
 `SeoService` must wait for the first completed router navigation before generating
@@ -143,6 +153,9 @@ with HTTP 200 after a failed API request, or add `noindex` for temporary outages
 503 already tells crawlers to retry. Existing localized error messages are shown
 instead of an indefinite loading state. Verify actual SSR HTTP responses, not only
 the component's response metadata, when changing this behavior.
+
+Shop category navigation uses router links so the canonical locale URLs appear
+as anchors in the server-rendered catalog.
 
 Product detail pages own a single JSON-LD script through
 `ProductStructuredDataService`. It is rendered on the server and updated with

@@ -35,6 +35,7 @@ import {
   HOME_MEDIA_REQUESTS,
 } from './home-page.config';
 import { HomeCapabilityCard, HomeCapabilityConfig } from './home-page.types';
+import { SERVICE_PATHS } from '../printing-services/service-pages';
 import {
   mediaAvifUrl,
   mediaFallbackUrl,
@@ -65,6 +66,7 @@ export class HomeComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private homeProjectAutoplayId: number | null = null;
   readonly languageService = inject(LanguageService);
+  protected readonly architectureServicePath = SERVICE_PATHS.ARCHITECTURE;
   readonly homeProjectAutoplayMs = 12000;
   readonly homeProjectAutoplayDuration = `${this.homeProjectAutoplayMs}ms`;
   readonly homeProjectAutoplayPaused = signal(false);

@@ -1421,7 +1421,7 @@
       "ARRIVE_TEXT": "Ein Prototyp zum Testen, ein Ersatzteil zum Einbauen oder eine Kleinserie zum Verwenden. Aus einer Datei wird eine konkrete Lösung.",
       "READY": "Das nächste Bauteil könnte deins sein.",
       "SERVICES_EYEBROW": "Für das, was du brauchst",
-      "SERVICES_TITLE": "Kleine Ideen. Konkrete Möglichkeiten.",
+      "SERVICES_TITLE": "3D-Druck und CAD-Dienstleistungen",
       "CAP_1": "Prüfe Form, Passung und Funktion vor der Produktion.",
       "CAP_2": "Ersatzteile, Adapter und Komponenten für einen konkreten Bedarf.",
       "CAP_3": "Mehrere Teile einer Konstruktion für Tests, Betriebe und individuelle Fertigung.",
@@ -1938,5 +1938,48 @@
     "CATALOG_ERROR": "Varianten konnten nicht geladen werden. Lade Medien erneut.",
     "EDIT": "Bearbeiten / ersetzen",
     "SAVE": "Änderungen speichern"
+  },
+  "PRINTING_SERVICES": {
+    "RELATED": "Weitere Leistungen im 3D-Druck",
+    "PROTOTYPING": {
+      "TITLE": "Schnelle Prototypen aus dem 3D-Drucker",
+      "INTRO": "Wir drucken Prototypen, damit du Form, Passung und Funktion vor der Produktion prüfen kannst.",
+      "USES_TITLE": "Vom Modell zum Test",
+      "USES": "Bei einem Anschauungsmodell stehen Proportionen und sichtbare Details im Vordergrund. Bei einem Funktionstest zählt auch, wie das Teil montiert und belastet wird. Material und Druckausrichtung richten sich nach dem Ziel des Tests.",
+      "BRIEF_TITLE": "Was wir von dir brauchen",
+      "BRIEF": "Lade deine 3D-Datei für eine erste Preisberechnung hoch. Bei einem Mechanismus helfen uns kritische Masse und Angaben dazu, welche Teile zusammenpassen müssen. Teste bei Bedarf zuerst ein einzelnes Exemplar."
+    },
+    "SPARE_PARTS": {
+      "TITLE": "Ersatzteile und Bauteile nach Mass aus dem 3D-Drucker",
+      "INTRO": "Wir fertigen Ersatzteile, Adapter und individuelle Bauteile nach 3D-Modellen, vermassten Zeichnungen oder vorhandenen Teilen.",
+      "USES_TITLE": "Ein passendes Ersatzteil planen",
+      "USES": "Bei einem Drehknopf, Distanzstück oder Adapter sind vor allem Anlageflächen, Bohrungen und Befestigungen wichtig. Teile uns mit, ob das Bauteil Wärme, Witterung oder wiederholten Belastungen ausgesetzt ist.",
+      "BRIEF_TITLE": "Was wir von dir brauchen",
+      "BRIEF": "Sende Fotos aus mehreren Blickwinkeln mit einem Massstab, die Einbaumasse und eine Beschreibung des Defekts oder der Änderung. Eine druckfertige 3D-Datei kannst du direkt im Kalkulator hochladen."
+    },
+    "SMALL_BATCHES": {
+      "TITLE": "3D-Druck für Kleinserien",
+      "INTRO": "Wir fertigen mehrere Exemplare desselben Bauteils für Baugruppen, Pilotserien und kleine Produktionslose.",
+      "USES_TITLE": "Vom Muster zur Serie",
+      "USES": "Bei Teilen, die genau zusammenpassen müssen, hilft ein Muster im tatsächlichen Einbau. Nach der Freigabe lassen sich Material, Farbe und Druckeinstellungen für die Serie festlegen. Gib bei mehreren Varianten die Stückzahl pro Variante an.",
+      "BRIEF_TITLE": "So erhältst du ein Angebot",
+      "BRIEF": "Für ein fertiges Modell gibst du die Stückzahl im Kalkulator ein. Bei mehreren Versionen, Teillieferungen oder einer Erstteilprüfung benötigen wir das Modell, die Stückzahlen und den gewünschten Termin."
+    },
+    "CAD": {
+      "TITLE": "CAD-Konstruktion und 3D-Modellierung für den 3D-Druck",
+      "INTRO": "Wir erstellen druckbare Modelle aus Skizzen, Fotos, Massen oder vorhandenen Teilen und passen bestehende 3D-Modelle an.",
+      "USES_TITLE": "Von der Skizze zum druckbaren Modell",
+      "USES": "Ausgangspunkt sind die Funktion und der Einbau. Eine Schraubenbohrung, eine dünne Wand und eine Sichtfläche stellen unterschiedliche Anforderungen. Diese Angaben helfen, das erste Teil für einen praktischen Test vorzubereiten.",
+      "BRIEF_TITLE": "So beschreibst du dein Projekt",
+      "BRIEF": "Sende eine vermasste Skizze oder Fotos mit den wichtigsten Massen. Erkläre, wo das Teil eingebaut wird, welche Aufgabe es erfüllt und welche Stellen zugänglich bleiben sollen. Bei einem vorhandenen Modell benötigen wir die Originaldatei und die gewünschte Änderung."
+    },
+    "ARCHITECTURE": {
+      "TITLE": "3D-Druck für Architekturmodelle",
+      "INTRO": "Wir drucken massstäbliche Modelle aus 3D-Dateien für Volumenstudien und Architekturpräsentationen.",
+      "USES_TITLE": "Massstab, Details und Zusammenbau",
+      "USES": "Bei Volumenstudien stehen Form und Grössenverhältnisse im Vordergrund. Bei Präsentationsmodellen können Fassaden, Öffnungen und abnehmbare Teile wichtig sein. Feine Details müssen im Zielmassstab gegebenenfalls vereinfacht oder verstärkt werden. Bei grossen Modellen prüfen wir die Teilung und Montage.",
+      "BRIEF_TITLE": "Angaben für die Modellprüfung",
+      "BRIEF": "Sende die 3D-Datei, den Massstab oder die Zielmasse, eine Referenzansicht und den gewünschten Termin. Gib an, welche Details sichtbar bleiben müssen und ob Sockel und Baukörper getrennt sein sollen. Falls nur Pläne oder Skizzen vorliegen, besprechen wir die Modellvorbereitung."
+    }
   }
 }

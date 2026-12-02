@@ -10,6 +10,7 @@ export interface HomeCapabilityConfig {
   usageKey: HomeCapabilityUsageKey;
   titleKey: string;
   textKey: string;
+  servicePath: string;
 }
 
 export interface HomeCapabilityCard extends HomeCapabilityConfig {

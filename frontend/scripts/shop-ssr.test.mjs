@@ -13,7 +13,9 @@ test('shop SSR reaches the internal API without the E2E routing override', async
     received.push({ path: url.pathname, lang: url.searchParams.get('lang') });
     res.setHeader('Content-Type', 'application/json');
     if (url.pathname === '/api/shop/categories') {
-      res.end('[]');
+      res.end(JSON.stringify([
+        { id: 'bike', slug: 'bike-accessories', name: 'Bike accessories', productCount: 1, children: [] },
+      ]));
     } else if (url.pathname === '/api/shop/products') {
       res.statusCode = failCatalog ? 500 : 200;
       res.end(JSON.stringify({ category: null, categorySlug: null, featuredOnly: null, products: [] }));
@@ -51,16 +53,17 @@ test('shop SSR reaches the internal API without the E2E routing override', async
     // The public host must never be contacted for catalogue discovery. No Basic
     // Auth is supplied: this also models a proxy stripping its credentials.
     const options = { headers: { Host: 'public-shop.invalid' }, signal: AbortSignal.timeout(15000) };
-    const responses = await Promise.all(['it', 'fr'].map(lang => fetch(`${origin}/${lang}/shop`, options)));
-    for (const response of responses) {
+    const languages = ['it', 'fr'];
+    await Promise.all(languages.map(async lang => {
+      const response = await fetch(`${origin}/${lang}/shop`, options);
       assert.equal(response.status, 200);
-      assert.match(await response.text(), /shop-hero/);
-    }
-    for (const lang of ['it', 'fr']) {
+      const html = await response.text();
+      assert.match(html, /shop-hero/);
+      assert.match(html, new RegExp(`<a\\b[^>]+href="/${lang}/shop/bike-accessories"`));
       for (const path of ['/api/shop/categories', '/api/shop/products']) {
         assert.ok(received.some(call => call.path === path && call.lang === lang), `${path} lang=${lang}`);
       }
-    }
+    }));
     failCatalog = true;
     const unavailable = await fetch(`${origin}/it/shop`, { ...options, signal: AbortSignal.timeout(15000) });
     assert.equal(unavailable.status, 503);

@@ -1,4 +1,5 @@
 import { PublicMediaUsageCollectionMap } from '../../core/services/public-media.service';
+import { SERVICE_PATHS } from '../printing-services/service-pages';
 import { HomeCapabilityConfig } from './home-page.types';
 
 export const EMPTY_MEDIA_COLLECTIONS: PublicMediaUsageCollectionMap = {};
@@ -8,21 +9,25 @@ export const HOME_CAPABILITY_CONFIGS: readonly HomeCapabilityConfig[] = [
     usageKey: 'capability-prototyping',
     titleKey: 'HOME.CAP_1_TITLE',
     textKey: 'HOME.CAP_1_TEXT',
+    servicePath: SERVICE_PATHS.PROTOTYPING,
   },
   {
     usageKey: 'capability-custom-parts',
     titleKey: 'HOME.CAP_2_TITLE',
     textKey: 'HOME.CAP_2_TEXT',
+    servicePath: SERVICE_PATHS.SPARE_PARTS,
   },
   {
     usageKey: 'capability-small-series',
     titleKey: 'HOME.CAP_3_TITLE',
     textKey: 'HOME.CAP_3_TEXT',
+    servicePath: SERVICE_PATHS.SMALL_BATCHES,
   },
   {
     usageKey: 'capability-cad',
     titleKey: 'HOME.CAP_4_TITLE',
     textKey: 'HOME.CAP_4_TEXT',
+    servicePath: SERVICE_PATHS.CAD,
   },
 ];
 
