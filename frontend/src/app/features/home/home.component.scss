@@ -251,6 +251,12 @@
 }
 .home-project-actions {
   margin-top: 1.5rem;
+  flex-direction: row;
+  align-items: center;
+}
+.home-project-actions a {
+  overflow-wrap: anywhere;
+  text-decoration: none;
 }
 .home-project-media {
   aspect-ratio: 3 / 2;

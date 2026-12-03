@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
-import { map, Observable } from 'rxjs';
+import { combineLatest, map, Observable } from 'rxjs';
 import { HomeProjectService } from '../../core/services/home-project.service';
 import { LanguageService } from '../../core/services/language.service';
 import {
@@ -17,7 +17,12 @@ import {
   mediaWebpUrl,
 } from '../home/home-image.util';
 import { withHomeMediaPreview } from '../home/home-media-preview';
-import { PrintingService, SERVICE_MEDIA, SERVICE_PATHS } from './service-pages';
+import {
+  ARCHITECTURE_PAGE_MEDIA,
+  PrintingService,
+  SERVICE_MEDIA,
+  SERVICE_PATHS,
+} from './service-pages';
 
 interface ServicePhoto {
   avifUrl: string | null;
@@ -38,12 +43,16 @@ export class ServicePageComponent {
   private readonly media = inject(PublicMediaService);
   private readonly source = SERVICE_MEDIA[this.service];
   private readonly failedPhotos = signal<ReadonlySet<string>>(new Set());
-  private readonly loadedPhoto = toSignal(this.loadPhoto(), {
-    initialValue: null,
+  private readonly loadedPhotos = toSignal(this.loadPhotos(), {
+    initialValue: [],
   });
 
   protected readonly languageService = inject(LanguageService);
   protected readonly contentKey: string = this.routeData['contentKey'];
+  protected readonly architectureBenefits =
+    this.service === 'ARCHITECTURE'
+      ? (['SPEED', 'ACCURACY', 'COLORS'] as const)
+      : [];
   protected readonly relatedServices = Object.entries(SERVICE_PATHS).filter(
     ([service]) => service !== this.service,
   );
@@ -61,8 +70,10 @@ export class ServicePageComponent {
   });
   protected readonly photo = computed(() => {
     const failed = this.failedPhotos();
-    const loaded = this.loadedPhoto();
-    if (loaded && !failed.has(loaded.fallbackUrl)) return loaded;
+    const loaded = this.loadedPhotos().find(
+      (photo) => photo && !failed.has(photo.fallbackUrl),
+    );
+    if (loaded) return loaded;
     const preview = this.previewPhoto();
     return preview && !failed.has(preview.fallbackUrl) ? preview : null;
   });
@@ -71,10 +82,10 @@ export class ServicePageComponent {
     this.failedPhotos.update((failed) => new Set([...failed, url]));
   }
 
-  private loadPhoto(): Observable<ServicePhoto | null> {
+  private loadPhotos(): Observable<readonly (ServicePhoto | null)[]> {
     const source = this.source;
     if ('projectSlug' in source) {
-      return inject(HomeProjectService)
+      const projectPhoto = inject(HomeProjectService)
         .getProjects()
         .pipe(
           map((projects) => {
@@ -92,11 +103,18 @@ export class ServicePageComponent {
               : null;
           }),
         );
+      const dedicatedPhoto = this.media
+        .getUsageMedia(
+          ARCHITECTURE_PAGE_MEDIA.usageType,
+          ARCHITECTURE_PAGE_MEDIA.usageKey,
+        )
+        .pipe(map((items) => this.pickPhoto(items)));
+      return combineLatest([dedicatedPhoto, projectPhoto]);
     }
 
     return this.media
       .getUsageMedia('HOME_SECTION', source.usageKey)
-      .pipe(map((items) => this.pickPhoto(items)));
+      .pipe(map((items) => [this.pickPhoto(items)]));
   }
 
   private pickPhoto(items: readonly PublicMediaImage[]): ServicePhoto | null {

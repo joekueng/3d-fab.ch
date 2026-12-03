@@ -34,7 +34,11 @@ import {
   HOME_CAPABILITY_CONFIGS,
   HOME_MEDIA_REQUESTS,
 } from './home-page.config';
-import { HomeCapabilityCard, HomeCapabilityConfig } from './home-page.types';
+import {
+  HomeCapabilityCard,
+  HomeCapabilityConfig,
+  HomeProjectSlide,
+} from './home-page.types';
 import {
   mediaAvifUrl,
   mediaFallbackUrl,
@@ -71,10 +75,16 @@ export class HomeComponent {
 
   readonly homeProjects = toSignal(
     this.isBrowser
-      ? this.homeProjectService.getProjects()
-      : of([] as readonly HomeProject[]),
+      ? this.homeProjectService
+          .getProjects()
+          .pipe(
+            map((projects) =>
+              projects.map((project) => this.toProjectSlide(project)),
+            ),
+          )
+      : of<readonly HomeProjectSlide[]>([]),
     {
-      initialValue: [] as readonly HomeProject[],
+      initialValue: [],
     },
   );
 
@@ -279,22 +289,46 @@ export class HomeComponent {
     return mediaWebpUrl(project.image);
   }
 
-  homeProjectDescriptionHtml(project: HomeProject): string {
+  private toProjectSlide(project: HomeProject): HomeProjectSlide {
     const description = String(project.description ?? '').trim();
-    if (!description) {
-      return '';
+    const actions: HomeProjectSlide['actions'] = [];
+    if (!description || !this.containsHtmlMarkup(description)) {
+      const descriptionHtml = description
+        ? description
+            .replace(/\r\n?/g, '\n')
+            .split(/\n{2,}/)
+            .map(
+              (paragraph) =>
+                `<p>${this.escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`,
+            )
+            .join('')
+        : '';
+      return { ...project, descriptionHtml, actions };
     }
-    if (this.containsHtmlMarkup(description)) {
-      return description;
-    }
-    return description
-      .replace(/\r\n?/g, '\n')
-      .split(/\n{2,}/)
-      .map(
-        (paragraph) =>
-          `<p>${this.escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`,
+
+    const template = this.document.createElement('template');
+    template.innerHTML = description;
+    // Progetti home appends each configured button as a standalone link paragraph.
+    for (const block of Array.from(template.content.children)) {
+      const link = block.matches('a[href]')
+        ? block
+        : block.matches('p, div') && block.children.length === 1
+          ? block.firstElementChild
+          : null;
+      if (!link?.matches('a[href]')) continue;
+      const label = link.textContent?.trim();
+      const href = link.getAttribute('href')?.trim();
+      if (
+        !label ||
+        label !== block.textContent?.trim() ||
+        !href ||
+        !/^(?:https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(href)
       )
-      .join('');
+        continue;
+      actions.push({ href, label });
+      block.remove();
+    }
+    return { ...project, descriptionHtml: template.innerHTML.trim(), actions };
   }
 
   homeProjectDetailImageFallbackUrl(project: HomeProject): string | null {

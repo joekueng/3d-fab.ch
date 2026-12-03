@@ -1926,8 +1926,22 @@
     "EDIT": "Edit / replace",
     "SAVE": "Save changes"
   },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Services",
+    "DESCRIPTION": "Images for the service pages.",
+    "ARCHITECTURE_PHOTO": "Architecture main photo",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Upload or select a photo for the Architecture page. If no photo is assigned, the page uses the carousel photo."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Link in description",
+    "NEW": "New link",
+    "TEXT": "Link text",
+    "URL": "Link address",
+    "INVALID_URL": "Enter a valid URL or a path starting with /.",
+    "ADD": "Add button",
+    "UPDATE": "Update in description"
+  },
   "PRINTING_SERVICES": {
-    "ADD_ARCHITECTURE_LINK": "Add a link to the architecture page",
     "BACK_HOME": "Back to the homepage",
     "RELATED": "Other 3D printing services",
     "PROTOTYPING": {
@@ -1964,11 +1978,26 @@
     },
     "ARCHITECTURE": {
       "TITLE": "3D printing for architectural scale models",
-      "INTRO": "We print scale models from 3D files for massing studies and architectural presentations.",
-      "USES_TITLE": "Scale, detail and assembly",
-      "USES": "For a massing study, focus on the shapes and relationships between volumes. Facades, openings and removable parts can matter in a presentation model. Small details may need to be simplified or thickened at the final scale. Larger models can be assessed for splitting and assembly.",
+      "INTRO": "We make scale models to assess a building’s massing or present a design. We can start from a 3D model or from the project drawings.",
+      "USES_TITLE": "From drawings to a printable model",
+      "USES": "We developed custom software that helps us reconstruct building geometry from DWG and DXF files. We adapt the model to its final scale, checking which openings and details need to stay legible and where to split the volumes for printing and assembly.",
       "BRIEF_TITLE": "What to send for a model quote",
-      "BRIEF": "Include the 3D file, desired scale or final dimensions, a reference view and target date. Mark the details that must be readable and say if the base and buildings should be separate. If you only have plans or sketches, contact us to discuss preparing the model."
+      "BRIEF": "Send the available DWG or DXF drawings, or your 3D model. Include the desired scale, deadline and details you want to highlight. If you have a reference view, attach it so we can understand how you plan to present the project.",
+      "BENEFITS": {
+        "TITLE": "Benefits of 3D-printed scale models",
+        "SPEED": {
+          "TITLE": "Speed",
+          "TEXT": "We go from a digital model to a physical model without building each part by hand. If the design changes, we can reprint only the parts that have changed."
+        },
+        "ACCURACY": {
+          "TITLE": "Accuracy",
+          "TEXT": "We preserve the proportions of the design at the agreed scale. We check which details, such as frames and openings, can be reproduced clearly."
+        },
+        "COLORS": {
+          "TITLE": "Different colours and materials",
+          "TEXT": "We can use different colours for windows, facades, roofs and the base. We can also assess translucent materials for glazing on request."
+        }
+      }
     }
   }
 }

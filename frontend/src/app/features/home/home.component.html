@@ -194,10 +194,10 @@
                       {{ project.title }}
                     </h2>
                   }
-                  @if (project.description) {
+                  @if (project.descriptionHtml) {
                     <div
                       class="home-project-description ui-section-display-subtitle ui-rich-text-content"
-                      [innerHTML]="homeProjectDescriptionHtml(project)"
+                      [innerHTML]="project.descriptionHtml"
                     ></div>
                   }
                   @if (
@@ -223,6 +223,14 @@
                       [routerLink]="languageService.localizedPath('/contact')"
                       >{{ "HOME.PROJECTS_CTA_CONTACT" | translate }}</app-button
                     >
+                    @for (action of project.actions; track $index) {
+                      <a
+                        class="ui-button ui-button--secondary"
+                        [href]="action.href"
+                      >
+                        {{ action.label }}
+                      </a>
+                    }
                   </div>
                 </div>
 

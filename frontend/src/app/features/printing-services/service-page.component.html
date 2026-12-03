@@ -62,6 +62,36 @@
       </section>
     </div>
 
+    @if (architectureBenefits.length) {
+      <section
+        class="ui-guide-section"
+        aria-labelledby="service-benefits-title"
+      >
+        <h2 class="ui-guide-title" id="service-benefits-title">
+          {{ "PRINTING_SERVICES.ARCHITECTURE.BENEFITS.TITLE" | translate }}
+        </h2>
+        <div class="service-benefits">
+          @for (benefit of architectureBenefits; track benefit) {
+            <div class="ui-section-card">
+              <h3 class="ui-card-title">
+                {{
+                  "PRINTING_SERVICES.ARCHITECTURE.BENEFITS." +
+                    benefit +
+                    ".TITLE" | translate
+                }}
+              </h3>
+              <p class="ui-guide-note">
+                {{
+                  "PRINTING_SERVICES.ARCHITECTURE.BENEFITS." + benefit + ".TEXT"
+                    | translate
+                }}
+              </p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
     <nav class="ui-guide-section" aria-labelledby="related-services-title">
       <h2 class="ui-guide-title" id="related-services-title">
         {{ "PRINTING_SERVICES.RELATED" | translate }}

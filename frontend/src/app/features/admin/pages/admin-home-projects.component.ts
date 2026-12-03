@@ -30,6 +30,7 @@ import {
 import { AppButtonComponent } from '../../../shared/components/app-button/app-button.component';
 import { AppCheckboxComponent } from '../../../shared/components/app-checkbox/app-checkbox.component';
 import { AppInputComponent } from '../../../shared/components/app-input/app-input.component';
+import { AppSelectComponent } from '../../../shared/components/app-select/app-select.component';
 import { AdminLanguageToolbarComponent } from '../../../shared/components/admin-language-toolbar/admin-language-toolbar.component';
 import {
   ADMIN_LANGUAGE_LABELS,
@@ -105,6 +106,7 @@ const MEDIA_LANGUAGE_LABELS = ADMIN_LANGUAGE_LABELS satisfies Readonly<
     AppButtonComponent,
     AppCheckboxComponent,
     AppInputComponent,
+    AppSelectComponent,
     AdminLanguageToolbarComponent,
     AdminShopRichTextEditorComponent,
   ],
@@ -121,7 +123,12 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
 
   readonly mediaLanguages = SUPPORTED_MEDIA_LANGUAGES;
   readonly mediaLanguageLabels = MEDIA_LANGUAGE_LABELS;
-  protected readonly architectureSlug = SERVICE_MEDIA.ARCHITECTURE.projectSlug;
+  protected descriptionLinks: { value: number; label: string; href: string }[] =
+    [];
+  protected linkIndex = -1;
+  protected linkText = '';
+  protected linkUrl = '';
+  protected invalidLinkUrl = false;
 
   projects: AdminHomeProject[] = [];
   loading = true;
@@ -140,32 +147,103 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
     this.revokeImagePreview();
   }
 
-  protected addArchitectureLink(): void {
-    if (!this.isBrowser) return;
-    const language = this.form.activeLanguage;
-    const title =
-      this.form.titles[language].trim() || this.form.titles.it.trim();
-    if (!title) return;
-
-    const url = new URL(
-      `/${language}/${SERVICE_PATHS.ARCHITECTURE}`,
-      this.document.location.origin,
-    );
-    const description = this.form.descriptions[language];
-    const parsed = new DOMParser().parseFromString(description, 'text/html');
+  protected updateProjectDescription(description: string): void {
+    const previousLink = this.descriptionLinks[this.linkIndex];
+    this.form.descriptions[this.form.activeLanguage] = description;
+    this.refreshDescriptionLinks();
+    const currentLink = this.descriptionLinks[this.linkIndex];
     if (
-      Array.from(parsed.querySelectorAll('a')).some(
-        (link) => link.href === url.href,
-      )
-    )
-      return;
+      previousLink &&
+      (previousLink.href !== currentLink?.href ||
+        previousLink.label !== currentLink?.label)
+    ) {
+      this.selectDescriptionLink(-1);
+    }
+  }
 
-    const paragraph = this.document.createElement('p');
-    const link = this.document.createElement('a');
+  protected selectDescriptionLink(index: number): void {
+    this.linkIndex = index;
+    this.invalidLinkUrl = false;
+    const link =
+      this.parseDescription()?.querySelectorAll<HTMLAnchorElement>('a[href]')[
+        index
+      ];
+    const language = this.form.activeLanguage;
+    const architecture =
+      this.form.slug === SERVICE_MEDIA.ARCHITECTURE.projectSlug;
+    this.linkText =
+      link?.textContent ?? (architecture ? this.form.titles[language] : '');
+    this.linkUrl =
+      link?.getAttribute('href') ??
+      (architecture ? `/${language}/${SERVICE_PATHS.ARCHITECTURE}` : '');
+  }
+
+  protected applyDescriptionLink(): void {
+    const description = this.parseDescription();
+    const text = this.linkText.trim();
+    if (!description || !text) return;
+
+    let url: URL;
+    try {
+      const value = this.linkUrl.trim();
+      url =
+        value.startsWith('/') && !value.startsWith('//')
+          ? new URL(value, this.document.location.origin)
+          : new URL(value);
+    } catch {
+      this.invalidLinkUrl = true;
+      return;
+    }
+    this.invalidLinkUrl =
+      !['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol) ||
+      Boolean(url.username || url.password);
+    if (this.invalidLinkUrl) return;
+
+    const links = Array.from(
+      description.querySelectorAll<HTMLAnchorElement>('a[href]'),
+    );
+    const existing =
+      links[this.linkIndex] ?? links.find((link) => link.href === url.href);
+    const link = existing ?? description.createElement('a');
     link.href = url.href;
-    link.textContent = title;
-    paragraph.append(link);
-    this.form.descriptions[language] = description + paragraph.outerHTML;
+    link.textContent = text;
+    if (!existing) {
+      const paragraph = description.createElement('p');
+      paragraph.append(link);
+      description.body.append(paragraph);
+    }
+    this.form.descriptions[this.form.activeLanguage] =
+      description.body.innerHTML;
+    this.refreshDescriptionLinks();
+    this.selectDescriptionLink(
+      existing ? links.indexOf(existing) : links.length,
+    );
+  }
+
+  private parseDescription(): Document | null {
+    return this.isBrowser
+      ? new DOMParser().parseFromString(
+          this.form.descriptions[this.form.activeLanguage],
+          'text/html',
+        )
+      : null;
+  }
+
+  private refreshDescriptionLinks(): void {
+    this.descriptionLinks = Array.from(
+      this.parseDescription()?.querySelectorAll<HTMLAnchorElement>('a[href]') ??
+        [],
+      (link, value) => ({
+        value,
+        label: link.textContent?.trim() || link.href,
+        href: link.href,
+      }),
+    );
+  }
+
+  private resetDescriptionLinkEditor(): void {
+    this.refreshDescriptionLinks();
+    this.selectDescriptionLink(this.descriptionLinks.length === 1 ? 0 : -1);
   }
 
   get selectedProject(): AdminHomeProject | null {
@@ -238,6 +316,7 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
       (this.projects.at(-1)?.sortOrder ?? -1) + 1,
     );
     this.resetImageForm();
+    this.resetDescriptionLinkEditor();
   }
 
   editProject(project: AdminHomeProject, showMessage = false): void {
@@ -282,6 +361,7 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
       overwriteExistingTranslations: this.form.overwriteExistingTranslations,
     };
     this.resetImageForm();
+    this.resetDescriptionLinkEditor();
     if (showMessage) {
       this.successMessage = 'Progetto selezionato.';
     }
@@ -289,6 +369,7 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
 
   setProjectLanguage(language: AdminMediaLanguage): void {
     this.form.activeLanguage = language;
+    this.resetDescriptionLinkEditor();
   }
 
   setImageLanguage(language: AdminMediaLanguage): void {
@@ -726,6 +807,7 @@ export class AdminHomeProjectsComponent implements OnInit, OnDestroy {
       overwriteExisting,
       response.targetLanguages,
     );
+    this.resetDescriptionLinkEditor();
   }
 
   private applyProjectImageTranslation(

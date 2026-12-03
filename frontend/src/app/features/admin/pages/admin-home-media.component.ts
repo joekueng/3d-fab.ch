@@ -1,5 +1,7 @@
 import { TranslatePipe } from '@ngx-translate/core';
 import { CalculatorOptionsService } from '../../calculator/services/calculator-options.service';
+import { ARCHITECTURE_PAGE_MEDIA } from '../../printing-services/service-pages';
+import { buildPublicMediaUsageScopeKey } from '../../../core/services/public-media.service';
 import { compareColorHex } from '../../../core/constants/colors.const';
 import type { PricingExample } from '../../../core/services/public-media.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -45,12 +47,14 @@ type MediaCollectionId =
   | 'materials'
   | 'about'
   | 'filaments'
+  | 'services'
   | 'pricing';
 type MediaUsageType =
   | 'HOME_SECTION'
   | 'ABOUT_MEMBER'
   | 'MATERIALS_PAGE'
   | 'FILAMENT_VARIANT'
+  | 'SERVICE_PAGE'
   | 'PRICING_EXAMPLE';
 type MediaVariantName = 'card' | 'hero';
 
@@ -155,6 +159,11 @@ export class AdminHomeMediaComponent implements OnInit, OnDestroy {
       description: 'ADMIN_GUIDES.PRICING_DESCRIPTION',
     },
     {
+      id: 'services',
+      title: 'ADMIN_SERVICE_MEDIA.COLLECTION',
+      description: 'ADMIN_SERVICE_MEDIA.DESCRIPTION',
+    },
+    {
       id: 'home',
       title: 'Home',
       description: 'Gallery principali e card capability.',
@@ -185,6 +194,12 @@ export class AdminHomeMediaComponent implements OnInit, OnDestroy {
       description: 'ADMIN_GUIDES.PRICING_DESCRIPTION',
     },
     {
+      id: 'service-pages',
+      collectionId: 'services',
+      title: 'PRINTING_SERVICES.ARCHITECTURE.TITLE',
+      description: 'ADMIN_SERVICE_MEDIA.DESCRIPTION',
+    },
+    {
       id: 'home-galleries',
       collectionId: 'home',
       title: 'Gallery e visual principali',
@@ -211,6 +226,18 @@ export class AdminHomeMediaComponent implements OnInit, OnDestroy {
   ];
 
   private readonly staticSectionConfigs: readonly MediaSectionConfig[] = [
+    {
+      ...ARCHITECTURE_PAGE_MEDIA,
+      id: buildPublicMediaUsageScopeKey(
+        ARCHITECTURE_PAGE_MEDIA.usageType,
+        ARCHITECTURE_PAGE_MEDIA.usageKey,
+      ),
+      collectionId: 'services',
+      groupId: 'service-pages',
+      title: 'ADMIN_SERVICE_MEDIA.ARCHITECTURE_PHOTO',
+      description: 'ADMIN_SERVICE_MEDIA.ARCHITECTURE_PHOTO_DESCRIPTION',
+      preferredVariantName: 'hero',
+    },
     ...(['functional', 'decorative', 'series'] as const).map((key) => ({
       id: `PRICING_EXAMPLE::${key}`,
       usageType: 'PRICING_EXAMPLE' as const,

@@ -1939,8 +1939,22 @@
     "EDIT": "Bearbeiten / ersetzen",
     "SAVE": "Änderungen speichern"
   },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Dienstleistungen",
+    "DESCRIPTION": "Bilder für die Dienstleistungsseiten.",
+    "ARCHITECTURE_PHOTO": "Hauptfoto für Architektur",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Lade ein Foto für die Architekturseite hoch oder wähle eines aus. Ohne eigenes Foto verwendet die Seite das Bild aus dem Karussell."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Link in der Beschreibung",
+    "NEW": "Neuer Link",
+    "TEXT": "Linktext",
+    "URL": "Linkadresse",
+    "INVALID_URL": "Gib eine gültige URL oder einen Pfad ein, der mit / beginnt.",
+    "ADD": "Schaltfläche hinzufügen",
+    "UPDATE": "In der Beschreibung aktualisieren"
+  },
   "PRINTING_SERVICES": {
-    "ADD_ARCHITECTURE_LINK": "Link zur Architekturseite hinzufügen",
     "BACK_HOME": "Zurück zur Startseite",
     "RELATED": "Weitere Leistungen im 3D-Druck",
     "PROTOTYPING": {
@@ -1977,11 +1991,26 @@
     },
     "ARCHITECTURE": {
       "TITLE": "3D-Druck für Architekturmodelle",
-      "INTRO": "Wir drucken massstäbliche Modelle aus 3D-Dateien für Volumenstudien und Architekturpräsentationen.",
-      "USES_TITLE": "Massstab, Details und Zusammenbau",
-      "USES": "Bei Volumenstudien stehen Form und Grössenverhältnisse im Vordergrund. Bei Präsentationsmodellen können Fassaden, Öffnungen und abnehmbare Teile wichtig sein. Feine Details müssen im Zielmassstab gegebenenfalls vereinfacht oder verstärkt werden. Bei grossen Modellen prüfen wir die Teilung und Montage.",
+      "INTRO": "Wir fertigen massstäbliche Modelle, um die Baukörper eines Gebäudes zu beurteilen oder einen Entwurf zu präsentieren. Als Grundlage dienen ein 3D-Modell oder die Projektpläne.",
+      "USES_TITLE": "Von den Plänen zum druckbaren Modell",
+      "USES": "Wir haben eine eigene Software entwickelt, mit der wir die Gebäudegeometrie aus DWG- und DXF-Dateien rekonstruieren können. Wir passen das Modell an den Zielmassstab an und prüfen, welche Öffnungen und Details erkennbar bleiben sollen und wo sich die Baukörper für Druck und Montage sinnvoll teilen lassen.",
       "BRIEF_TITLE": "Angaben für die Modellprüfung",
-      "BRIEF": "Sende die 3D-Datei, den Massstab oder die Zielmasse, eine Referenzansicht und den gewünschten Termin. Gib an, welche Details sichtbar bleiben müssen und ob Sockel und Baukörper getrennt sein sollen. Falls nur Pläne oder Skizzen vorliegen, besprechen wir die Modellvorbereitung."
+      "BRIEF": "Schick uns die verfügbaren DWG- oder DXF-Pläne oder dein 3D-Modell. Gib den gewünschten Massstab, den Liefertermin und die Details an, die du hervorheben möchtest. Eine Referenzansicht hilft uns, die geplante Präsentation zu verstehen.",
+      "BENEFITS": {
+        "TITLE": "Vorteile von Architekturmodellen aus dem 3D-Druck",
+        "SPEED": {
+          "TITLE": "Schnelligkeit",
+          "TEXT": "Aus dem digitalen Modell entsteht ein physisches Modell, ohne jedes Teil von Hand zu bauen. Bei einer Änderung können wir einzelne Bauteile neu drucken."
+        },
+        "ACCURACY": {
+          "TITLE": "Genauigkeit",
+          "TEXT": "Wir erhalten die Proportionen des Entwurfs im vereinbarten Massstab. Wir prüfen, welche Details wie Rahmen und Öffnungen klar reproduzierbar sind."
+        },
+        "COLORS": {
+          "TITLE": "Unterschiedliche Farben und Materialien",
+          "TEXT": "Fenster, Fassaden, Dächer und Sockel lassen sich farblich unterscheiden. Auf Wunsch prüfen wir lichtdurchlässige Materialien für die Verglasung."
+        }
+      }
     }
   }
 }

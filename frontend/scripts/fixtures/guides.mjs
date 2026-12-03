@@ -6,7 +6,7 @@ import { options, mediaUsageResponse } from "./guides-data.mjs";
 
 export async function startGuidesFixture() {
   const requests = [];
-  const state = { failOptions: false, failMedia: false, hideExamples: false };
+  const state = { failOptions: false, failMedia: false, hideExamples: false, architecturePhoto: false };
   const backend = createServer((req, res) => {
     const url = new URL(req.url, "http://fixture");
     requests.push({
@@ -32,6 +32,22 @@ export async function startGuidesFixture() {
       ];
       res.statusCode = state.failMedia ? 503 : 200;
       res.end(JSON.stringify(state.failMedia ? [] : projects));
+    } else if (
+      url.pathname === "/api/public/media/usages" &&
+      url.searchParams.get("usageType") === "SERVICE_PAGE" &&
+      url.searchParams.get("usageKey") === "architecture"
+    ) {
+      res.statusCode = state.failMedia ? 503 : 200;
+      res.end(JSON.stringify(state.architecturePhoto && !state.failMedia ? [
+        {
+          mediaAssetId: "synthetic-architecture-photo",
+          usageType: "SERVICE_PAGE",
+          usageKey: "architecture",
+          altText: "Dedicated architecture photo fixture",
+          isPrimary: true,
+          hero: { jpegUrl: "/__fixtures/sample-3.svg" },
+        },
+      ] : []));
     } else if (url.pathname === "/api/public/media/usages") {
       res.statusCode = state.failMedia ? 503 : 200;
       res.end(

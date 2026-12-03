@@ -1934,8 +1934,22 @@
     "EDIT": "Modifier / remplacer",
     "SAVE": "Enregistrer les modifications"
   },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Services",
+    "DESCRIPTION": "Images des pages de services.",
+    "ARCHITECTURE_PHOTO": "Photo principale de la page Architecture",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Importe ou sélectionne une photo pour la page Architecture. Sans photo dédiée, la page utilise celle du carrousel."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Lien dans la description",
+    "NEW": "Nouveau lien",
+    "TEXT": "Texte du lien",
+    "URL": "Adresse du lien",
+    "INVALID_URL": "Saisis une URL valide ou un chemin qui commence par /.",
+    "ADD": "Ajouter un bouton",
+    "UPDATE": "Mettre à jour dans la description"
+  },
   "PRINTING_SERVICES": {
-    "ADD_ARCHITECTURE_LINK": "Ajouter un lien vers la page Architecture",
     "BACK_HOME": "Retour à l’accueil",
     "RELATED": "Autres services d’impression 3D",
     "PROTOTYPING": {
@@ -1972,11 +1986,26 @@
     },
     "ARCHITECTURE": {
       "TITLE": "Impression 3D de maquettes architecturales",
-      "INTRO": "Nous imprimons des maquettes à l’échelle à partir de fichiers 3D pour les études de volume et les présentations de projets.",
-      "USES_TITLE": "Échelle, détails et assemblage",
-      "USES": "Pour une étude de volume, l’essentiel est de lire les formes et les rapports entre les volumes. Pour une présentation, les façades, les ouvertures et les éléments amovibles peuvent aussi compter. À l’échelle finale, certains détails doivent être simplifiés ou épaissis. Pour une grande maquette, nous évaluons le découpage et les jonctions.",
+      "INTRO": "Nous réalisons des maquettes à l’échelle pour étudier les volumes d’un bâtiment ou présenter un projet. Nous pouvons partir d’un modèle 3D ou des plans du projet.",
+      "USES_TITLE": "Des plans à la maquette imprimable",
+      "USES": "Nous avons développé un logiciel sur mesure pour nous aider à reconstruire la géométrie des bâtiments à partir de fichiers DWG et DXF. Nous adaptons le modèle à l’échelle finale en vérifiant quels détails et ouvertures doivent rester lisibles et où séparer les volumes pour faciliter l’impression et l’assemblage.",
       "BRIEF_TITLE": "Informations pour évaluer la maquette",
-      "BRIEF": "Envoie le fichier 3D, l’échelle ou les dimensions finales, une vue de référence et la date souhaitée. Précise quels éléments doivent rester lisibles et si le socle et les volumes doivent être séparés. Si tu n’as que des plans ou des croquis, contacte-nous pour discuter de la préparation du modèle."
+      "BRIEF": "Envoie les plans DWG ou DXF disponibles, ou ton modèle 3D. Précise l’échelle souhaitée, la date de livraison et les détails à mettre en valeur. Si tu disposes d’une vue de référence, joins-la pour nous aider à comprendre la présentation souhaitée.",
+      "BENEFITS": {
+        "TITLE": "Avantages des maquettes imprimées en 3D",
+        "SPEED": {
+          "TITLE": "Rapidité",
+          "TEXT": "Nous passons du modèle numérique à la maquette physique sans fabriquer chaque pièce à la main. Si le projet évolue, nous pouvons réimprimer seulement les éléments modifiés."
+        },
+        "ACCURACY": {
+          "TITLE": "Précision",
+          "TEXT": "Nous conservons les proportions du projet à l’échelle convenue. Nous vérifions quels détails, comme les cadres et les ouvertures, peuvent être reproduits avec clarté."
+        },
+        "COLORS": {
+          "TITLE": "Couleurs et matériaux différents",
+          "TEXT": "Nous pouvons distinguer les fenêtres, les façades, les toitures et le socle par des couleurs différentes. Sur demande, nous étudions des matériaux translucides pour les vitrages."
+        }
+      }
     }
   }
 }

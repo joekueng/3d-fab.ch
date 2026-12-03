@@ -93,6 +93,16 @@
   margin-block-end: var(--space-4);
 }
 
+.service-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.service-benefits h3 {
+  margin-block-end: var(--space-2);
+}
+
 .service-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -114,6 +124,7 @@
 @media (max-width: 760px) {
   .service-content,
   .service-details,
+  .service-benefits,
   .service-links {
     grid-template-columns: minmax(0, 1fr);
   }

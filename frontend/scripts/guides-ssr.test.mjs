@@ -88,7 +88,14 @@ test("informative pages render all locales, real metadata contracts and error st
       const html = await response.text();
       const photo = html.match(/<picture[^>]+class="service-photo[^>]*>[\s\S]*?<\/picture>/)?.[0];
       assert.ok(photo?.includes(`src="/__fixtures/${image}"`), service);
+      assert.equal(html.includes('id="service-benefits-title"'), service === "architecture");
     }
+    fixture.state.architecturePhoto = true;
+    const architecture = await fetch(`${fixture.origin}/it/services/architecture`, options);
+    assert.equal(architecture.status, 200);
+    const architectureHtml = await architecture.text();
+    assert.match(architectureHtml, /<picture[^>]+class="service-photo[^>]*>[\s\S]*?src="\/__fixtures\/sample-3.svg"/);
+    assert.match(architectureHtml, /id="service-benefits-title"[^>]*>\s*Vantaggi dei plastici stampati in 3D/);
     fixture.state.hideExamples = true;
     let response = await fetch(`${fixture.origin}/it/pricing`, {
       ...options,

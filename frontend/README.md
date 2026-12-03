@@ -128,11 +128,14 @@ keys are defined in `src/app/features/printing-services/service-pages.ts`.
 Keep the service pages in the static sitemap. The homepage service cards link
 to prototyping, spare parts, small batches and CAD. Manage homepage links to
 the architecture service through the localized description in Progetti home.
-The Architecture project's shortcut inserts a link for the language being edited
-using the current site's origin. Save the project to publish the description.
+The description link editor lets you add or edit link text and URL in the active
+language. For Architettura, a new link is prefilled with the localized service
+route. Save the project to publish the description. Standalone links are shown
+as secondary buttons beside Contact in the carousel. Inline links stay in the text.
 Service photos reuse the primary images from the corresponding home media slots.
-Architecture uses the main image of the active home project with slug
-\`architettura\`. The page renders its text and quote links when the photo is unavailable.
+Architecture prioritizes the main photo assigned under Media → Services. It
+falls back to the main image of the active home project with slug \`architettura\`.
+The page renders its text and quote links when neither photo is available.
 Local development can use the homepage's public image preview references when the
 local image is missing or cannot load.
 The service-specific brief explains what customers should send for a quote.

@@ -10,6 +10,11 @@ export const SERVICE_PATHS = {
 
 export type PrintingService = keyof typeof SERVICE_PATHS;
 
+export const ARCHITECTURE_PAGE_MEDIA = {
+  usageType: 'SERVICE_PAGE',
+  usageKey: 'architecture',
+} as const;
+
 export const SERVICE_MEDIA = {
   PROTOTYPING: { usageKey: 'capability-prototyping' },
   SPARE_PARTS: { usageKey: 'capability-custom-parts' },
