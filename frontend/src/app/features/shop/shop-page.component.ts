@@ -11,7 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import {
   catchError,
@@ -50,6 +50,7 @@ import { humanizeShopSlug } from './shop-seo-fallback';
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     TranslatePipe,
     AppButtonComponent,
     AppCardComponent,
@@ -69,7 +70,7 @@ export class ShopPageComponent {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly responseInit = inject(RESPONSE_INIT, { optional: true });
   readonly languageService = inject(LanguageService);
-  private readonly shopRouteService = inject(ShopRouteService);
+  protected readonly shopRouteService = inject(ShopRouteService);
   readonly shopService = inject(ShopService);
 
   readonly routeCategorySlug = signal<string | null>(
@@ -271,10 +272,6 @@ export class ShopPageComponent {
       findColorHex(item.colorCode) ||
       '#c9ced6'
     );
-  }
-
-  navigateToCategory(slug?: string | null): void {
-    this.router.navigate(this.shopRouteService.shopRootCommands(slug));
   }
 
   increaseQuantity(item: ShopCartItem): void {

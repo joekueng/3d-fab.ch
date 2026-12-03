@@ -407,4 +407,196 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://3d-fab.ch/it/materials</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/materials" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/materials" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/materials" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/materials" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/materials" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/materials</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/materials" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/materials" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/materials" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/materials" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/materials" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/materials</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/materials" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/materials" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/materials" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/materials" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/materials" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/materials</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/materials" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/materials" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/materials" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/materials" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/materials" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/it/services/prototyping</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/prototyping" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/services/prototyping</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/prototyping" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/services/prototyping</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/prototyping" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/services/prototyping</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/prototyping" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/prototyping" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/it/services/spare-parts</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/spare-parts" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/services/spare-parts</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/spare-parts" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/services/spare-parts</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/spare-parts" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/services/spare-parts</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/spare-parts" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/spare-parts" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/it/services/small-batches</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/small-batches" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/services/small-batches</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/small-batches" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/services/small-batches</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/small-batches" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/services/small-batches</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/small-batches" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/small-batches" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/it/services/cad</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/cad" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/cad" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/cad" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/cad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/cad" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/services/cad</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/cad" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/cad" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/cad" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/cad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/cad" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/services/cad</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/cad" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/cad" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/cad" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/cad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/cad" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/services/cad</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/cad" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/cad" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/cad" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/cad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/cad" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/it/services/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/architecture" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/en/services/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/architecture" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/de/services/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/architecture" />
+  </url>
+  <url>
+    <loc>https://3d-fab.ch/fr/services/architecture</loc>
+    <xhtml:link rel="alternate" hreflang="it-CH" href="https://3d-fab.ch/it/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="en-CH" href="https://3d-fab.ch/en/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://3d-fab.ch/de/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://3d-fab.ch/fr/services/architecture" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://3d-fab.ch/it/services/architecture" />
+  </url>
 </urlset>

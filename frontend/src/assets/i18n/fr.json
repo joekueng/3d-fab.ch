@@ -667,7 +667,7 @@
       "ARRIVE_TEXT": "Un prototype à tester, une pièce de rechange à monter ou une petite série à utiliser. Le fichier devient une solution concrète.",
       "READY": "La prochaine pièce pourrait être la vôtre.",
       "SERVICES_EYEBROW": "Pensé pour vos besoins",
-      "SERVICES_TITLE": "De petites idées. De vraies possibilités.",
+      "SERVICES_TITLE": "Services d’impression 3D et de conception CAO",
       "CAP_1": "Vérifiez la forme, les assemblages et le fonctionnement avant la production.",
       "CAP_2": "Pièces de rechange, adaptateurs et composants pour un besoin précis.",
       "CAP_3": "Plusieurs pièces d’un même projet pour vos essais, activités et productions sur mesure.",
@@ -1524,11 +1524,8 @@
     "CAD_FILES_LOCKED": "Disponible après confirmation du paiement.",
     "DOWNLOAD_CAD_FILES": "Télécharger les fichiers CAD",
     "ITEMS_TITLE": "Articles de la commande",
-    "ORDER_TYPE_LABEL": "Type de commande",
-    "ITEM_COUNT": "Lignes",
     "TYPE_SHOP": "Boutique",
     "TYPE_CALCULATOR": "Calculateur",
-    "TYPE_MIXED": "Mixte",
     "NOT_AVAILABLE": "N/D"
   },
   "ADMIN_LINKEDIN": {
@@ -1936,5 +1933,79 @@
     "CATALOG_ERROR": "Impossible de charger les variantes. Recharge les médias pour réessayer.",
     "EDIT": "Modifier / remplacer",
     "SAVE": "Enregistrer les modifications"
+  },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Services",
+    "DESCRIPTION": "Images des pages de services.",
+    "ARCHITECTURE_PHOTO": "Photo principale de la page Architecture",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Importe ou sélectionne une photo pour la page Architecture. Sans photo dédiée, la page utilise celle du carrousel."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Lien dans la description",
+    "NEW": "Nouveau lien",
+    "TEXT": "Texte du lien",
+    "URL": "Adresse du lien",
+    "INVALID_URL": "Saisis une URL valide ou un chemin qui commence par /.",
+    "ADD": "Ajouter un bouton",
+    "UPDATE": "Mettre à jour dans la description"
+  },
+  "PRINTING_SERVICES": {
+    "BACK_HOME": "Retour à l’accueil",
+    "RELATED": "Autres services d’impression 3D",
+    "PROTOTYPING": {
+      "TITLE": "Prototypage rapide par impression 3D",
+      "INTRO": "Nous imprimons des prototypes pour vérifier la forme, l’ajustement et le fonctionnement avant la production.",
+      "USES_TITLE": "Préparer un essai physique",
+      "USES": "Pour un prototype visuel, il faut rendre les proportions et les détails lisibles. Pour un essai fonctionnel, le montage et les charges comptent aussi. Le choix du matériau et de l’orientation d’impression dépend de ce que tu veux vérifier.",
+      "BRIEF_TITLE": "Que nous envoyer",
+      "BRIEF": "Importe le fichier 3D pour estimer le prix d’une première impression. Pour un mécanisme, précise les cotes critiques et les pièces qui doivent s’emboîter. Tu peux tester un seul exemplaire avant de commander une série."
+    },
+    "SPARE_PARTS": {
+      "TITLE": "Pièces de rechange et composants imprimés en 3D sur mesure",
+      "INTRO": "Nous fabriquons des pièces de rechange, des adaptateurs et des composants sur mesure à partir d’un modèle 3D, d’un dessin coté ou d’une pièce existante.",
+      "USES_TITLE": "Reproduire une pièce adaptée",
+      "USES": "Pour un bouton, une entretoise ou un adaptateur, les surfaces d’appui, les trous et les fixations sont souvent déterminants. Précise si la pièce sera exposée à la chaleur, aux intempéries ou à des efforts répétés afin que nous puissions évaluer la faisabilité.",
+      "BRIEF_TITLE": "Que nous envoyer",
+      "BRIEF": "Envoie des photos sous plusieurs angles avec un repère de taille, les cotes de montage et une description du défaut ou de la modification. Si tu as déjà un fichier prêt à imprimer, importe-le dans le calculateur."
+    },
+    "SMALL_BATCHES": {
+      "TITLE": "Impression 3D en petites séries",
+      "INTRO": "Nous fabriquons plusieurs exemplaires d’un même composant pour des assemblages, des lots pilotes et de petites productions.",
+      "USES_TITLE": "Du premier exemplaire au lot",
+      "USES": "Pour des pièces qui doivent s’emboîter, commence par vérifier un exemplaire lors du montage réel. Après validation, nous pouvons convenir du matériau, de la couleur et des paramètres d’impression du lot. S’il existe plusieurs versions, précise la quantité de chacune.",
+      "BRIEF_TITLE": "Demander un devis de série",
+      "BRIEF": "Pour un modèle prêt, indique la quantité dans le calculateur. Pour plusieurs versions, des livraisons fractionnées ou un contrôle du premier exemplaire, envoie le modèle, les quantités et la date souhaitée."
+    },
+    "CAD": {
+      "TITLE": "Conception et modélisation CAO pour l’impression 3D",
+      "INTRO": "Nous transformons croquis, photos, mesures ou pièces existantes en modèles imprimables. Nous pouvons aussi adapter un modèle existant.",
+      "USES_TITLE": "Du croquis au modèle imprimable",
+      "USES": "Nous partons de la fonction de la pièce et des contraintes du montage. Un trou de vis, une paroi mince et une surface visible demandent des choix différents. Les définir tôt facilite la préparation du premier exemplaire.",
+      "BRIEF_TITLE": "Décrire ton projet",
+      "BRIEF": "Envoie un croquis coté ou des photos avec les dimensions principales. Indique où la pièce sera montée, ce qu’elle doit faire et les zones qui doivent rester accessibles. Pour une modification, joins le fichier original et décris le changement."
+    },
+    "ARCHITECTURE": {
+      "TITLE": "Impression 3D de maquettes architecturales",
+      "INTRO": "Nous réalisons des maquettes à l’échelle pour étudier les volumes d’un bâtiment ou présenter un projet. Nous pouvons partir d’un modèle 3D ou des plans du projet.",
+      "USES_TITLE": "Des plans à la maquette imprimable",
+      "USES": "Nous avons développé un logiciel sur mesure pour nous aider à reconstruire la géométrie des bâtiments à partir de fichiers DWG et DXF. Nous adaptons le modèle à l’échelle finale en vérifiant quels détails et ouvertures doivent rester lisibles et où séparer les volumes pour faciliter l’impression et l’assemblage.",
+      "BRIEF_TITLE": "Informations pour évaluer la maquette",
+      "BRIEF": "Envoie les plans DWG ou DXF disponibles, ou ton modèle 3D. Précise l’échelle souhaitée, la date de livraison et les détails à mettre en valeur. Si tu disposes d’une vue de référence, joins-la pour nous aider à comprendre la présentation souhaitée.",
+      "BENEFITS": {
+        "TITLE": "Avantages des maquettes imprimées en 3D",
+        "SPEED": {
+          "TITLE": "Rapidité",
+          "TEXT": "Nous passons du modèle numérique à la maquette physique sans fabriquer chaque pièce à la main. Si le projet évolue, nous pouvons réimprimer seulement les éléments modifiés."
+        },
+        "ACCURACY": {
+          "TITLE": "Précision",
+          "TEXT": "Nous conservons les proportions du projet à l’échelle convenue. Nous vérifions quels détails, comme les cadres et les ouvertures, peuvent être reproduits avec clarté."
+        },
+        "COLORS": {
+          "TITLE": "Couleurs et matériaux différents",
+          "TEXT": "Nous pouvons distinguer les fenêtres, les façades, les toitures et le socle par des couleurs différentes. Sur demande, nous étudions des matériaux translucides pour les vitrages."
+        }
+      }
+    }
   }
 }

@@ -1408,7 +1408,7 @@
       "ARRIVE_TEXT": "A prototype to test, a replacement part to fit or a small batch to put to use. What started as a file becomes a practical solution.",
       "READY": "The next part could be yours.",
       "SERVICES_EYEBROW": "Made for what you need",
-      "SERVICES_TITLE": "Small ideas. Real possibilities.",
+      "SERVICES_TITLE": "3D printing and CAD services",
       "CAP_1": "Test form, fit and function before moving into production.",
       "CAP_2": "Replacement parts, adapters and components for a specific need.",
       "CAP_3": "Multiple parts from one design for testing, business and custom production.",
@@ -1504,11 +1504,8 @@
     "CAD_FILES_LOCKED": "Available after payment confirmation.",
     "DOWNLOAD_CAD_FILES": "Download CAD files",
     "ITEMS_TITLE": "Order items",
-    "ORDER_TYPE_LABEL": "Order type",
-    "ITEM_COUNT": "Lines",
     "TYPE_SHOP": "Shop",
     "TYPE_CALCULATOR": "Calculator",
-    "TYPE_MIXED": "Mixed",
     "NOT_AVAILABLE": "N/A"
   },
   "ADMIN_LINKEDIN": {
@@ -1928,5 +1925,79 @@
     "CATALOG_ERROR": "Could not load variants. Reload Media to try again.",
     "EDIT": "Edit / replace",
     "SAVE": "Save changes"
+  },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Services",
+    "DESCRIPTION": "Images for the service pages.",
+    "ARCHITECTURE_PHOTO": "Architecture main photo",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Upload or select a photo for the Architecture page. If no photo is assigned, the page uses the carousel photo."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Link in description",
+    "NEW": "New link",
+    "TEXT": "Link text",
+    "URL": "Link address",
+    "INVALID_URL": "Enter a valid URL or a path starting with /.",
+    "ADD": "Add button",
+    "UPDATE": "Update in description"
+  },
+  "PRINTING_SERVICES": {
+    "BACK_HOME": "Back to the homepage",
+    "RELATED": "Other 3D printing services",
+    "PROTOTYPING": {
+      "TITLE": "Rapid prototyping with 3D printing",
+      "INTRO": "We print prototypes to check shape, fit and function before production.",
+      "USES_TITLE": "Plan the physical test",
+      "USES": "For a visual prototype, focus on proportions and readable detail. For a functional test, explain how the prototype will be mounted and loaded. Material and print orientation can be assessed against what the test needs to show.",
+      "BRIEF_TITLE": "What to send us",
+      "BRIEF": "Upload a 3D file for a quote on a first print. For a mechanism, mark the critical dimensions and the parts that must fit. You can test a single piece before ordering several copies."
+    },
+    "SPARE_PARTS": {
+      "TITLE": "Custom 3D-printed spare parts and components",
+      "INTRO": "We make replacement parts, adapters and custom components from a 3D model, a dimensioned drawing or an existing part.",
+      "USES_TITLE": "Recreating a part",
+      "USES": "For a knob, spacer or adapter, the mounting surfaces, holes and clips usually matter most. Tell us whether the part will face heat, external conditions or repeated loads so we can assess whether printing suits the application.",
+      "BRIEF_TITLE": "What to send us",
+      "BRIEF": "Send photos from several angles with a scale reference, the mounting dimensions, and a description of the failure or change. Upload a print-ready file directly to the calculator if you already have one."
+    },
+    "SMALL_BATCHES": {
+      "TITLE": "Small-batch 3D printing",
+      "INTRO": "We print repeat quantities of a component for assemblies, pilot batches and short production runs.",
+      "USES_TITLE": "From sample to batch",
+      "USES": "For parts that must fit, check a sample in the actual assembly first. Once it is approved, agree on the material, colour and print settings for the batch. If you need variants, specify the quantity of each.",
+      "BRIEF_TITLE": "Request a batch quote",
+      "BRIEF": "Set the quantity in the calculator for a prepared model. For multiple versions, split deliveries or a first-part check, send the model, quantities and target date so the requirements can be agreed before the full batch is printed."
+    },
+    "CAD": {
+      "TITLE": "CAD design and modelling for 3D printing",
+      "INTRO": "We turn sketches, photos, measurements or existing parts into printable models, and can adapt a model you already have.",
+      "USES_TITLE": "From sketch to printable geometry",
+      "USES": "Start with what the part does and where it fits. A screw hole, a thin wall and a visible surface call for different design decisions. Defining those features early helps prepare the first piece for a practical test.",
+      "BRIEF_TITLE": "Describe your project",
+      "BRIEF": "Send a dimensioned sketch or photos with key measurements. Explain where the part goes, what it must do and which areas must remain accessible. For an existing model, attach the original file and describe the change."
+    },
+    "ARCHITECTURE": {
+      "TITLE": "3D printing for architectural scale models",
+      "INTRO": "We make scale models to assess a building’s massing or present a design. We can start from a 3D model or from the project drawings.",
+      "USES_TITLE": "From drawings to a printable model",
+      "USES": "We developed custom software that helps us reconstruct building geometry from DWG and DXF files. We adapt the model to its final scale, checking which openings and details need to stay legible and where to split the volumes for printing and assembly.",
+      "BRIEF_TITLE": "What to send for a model quote",
+      "BRIEF": "Send the available DWG or DXF drawings, or your 3D model. Include the desired scale, deadline and details you want to highlight. If you have a reference view, attach it so we can understand how you plan to present the project.",
+      "BENEFITS": {
+        "TITLE": "Benefits of 3D-printed scale models",
+        "SPEED": {
+          "TITLE": "Speed",
+          "TEXT": "We go from a digital model to a physical model without building each part by hand. If the design changes, we can reprint only the parts that have changed."
+        },
+        "ACCURACY": {
+          "TITLE": "Accuracy",
+          "TEXT": "We preserve the proportions of the design at the agreed scale. We check which details, such as frames and openings, can be reproduced clearly."
+        },
+        "COLORS": {
+          "TITLE": "Different colours and materials",
+          "TEXT": "We can use different colours for windows, facades, roofs and the base. We can also assess translucent materials for glazing on request."
+        }
+      }
+    }
   }
 }

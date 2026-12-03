@@ -273,13 +273,6 @@
   font-size: 0.96rem;
 }
 
-.order-summary-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
 .summary-label {
   display: block;
   margin-bottom: 0.2rem;
@@ -430,10 +423,6 @@
 
   .order-item-total {
     width: 100%;
-  }
-
-  .order-summary-meta {
-    grid-template-columns: 1fr;
   }
 
   .order-items {

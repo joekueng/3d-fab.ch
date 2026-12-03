@@ -128,8 +128,61 @@
               [html]="form.descriptions[form.activeLanguage]"
               [languageLabel]="mediaLanguageLabels[form.activeLanguage]"
               placeholder="Racconta cosa è stato realizzato e per quale uso."
-              (htmlChange)="form.descriptions[form.activeLanguage] = $event"
+              (htmlChange)="updateProjectDescription($event)"
             />
+            <div class="description-links ui-subpanel ui-stack ui-stack--dense">
+              @if (descriptionLinks.length) {
+                <app-select
+                  [label]="'ADMIN_HOME_PROJECT_LINK.SELECT' | translate"
+                  [options]="
+                    [
+                      {
+                        value: -1,
+                        label: ('ADMIN_HOME_PROJECT_LINK.NEW' | translate),
+                      },
+                    ].concat(descriptionLinks)
+                  "
+                  [ngModel]="linkIndex"
+                  (ngModelChange)="selectDescriptionLink($event)"
+                  [compact]="true"
+                />
+              }
+              <div class="ui-form-grid ui-form-grid--two">
+                <app-input
+                  [label]="'ADMIN_HOME_PROJECT_LINK.TEXT' | translate"
+                  [(ngModel)]="linkText"
+                  [compact]="true"
+                />
+                <app-input
+                  [label]="'ADMIN_HOME_PROJECT_LINK.URL' | translate"
+                  [(ngModel)]="linkUrl"
+                  (ngModelChange)="invalidLinkUrl = false"
+                  [error]="
+                    invalidLinkUrl
+                      ? ('ADMIN_HOME_PROJECT_LINK.INVALID_URL' | translate)
+                      : null
+                  "
+                  [compact]="true"
+                  inputmode="url"
+                />
+              </div>
+              <div class="ui-row">
+                <app-button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  [disabled]="!linkText.trim() || !linkUrl.trim()"
+                  (click)="applyDescriptionLink()"
+                >
+                  {{
+                    (linkIndex < 0
+                      ? "ADMIN_HOME_PROJECT_LINK.ADD"
+                      : "ADMIN_HOME_PROJECT_LINK.UPDATE"
+                    ) | translate
+                  }}
+                </app-button>
+              </div>
+            </div>
           </div>
           <app-checkbox
             label="Attivo in home"

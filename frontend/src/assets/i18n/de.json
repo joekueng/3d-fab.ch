@@ -1421,7 +1421,7 @@
       "ARRIVE_TEXT": "Ein Prototyp zum Testen, ein Ersatzteil zum Einbauen oder eine Kleinserie zum Verwenden. Aus einer Datei wird eine konkrete Lösung.",
       "READY": "Das nächste Bauteil könnte deins sein.",
       "SERVICES_EYEBROW": "Für das, was du brauchst",
-      "SERVICES_TITLE": "Kleine Ideen. Konkrete Möglichkeiten.",
+      "SERVICES_TITLE": "3D-Druck und CAD-Dienstleistungen",
       "CAP_1": "Prüfe Form, Passung und Funktion vor der Produktion.",
       "CAP_2": "Ersatzteile, Adapter und Komponenten für einen konkreten Bedarf.",
       "CAP_3": "Mehrere Teile einer Konstruktion für Tests, Betriebe und individuelle Fertigung.",
@@ -1517,11 +1517,8 @@
     "CAD_FILES_LOCKED": "Verfügbar nach Zahlungsbestätigung.",
     "DOWNLOAD_CAD_FILES": "CAD-Dateien herunterladen",
     "ITEMS_TITLE": "Bestellartikel",
-    "ORDER_TYPE_LABEL": "Bestelltyp",
-    "ITEM_COUNT": "Positionen",
     "TYPE_SHOP": "Shop",
     "TYPE_CALCULATOR": "Rechner",
-    "TYPE_MIXED": "Gemischt",
     "NOT_AVAILABLE": "N/V"
   },
   "ADMIN_LINKEDIN": {
@@ -1941,5 +1938,79 @@
     "CATALOG_ERROR": "Varianten konnten nicht geladen werden. Lade Medien erneut.",
     "EDIT": "Bearbeiten / ersetzen",
     "SAVE": "Änderungen speichern"
+  },
+  "ADMIN_SERVICE_MEDIA": {
+    "COLLECTION": "Dienstleistungen",
+    "DESCRIPTION": "Bilder für die Dienstleistungsseiten.",
+    "ARCHITECTURE_PHOTO": "Hauptfoto für Architektur",
+    "ARCHITECTURE_PHOTO_DESCRIPTION": "Lade ein Foto für die Architekturseite hoch oder wähle eines aus. Ohne eigenes Foto verwendet die Seite das Bild aus dem Karussell."
+  },
+  "ADMIN_HOME_PROJECT_LINK": {
+    "SELECT": "Link in der Beschreibung",
+    "NEW": "Neuer Link",
+    "TEXT": "Linktext",
+    "URL": "Linkadresse",
+    "INVALID_URL": "Gib eine gültige URL oder einen Pfad ein, der mit / beginnt.",
+    "ADD": "Schaltfläche hinzufügen",
+    "UPDATE": "In der Beschreibung aktualisieren"
+  },
+  "PRINTING_SERVICES": {
+    "BACK_HOME": "Zurück zur Startseite",
+    "RELATED": "Weitere Leistungen im 3D-Druck",
+    "PROTOTYPING": {
+      "TITLE": "Schnelle Prototypen aus dem 3D-Drucker",
+      "INTRO": "Wir drucken Prototypen, damit du Form, Passung und Funktion vor der Produktion prüfen kannst.",
+      "USES_TITLE": "Vom Modell zum Test",
+      "USES": "Bei einem Anschauungsmodell stehen Proportionen und sichtbare Details im Vordergrund. Bei einem Funktionstest zählt auch, wie das Teil montiert und belastet wird. Material und Druckausrichtung richten sich nach dem Ziel des Tests.",
+      "BRIEF_TITLE": "Was wir von dir brauchen",
+      "BRIEF": "Lade deine 3D-Datei für eine erste Preisberechnung hoch. Bei einem Mechanismus helfen uns kritische Masse und Angaben dazu, welche Teile zusammenpassen müssen. Teste bei Bedarf zuerst ein einzelnes Exemplar."
+    },
+    "SPARE_PARTS": {
+      "TITLE": "Ersatzteile und Bauteile nach Mass aus dem 3D-Drucker",
+      "INTRO": "Wir fertigen Ersatzteile, Adapter und individuelle Bauteile nach 3D-Modellen, vermassten Zeichnungen oder vorhandenen Teilen.",
+      "USES_TITLE": "Ein passendes Ersatzteil planen",
+      "USES": "Bei einem Drehknopf, Distanzstück oder Adapter sind vor allem Anlageflächen, Bohrungen und Befestigungen wichtig. Teile uns mit, ob das Bauteil Wärme, Witterung oder wiederholten Belastungen ausgesetzt ist.",
+      "BRIEF_TITLE": "Was wir von dir brauchen",
+      "BRIEF": "Sende Fotos aus mehreren Blickwinkeln mit einem Massstab, die Einbaumasse und eine Beschreibung des Defekts oder der Änderung. Eine druckfertige 3D-Datei kannst du direkt im Kalkulator hochladen."
+    },
+    "SMALL_BATCHES": {
+      "TITLE": "3D-Druck für Kleinserien",
+      "INTRO": "Wir fertigen mehrere Exemplare desselben Bauteils für Baugruppen, Pilotserien und kleine Produktionslose.",
+      "USES_TITLE": "Vom Muster zur Serie",
+      "USES": "Bei Teilen, die genau zusammenpassen müssen, hilft ein Muster im tatsächlichen Einbau. Nach der Freigabe lassen sich Material, Farbe und Druckeinstellungen für die Serie festlegen. Gib bei mehreren Varianten die Stückzahl pro Variante an.",
+      "BRIEF_TITLE": "So erhältst du ein Angebot",
+      "BRIEF": "Für ein fertiges Modell gibst du die Stückzahl im Kalkulator ein. Bei mehreren Versionen, Teillieferungen oder einer Erstteilprüfung benötigen wir das Modell, die Stückzahlen und den gewünschten Termin."
+    },
+    "CAD": {
+      "TITLE": "CAD-Konstruktion und 3D-Modellierung für den 3D-Druck",
+      "INTRO": "Wir erstellen druckbare Modelle aus Skizzen, Fotos, Massen oder vorhandenen Teilen und passen bestehende 3D-Modelle an.",
+      "USES_TITLE": "Von der Skizze zum druckbaren Modell",
+      "USES": "Ausgangspunkt sind die Funktion und der Einbau. Eine Schraubenbohrung, eine dünne Wand und eine Sichtfläche stellen unterschiedliche Anforderungen. Diese Angaben helfen, das erste Teil für einen praktischen Test vorzubereiten.",
+      "BRIEF_TITLE": "So beschreibst du dein Projekt",
+      "BRIEF": "Sende eine vermasste Skizze oder Fotos mit den wichtigsten Massen. Erkläre, wo das Teil eingebaut wird, welche Aufgabe es erfüllt und welche Stellen zugänglich bleiben sollen. Bei einem vorhandenen Modell benötigen wir die Originaldatei und die gewünschte Änderung."
+    },
+    "ARCHITECTURE": {
+      "TITLE": "3D-Druck für Architekturmodelle",
+      "INTRO": "Wir fertigen massstäbliche Modelle, um die Baukörper eines Gebäudes zu beurteilen oder einen Entwurf zu präsentieren. Als Grundlage dienen ein 3D-Modell oder die Projektpläne.",
+      "USES_TITLE": "Von den Plänen zum druckbaren Modell",
+      "USES": "Wir haben eine eigene Software entwickelt, mit der wir die Gebäudegeometrie aus DWG- und DXF-Dateien rekonstruieren können. Wir passen das Modell an den Zielmassstab an und prüfen, welche Öffnungen und Details erkennbar bleiben sollen und wo sich die Baukörper für Druck und Montage sinnvoll teilen lassen.",
+      "BRIEF_TITLE": "Angaben für die Modellprüfung",
+      "BRIEF": "Schick uns die verfügbaren DWG- oder DXF-Pläne oder dein 3D-Modell. Gib den gewünschten Massstab, den Liefertermin und die Details an, die du hervorheben möchtest. Eine Referenzansicht hilft uns, die geplante Präsentation zu verstehen.",
+      "BENEFITS": {
+        "TITLE": "Vorteile von Architekturmodellen aus dem 3D-Druck",
+        "SPEED": {
+          "TITLE": "Schnelligkeit",
+          "TEXT": "Aus dem digitalen Modell entsteht ein physisches Modell, ohne jedes Teil von Hand zu bauen. Bei einer Änderung können wir einzelne Bauteile neu drucken."
+        },
+        "ACCURACY": {
+          "TITLE": "Genauigkeit",
+          "TEXT": "Wir erhalten die Proportionen des Entwurfs im vereinbarten Massstab. Wir prüfen, welche Details wie Rahmen und Öffnungen klar reproduzierbar sind."
+        },
+        "COLORS": {
+          "TITLE": "Unterschiedliche Farben und Materialien",
+          "TEXT": "Fenster, Fassaden, Dächer und Sockel lassen sich farblich unterscheiden. Auf Wunsch prüfen wir lichtdurchlässige Materialien für die Verglasung."
+        }
+      }
+    }
   }
 }

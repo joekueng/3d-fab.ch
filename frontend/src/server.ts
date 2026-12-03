@@ -16,6 +16,11 @@ import { resolvePublicRedirectTarget } from './server-routing';
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
 const indexHtml = join(serverDistFolder, 'index.server.html');
+const seoFiles = new Set(
+  ['robots.txt', 'sitemap.xml', 'sitemap-static.xml'].map((file) =>
+    join(browserDistFolder, file),
+  ),
+);
 const require = createRequire(import.meta.url);
 const escapeHtml = require('escape-html') as (value: string) => string;
 
@@ -41,6 +46,11 @@ app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
     index: false,
+    setHeaders: (res, filePath) => {
+      if (seoFiles.has(filePath)) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
   }),
 );
 

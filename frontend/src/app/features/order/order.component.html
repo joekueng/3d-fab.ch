@@ -212,20 +212,6 @@
           <p *ngIf="o.invoiceName" class="ui-copy-subtitle">
             {{ o.invoiceName }}
           </p>
-          <div class="order-summary-meta">
-            <div>
-              <span class="summary-label">{{
-                "ORDER.ORDER_TYPE_LABEL" | translate
-              }}</span>
-              <strong>{{ orderKindLabel(o) }}</strong>
-            </div>
-            <div>
-              <span class="summary-label">{{
-                "ORDER.ITEM_COUNT" | translate
-              }}</span>
-              <strong>{{ (o.items || []).length }}</strong>
-            </div>
-          </div>
 
           <app-price-breakdown
             [rows]="orderPriceBreakdownRows(o)"

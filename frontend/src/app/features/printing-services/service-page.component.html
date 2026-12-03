@@ -1,0 +1,122 @@
+<article class="ui-page-surface">
+  <div class="container ui-page-surface__body service-layout">
+    <a
+      class="service-back ui-button ui-button--text"
+      [routerLink]="languageService.localizedPath('/')"
+      >{{ "PRINTING_SERVICES.BACK_HOME" | translate }}</a
+    >
+
+    <div class="service-content" [class.service-content--with-photo]="photo()">
+      <header class="service-intro">
+        <h1 class="ui-hero-display">{{ contentKey + ".TITLE" | translate }}</h1>
+        <p class="ui-copy-lead">{{ contentKey + ".INTRO" | translate }}</p>
+      </header>
+
+      @if (photo(); as image) {
+        <picture class="service-photo ui-media-frame">
+          @if (image.avifUrl) {
+            <source [srcset]="image.avifUrl" type="image/avif" />
+          }
+          @if (image.webpUrl) {
+            <source [srcset]="image.webpUrl" type="image/webp" />
+          }
+          <img
+            [src]="image.fallbackUrl"
+            [alt]="image.altText ?? ''"
+            fetchpriority="high"
+            (error)="hidePhoto(image.fallbackUrl)"
+          />
+        </picture>
+      }
+
+      <section
+        class="service-quote ui-section-card"
+        aria-labelledby="brief-title"
+      >
+        <h2 class="ui-guide-title" id="brief-title">
+          {{ contentKey + ".BRIEF_TITLE" | translate }}
+        </h2>
+        <p class="ui-guide-note">{{ contentKey + ".BRIEF" | translate }}</p>
+        <div class="service-quote-actions">
+          <a
+            class="ui-button"
+            [routerLink]="languageService.localizedPath('/contact')"
+            [queryParams]="{ requestType: 'consult' }"
+            >{{ "GUIDE_LINKS.CONSULT" | translate }}</a
+          >
+          <a
+            class="ui-button ui-button--text"
+            [routerLink]="languageService.localizedPath('/calculator/basic')"
+            >{{ "GUIDE_LINKS.CALCULATE" | translate }}</a
+          >
+        </div>
+      </section>
+      <section
+        class="service-details ui-guide-section"
+        aria-labelledby="uses-title"
+      >
+        <h2 class="ui-guide-title" id="uses-title">
+          {{ contentKey + ".USES_TITLE" | translate }}
+        </h2>
+        <p class="ui-guide-note">{{ contentKey + ".USES" | translate }}</p>
+      </section>
+    </div>
+
+    @if (architectureBenefits.length) {
+      <section
+        class="ui-guide-section"
+        aria-labelledby="service-benefits-title"
+      >
+        <h2 class="ui-guide-title" id="service-benefits-title">
+          {{ "PRINTING_SERVICES.ARCHITECTURE.BENEFITS.TITLE" | translate }}
+        </h2>
+        <div class="service-benefits">
+          @for (benefit of architectureBenefits; track benefit) {
+            <div class="ui-section-card">
+              <h3 class="ui-card-title">
+                {{
+                  "PRINTING_SERVICES.ARCHITECTURE.BENEFITS." +
+                    benefit +
+                    ".TITLE" | translate
+                }}
+              </h3>
+              <p class="ui-guide-note">
+                {{
+                  "PRINTING_SERVICES.ARCHITECTURE.BENEFITS." + benefit + ".TEXT"
+                    | translate
+                }}
+              </p>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <nav class="ui-guide-section" aria-labelledby="related-services-title">
+      <h2 class="ui-guide-title" id="related-services-title">
+        {{ "PRINTING_SERVICES.RELATED" | translate }}
+      </h2>
+      <ul class="service-links">
+        @for (service of relatedServices; track service[1]) {
+          <li>
+            <a
+              class="ui-button ui-button--ghost"
+              [routerLink]="languageService.localizedPath('/' + service[1])"
+            >
+              <span>{{
+                "PRINTING_SERVICES." + service[0] + ".TITLE" | translate
+              }}</span>
+              <svg
+                class="ui-direction-icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M5 5h14v14" />
+              </svg>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</article>

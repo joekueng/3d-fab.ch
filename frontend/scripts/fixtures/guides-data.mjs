@@ -79,7 +79,7 @@ export const options = {
 };
 export function mediaUsage(type, key, lang = "it") {
   if (type === "FILAMENT_VARIANT" && key !== "101") return [];
-  if (!["FILAMENT_VARIANT", "PRICING_EXAMPLE"].includes(type)) return [];
+  if (!["FILAMENT_VARIANT", "PRICING_EXAMPLE", "HOME_SECTION"].includes(type)) return [];
   const texts = localized[lang] ?? localized.it;
   const pricingExample =
     type === "PRICING_EXAMPLE"
@@ -102,7 +102,7 @@ export function mediaUsage(type, key, lang = "it") {
         }
       : null;
   return Array.from(
-    { length: type === "FILAMENT_VARIANT" ? 3 : 1 },
+    { length: type === "PRICING_EXAMPLE" ? 1 : 3 },
     (_, i) => ({
       mediaAssetId: `synthetic-${type}-${key}-${i}`,
       usageType: type,
