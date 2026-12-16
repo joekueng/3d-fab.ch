@@ -24,8 +24,8 @@ class SlicerMultiMaterialTest {
     Path tempDir;
 
     @ParameterizedTest
-    @CsvSource({"false,false", "true,false", "false,true"})
-    void passesBothProfilesToOrcaAndPreservesItsTotalTime(boolean oversized, boolean project) throws Exception {
+    @CsvSource({"false,false,false", "true,false,false", "false,true,false", "false,true,true"})
+    void appliesSupportAssignmentsToTheSlicedGeometry(boolean oversized, boolean project, boolean sameMaterial) throws Exception {
         Path capturedProcess = tempDir.resolve("process.json");
         Path capturedSupport = tempDir.resolve("asa.json");
         Path capturedArgs = tempDir.resolve("args");
@@ -33,7 +33,7 @@ class SlicerMultiMaterialTest {
                 #!/bin/sh
                 printf '%%s\\n' "$@" > '%s'
                 cp process.json '%s'
-                cp support-filament.json '%s'
+                if [ -f support-filament.json ]; then cp support-filament.json '%s'; fi
                 cat > part.gcode <<'GCODE'
                 ; total estimated time: 5h 46m
                 ; model printing time: 5h 29m
@@ -42,7 +42,8 @@ class SlicerMultiMaterialTest {
                 """.formatted(capturedArgs, capturedProcess, capturedSupport));
         assertTrue(executable.toFile().setExecutable(true));
         ProfileManager profiles = mock(ProfileManager.class);
-        ObjectNode machine = mapper.createObjectNode();
+        String machineName = sameMaterial ? "Bambu Lab P2S 0.4 nozzle" : "Bambu Lab X2D 0.4 nozzle";
+        ObjectNode machine = new ProfileManager("profiles", mapper).getMergedProfile(machineName, "machine");
         ObjectNode model = mapper.createObjectNode();
         ObjectNode asa = mapper.createObjectNode();
         asa.putArray("filament_type").add("ASA");
@@ -79,10 +80,13 @@ class SlicerMultiMaterialTest {
                 zip.closeEntry();
             }
         }
-        var settings = Map.of("enable_support", "1");
+        var settings = sameMaterial
+                ? Map.of("enable_support", "1", "support_filament", "0", "support_interface_filament", "0", "enable_prime_tower", "0")
+                : Map.of("enable_support", "1");
         var stats = oversized
                 ? slicer.sliceForOversizedEstimate(input.toFile(), "machine", "model", "process",
                 Optional.of(new ModelDimensions(270, 30, 30)), settings, "asa", "#000000")
+                : sameMaterial ? slicer.slice(input.toFile(), "machine", "model", "process", null, settings)
                 : slicer.slice(input.toFile(), "machine", "model", "process", null, settings, "asa", "#000000");
 
         var args = Files.readAllLines(capturedArgs);
@@ -91,10 +95,25 @@ class SlicerMultiMaterialTest {
             assertTrue(args.getLast().endsWith(".stl"));
         }
         String[] paths = args.get(args.indexOf("--load-filaments") + 1).split(";");
+        var process = mapper.readTree(capturedProcess.toFile());
+        if (sameMaterial) {
+            assertEquals(1, paths.length);
+            assertTrue(paths[0].endsWith("/filament.json"));
+            assertFalse(Files.exists(capturedSupport));
+            assertFalse(args.contains("--allow-mix-temp"));
+            assertFalse(args.contains("--wipe-tower-x"));
+            assertFalse(args.contains("--wipe-tower-y"));
+            assertEquals("0", process.path("support_filament").asText());
+            assertEquals("0", process.path("support_interface_filament").asText());
+            assertEquals("0", process.path("enable_prime_tower").asText());
+            return;
+        }
+        assertTrue(args.containsAll(java.util.List.of("--wipe-tower-x", "--wipe-tower-y")));
+        assertEquals(35.5, Double.parseDouble(args.get(args.indexOf("--wipe-tower-x") + 1)));
+        assertEquals(200, Double.parseDouble(args.get(args.indexOf("--wipe-tower-y") + 1)));
         assertEquals(2, paths.length);
         assertTrue(paths[0].endsWith("/filament.json"));
         assertTrue(paths[1].endsWith("/support-filament.json"));
-        var process = mapper.readTree(capturedProcess.toFile());
         assertEquals("2", process.path("support_filament").asText());
         assertEquals("2", process.path("support_interface_filament").asText());
         assertEquals("1", process.path("wall_filament").asText());

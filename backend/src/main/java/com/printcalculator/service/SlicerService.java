@@ -171,8 +171,10 @@ public class SlicerService {
             SlicerProfilePreparation.prepareAsaSupports(machineProfile, filamentProfile, supportFilamentProfile, processProfile,
                     modelFilamentColor);
         }
-        boolean meshInput = supportFilamentProfile != null
-                || !inputStl.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".3mf");
+        // Per-object 3MF settings must not override the quote's explicit support assignments.
+        boolean geometryOnly = supportFilamentProfile != null
+                || (processOverrides != null && processOverrides.containsKey("support_filament"));
+        boolean meshInput = geometryOnly || !inputStl.getName().toLowerCase(java.util.Locale.ROOT).endsWith(".3mf");
         // Prepare both filaments against the original printer variants before normalizing the machine.
         if (supportFilamentProfile != null) {
             SlicerProfilePreparation.prepare(machineProfile.deepCopy(), supportFilamentProfile, processProfile, meshInput);
@@ -224,7 +226,7 @@ public class SlicerService {
             );
 
             List<SlicerInputVariant> slicerInputVariants = resolveSlicerInputVariants(
-                    inputStl, inputModelPath, tempDir, supportFilamentProfile != null);
+                    inputStl, inputModelPath, tempDir, geometryOnly);
             List<SliceAttempt> sliceAttempts = buildSliceAttempts();
             ModelProcessingException lastFailure = null;
 
@@ -247,7 +249,8 @@ public class SlicerService {
                                     ? machineProfile.path("default_nozzle_volume_type").path(0).asText("Standard") + ","
                                       + machineProfile.path("default_nozzle_volume_type").path(1).asText("Standard")
                                     : null,
-                            processProfile.path("wipe_tower_x").path(0).asText(null)
+                            processProfile.path("wipe_tower_x").path(0).asText(null),
+                            processProfile.path("wipe_tower_y").path(0).asText(null)
                     );
 
                     logger.info("Executing Slicer" + attempt.logSuffix() + " using " + inputVariant.label()
@@ -459,7 +462,8 @@ public class SlicerService {
                                              Path nativeLogPath,
                                              boolean asaSupports,
                                              String nozzleVolumeTypes,
-                                             String wipeTowerX) {
+                                             String wipeTowerX,
+                                             String wipeTowerY) {
         ProcessBuilder processBuilder = new ProcessBuilder();
         List<String> command = processBuilder.command();
         command.add(trustedSlicerPath);
@@ -485,14 +489,16 @@ public class SlicerService {
             command.add("--filament-map-mode");
             command.add("Manual");
             command.add("--filament-map");
-            command.add(asaSupports ? (nozzleVolumeTypes != null ? "1,2" : "1,1") : "1");
+            command.add(asaSupports ? "1,2" : "1");
         }
         if (nozzleVolumeTypes != null) {
             command.add("--nozzle-volume-type");
             command.add(nozzleVolumeTypes);
-            if (asaSupports && wipeTowerX != null) {
+            if (asaSupports && wipeTowerX != null && wipeTowerY != null) {
                 command.add("--wipe-tower-x");
                 command.add(wipeTowerX);
+                command.add("--wipe-tower-y");
+                command.add(wipeTowerY);
             }
         }
         command.add("--ensure-on-bed");
@@ -598,7 +604,7 @@ public class SlicerService {
         } catch (Exception e) {
             if (geometryOnly) {
                 throw new ModelProcessingException("MODEL_CONVERSION_FAILED",
-                        "Unable to prepare this model for PA12-CF/PET-CF and ASA support slicing.");
+                        "Unable to prepare this model with the selected support settings.");
             }
             logger.warning("Failed to prepare converted 3MF fallback for " + inputModel.getName() + ": " + e.getMessage());
         }

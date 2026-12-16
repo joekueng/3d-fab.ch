@@ -76,6 +76,7 @@ class SlicerProfilePreparationTest {
         assertEquals(256, volume.yMm());
         assertEquals(256, volume.zMm());
         assertEquals(35.5, process.path("wipe_tower_x").path(0).asDouble());
+        assertEquals(200, process.path("wipe_tower_y").path(0).asDouble());
     }
 
     @ParameterizedTest
@@ -118,15 +119,14 @@ class SlicerProfilePreparationTest {
     }
 
     @Test
-    void keepsP2sAccelerationConfigurationUnchanged() throws Exception {
+    void rejectsASecondSupportFilamentOnP2s() {
         var machine = mapper.createObjectNode();
         machine.put("printer_model", "Bambu Lab P2S");
         var process = mapper.createObjectNode();
         process.putArray("default_acceleration").add("10000").add("8000");
-        var original = process.path("default_acceleration").deepCopy();
         var asa = mapper.createObjectNode();
         asa.putArray("filament_type").add("ASA");
-        SlicerProfilePreparation.prepareAsaSupports(machine, mapper.createObjectNode(), asa, process, "#000000");
-        assertEquals(original, process.path("default_acceleration"));
+        assertThrows(java.io.IOException.class,
+                () -> SlicerProfilePreparation.prepareAsaSupports(machine, mapper.createObjectNode(), asa, process, "#000000"));
     }
 }

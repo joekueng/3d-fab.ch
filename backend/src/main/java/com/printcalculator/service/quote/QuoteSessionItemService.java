@@ -122,10 +122,10 @@ public class QuoteSessionItemService {
             BigDecimal layerHeight = nozzleAndLayer.layerHeight();
             materialPrintCompatibilityService.validate(selectedVariant, nozzleDiameter, layerHeight);
             String qualityHint = settingsService.resolveQuality(settings, layerHeight);
-            boolean asaSupports = OrcaProfileResolver.requiresAsaSupports(
+            boolean cfSupports = OrcaProfileResolver.usesCfSupportRecipe(
                     selectedVariant, Boolean.TRUE.equals(settings.getSupportsEnabled()));
-            List<PrinterMachine> candidateMachines = asaSupports
-                    ? settingsService.resolveAsaSupportMachineCandidates(
+            List<PrinterMachine> candidateMachines = cfSupports
+                    ? settingsService.resolveCfSupportMachineCandidates(
                     settings.getPrinterMachineId(), nozzleDiameter, layerHeight, qualityHint)
                     : settingsService.resolvePrinterMachineCandidates(
                     settings.getPrinterMachineId(), nozzleDiameter, layerHeight, qualityHint);
@@ -174,6 +174,13 @@ public class QuoteSessionItemService {
                     OrcaProfileResolver.ResolvedProfiles profiles = orcaProfileResolver.resolve(machine, nozzleDiameter, selectedVariant);
                     Optional<String> supportProfile = orcaProfileResolver.resolveAsaSupportProfile(
                             profiles, selectedVariant, Boolean.TRUE.equals(settings.getSupportsEnabled()));
+                    Map<String, String> candidateOverrides = processOverrides;
+                    if (cfSupports && supportProfile.isEmpty()) {
+                        candidateOverrides = new HashMap<>(processOverrides);
+                        candidateOverrides.put("support_filament", "0");
+                        candidateOverrides.put("support_interface_filament", "0");
+                        candidateOverrides.put("enable_prime_tower", "0");
+                    }
                     String processProfile = resolveProcessProfile(
                             settings,
                             profiles.machineProfileName(),
@@ -194,14 +201,14 @@ public class QuoteSessionItemService {
                     try {
                         stats = supportProfile.isPresent() ? slicerService.slice(
                                 slicerInputPath.toFile(), profiles.machineProfileName(), profiles.filamentProfileName(),
-                                processProfile, null, processOverrides, supportProfile.get(), selectedVariant.getColorHex()
+                                processProfile, null, candidateOverrides, supportProfile.get(), selectedVariant.getColorHex()
                         ) : slicerService.slice(
                                 slicerInputPath.toFile(),
                                 profiles.machineProfileName(),
                                 profiles.filamentProfileName(),
                                 processProfile,
                                 null,
-                                processOverrides
+                                candidateOverrides
                         );
                     } catch (ModelProcessingException ex) {
                         if (!shouldEstimateOversizedSplit(settings, ex)) {
@@ -216,14 +223,14 @@ public class QuoteSessionItemService {
                         try {
                             stats = supportProfile.isPresent() ? slicerService.sliceForOversizedEstimate(
                                     estimateInput.toFile(), profiles.machineProfileName(), profiles.filamentProfileName(),
-                                    processProfile, modelDimensions, processOverrides, supportProfile.get(), selectedVariant.getColorHex()
+                                    processProfile, modelDimensions, candidateOverrides, supportProfile.get(), selectedVariant.getColorHex()
                             ) : slicerService.sliceForOversizedEstimate(
                                     estimateInput.toFile(),
                                     profiles.machineProfileName(),
                                     profiles.filamentProfileName(),
                                     processProfile,
                                     modelDimensions,
-                                    processOverrides
+                                    candidateOverrides
                             );
                             requiresSplitPrinting = true;
                         } catch (Exception estimateFailure) {

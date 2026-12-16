@@ -48,18 +48,13 @@ final class SlicerProfilePreparation {
         if (!"ASA".equalsIgnoreCase(supportFilamentProfile.path("filament_type").path(0).asText())) {
             throw new IOException("The engineering-material support profile must be ASA");
         }
-        boolean dualNozzle = "Bambu Lab X2D".equals(machineProfile.path("printer_model").asText());
-        if (dualNozzle && machineProfile.path("nozzle_diameter").size() != 2) {
+        if (!"Bambu Lab X2D".equals(machineProfile.path("printer_model").asText())
+                || machineProfile.path("nozzle_diameter").size() != 2) {
             throw new IOException("The X2D profile must contain both physical nozzles");
         }
-        if (dualNozzle) {
-            prepareX2dAccelerations(machineProfile, processProfile);
-            double minX = restrictToDualNozzleVolume(machineProfile);
-            // Orca's raw-mesh tower anchor defaults to x=15 in absolute bed coordinates.
-            // The auxiliary nozzle starts at x=20.5, so offset the anchor into the shared area.
-            processProfile.putArray("wipe_tower_x").add(Double.toString(minX + 15));
-        }
-        processProfile.putArray("filament_map").add("1").add(dualNozzle ? "2" : "1");
+        prepareX2dAccelerations(machineProfile, processProfile);
+        prepareDualNozzleVolumeAndTower(machineProfile, processProfile);
+        processProfile.putArray("filament_map").add("1").add("2");
         processProfile.put("filament_map_mode", "Manual");
         processProfile.put("support_filament", "2");
         processProfile.put("support_interface_filament", "2");
@@ -142,7 +137,7 @@ final class SlicerProfilePreparation {
         return "#FFFFFF";
     }
 
-    private static double restrictToDualNozzleVolume(ObjectNode machine) throws IOException {
+    private static void prepareDualNozzleVolumeAndTower(ObjectNode machine, ObjectNode process) throws IOException {
         JsonNode areas = machine.path("extruder_printable_area");
         JsonNode heights = machine.path("extruder_printable_height");
         if (areas.size() != 2 || heights.size() != 2) {
@@ -179,6 +174,10 @@ final class SlicerProfilePreparation {
         machine.putArray("printable_area").add(minX + "x" + minY).add(maxX + "x" + minY)
                 .add(maxX + "x" + maxY).add(minX + "x" + maxY);
         machine.put("printable_height", Double.toString(height));
-        return minX;
+        // Orca's raw-mesh anchor (15, 220) can put the tower outside the shared bed:
+        // the auxiliary nozzle starts at x=20.5, and the tower/brim grows behind the anchor.
+        process.putArray("wipe_tower_x").add(Double.toString(minX + 15));
+        // Leave 20 mm more rear clearance than Orca's default on the 256 mm bed.
+        process.putArray("wipe_tower_y").add(Double.toString(maxY - 56));
     }
 }

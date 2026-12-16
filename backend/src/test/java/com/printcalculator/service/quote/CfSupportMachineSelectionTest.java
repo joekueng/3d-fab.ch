@@ -13,7 +13,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-class AsaSupportMachineSelectionTest {
+class CfSupportMachineSelectionTest {
     private final OrcaProfileResolver resolver = mock(OrcaProfileResolver.class);
     private final QuoteSessionSettingsService service = spy(new QuoteSessionSettingsService(
             mock(com.printcalculator.repository.PrinterMachineRepository.class),
@@ -31,14 +31,14 @@ class AsaSupportMachineSelectionTest {
         var a1 = machine("A1");
         doReturn(List.of(p2s, a1, x2d)).when(service)
                 .resolvePrinterMachineCandidates(null, nozzle, layer, "draft");
-        assertEquals(List.of(x2d, p2s), service.resolveAsaSupportMachineCandidates(null, nozzle, layer, "draft"));
+        assertEquals(List.of(x2d, p2s), service.resolveCfSupportMachineCandidates(null, nozzle, layer, "draft"));
     }
 
     @Test
     void allowsP2sWhenX2dIsUnavailableAndHonorsAnExplicitPrinter() {
         var p2s = machine("P2S");
         doReturn(List.of(p2s)).when(service).resolvePrinterMachineCandidates(7L, nozzle, layer, "draft");
-        assertEquals(List.of(p2s), service.resolveAsaSupportMachineCandidates(7L, nozzle, layer, "draft"));
+        assertEquals(List.of(p2s), service.resolveCfSupportMachineCandidates(7L, nozzle, layer, "draft"));
     }
 
     @Test
@@ -46,7 +46,7 @@ class AsaSupportMachineSelectionTest {
         var a1 = machine("A1");
         doReturn(List.of(a1)).when(service).resolvePrinterMachineCandidates(null, nozzle, layer, "draft");
         assertThrows(ResponseStatusException.class,
-                () -> service.resolveAsaSupportMachineCandidates(null, nozzle, layer, "draft"));
+                () -> service.resolveCfSupportMachineCandidates(null, nozzle, layer, "draft"));
     }
 
     @Test
@@ -55,7 +55,7 @@ class AsaSupportMachineSelectionTest {
         var p2s = machine("P2S");
         doReturn(List.of(x2d)).when(service).resolvePrinterMachineCandidates(9L, nozzle, layer, "draft");
         doReturn(List.of(p2s, x2d)).when(service).resolvePrinterMachineCandidates(null, nozzle, layer, "draft");
-        assertEquals(List.of(x2d, p2s), service.resolveAsaSupportMachineCandidates(9L, nozzle, layer, "draft"));
+        assertEquals(List.of(x2d, p2s), service.resolveCfSupportMachineCandidates(9L, nozzle, layer, "draft"));
     }
 
     private PrinterMachine machine(String model) {

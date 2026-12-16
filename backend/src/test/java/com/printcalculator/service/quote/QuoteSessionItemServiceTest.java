@@ -103,7 +103,7 @@ class QuoteSessionItemServiceTest {
 
     @ParameterizedTest
     @CsvSource({"3mf,false,false", "obj,false,false", "step,false,false", "stp,false,false", "obj,true,false",
-            "obj,false,true", "3mf,false,true", "obj,true,true"})
+            "obj,false,true", "3mf,false,true", "obj,true,true", "3mf,true,true"})
     void addItemToSession_preservesOriginalAndStoresConvertedStlForPreview(String extension, boolean fallback, boolean asaSupports) throws Exception {
         QuoteSession session = new QuoteSession();
         session.setId(UUID.randomUUID());
@@ -137,12 +137,12 @@ class QuoteSessionItemServiceTest {
         String machineProfile = fallback ? "Bambu Lab P2S 0.4 nozzle" : asaSupports ? "Bambu Lab X2D 0.4 nozzle" : "Bambu Lab A1 0.4 nozzle";
         String filamentProfile = asaSupports ? "Generic PA-CF" : fallback ? "Bambu PLA Basic @BBL P2S" : "Bambu PLA Basic @BBL A1";
         String processProfile = fallback ? "0.20mm Standard @BBL P2S" : asaSupports ? "0.20mm Standard @BBL X2D" : "0.20mm Standard @BBL A1";
-        String asaProfile = machineProfile.contains("X2D") ? "Generic ASA @BBL X2D 0.4 nozzle" : "Generic ASA";
+        String asaProfile = "Generic ASA @BBL X2D 0.4 nozzle";
 
-        PrintStats stats = fallback ? new PrintStats(546, "9m 6s", 42, 1000)
-                : "3mf".equals(extension) ? new PrintStats(3600, "1h", 42, 1000,
+        PrintStats stats = "3mf".equals(extension) ? new PrintStats(3600, "1h", 42, 1000,
                 java.util.List.of(new PrintStats.PlateStats(1, 1200, 12, 300),
                         new PrintStats.PlateStats(2, 2400, 30, 700)))
+                : fallback ? new PrintStats(546, "9m 6s", 42, 1000)
                 : new PrintStats(3600, "1h", 42.0, 1000.0);
         QuoteResult result = new QuoteResult(12.5, "CHF", stats);
 
@@ -172,7 +172,7 @@ class QuoteSessionItemServiceTest {
             String firstFilament = asaSupports ? "Generic PA-CF @BBL X2D 0.4 nozzle" : "Bambu PLA Basic @BBL A1";
             String firstProcess = asaSupports ? "0.20mm Standard @BBL X2D" : "0.20mm Standard @BBL A1";
             if (asaSupports) {
-                when(settingsService.resolveAsaSupportMachineCandidates(settings.getPrinterMachineId(), nozzle, layer, "standard"))
+                when(settingsService.resolveCfSupportMachineCandidates(settings.getPrinterMachineId(), nozzle, layer, "standard"))
                         .thenReturn(java.util.List.of(first, machine));
                 when(slicerService.slice(any(File.class), eq(firstMachine), eq(firstFilament), eq(firstProcess),
                         isNull(), anyMap(), eq("Generic ASA @BBL X2D 0.4 nozzle"), eq("#FFFFFF")))
@@ -188,7 +188,7 @@ class QuoteSessionItemServiceTest {
             when(profileManager.findCompatibleProcessProfileName(firstMachine, layer, "standard"))
                     .thenReturn(Optional.of(firstProcess));
         } else if (asaSupports) {
-            when(settingsService.resolveAsaSupportMachineCandidates(settings.getPrinterMachineId(), nozzle, layer, "standard"))
+            when(settingsService.resolveCfSupportMachineCandidates(settings.getPrinterMachineId(), nozzle, layer, "standard"))
                     .thenReturn(java.util.List.of(machine));
         } else {
             when(settingsService.resolvePrinterMachineCandidates(settings.getPrinterMachineId(), nozzle, layer, "standard"))
@@ -210,7 +210,7 @@ class QuoteSessionItemServiceTest {
             when(slicerService.convertModelToPersistentStl(any(File.class), any(Path.class), any()))
                     .thenAnswer(invocation -> invocation.getArgument(1, Path.class));
         }
-        if (asaSupports) {
+        if (asaSupports && !fallback) {
             when(slicerService.slice(any(File.class), eq(machineProfile), eq(filamentProfile), eq(processProfile),
                     isNull(), anyMap(), eq(asaProfile), eq("#FFFFFF"))).thenReturn(stats);
         } else {
@@ -247,7 +247,7 @@ class QuoteSessionItemServiceTest {
         ArgumentCaptor<File> sliceInputCaptor = ArgumentCaptor.forClass(File.class);
         @SuppressWarnings("unchecked")
         ArgumentCaptor<Map<String, String>> processOverridesCaptor = ArgumentCaptor.forClass(Map.class);
-        if (asaSupports) {
+        if (asaSupports && !fallback) {
             verify(slicerService).slice(sliceInputCaptor.capture(), eq(machineProfile), eq(filamentProfile),
                     eq(processProfile), isNull(), processOverridesCaptor.capture(), eq(asaProfile), eq("#FFFFFF"));
             verify(slicerService, never()).slice(any(), anyString(), anyString(), anyString(), any(), any());
@@ -258,6 +258,13 @@ class QuoteSessionItemServiceTest {
 
         assertTrue(sliceInputCaptor.getValue().getName().endsWith("3mf".equals(extension) ? ".3mf" : ".stl"));
         assertEquals("1", processOverridesCaptor.getValue().get("enable_support"));
+        if (asaSupports && fallback) {
+            assertEquals("0", processOverridesCaptor.getValue().get("support_filament"));
+            assertEquals("0", processOverridesCaptor.getValue().get("support_interface_filament"));
+            assertEquals("0", processOverridesCaptor.getValue().get("enable_prime_tower"));
+            verify(slicerService, never()).slice(any(), eq(machineProfile), anyString(), anyString(),
+                    any(), any(), anyString(), anyString());
+        }
 
         ArgumentCaptor<File> inspectCaptor = ArgumentCaptor.forClass(File.class);
         verify(slicerService, times(1 + (fallback ? 1 : 0)))
