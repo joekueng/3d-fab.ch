@@ -358,12 +358,13 @@ Production browser validation still requires deployment and recalculation.
 ### X2D and ASA supports
 
 PA12-CF and PET-CF quote-session jobs with supports enabled use ASA for both
-support base and interface. Material-code matching ignores case, spaces, hyphens
-and underscores. Other materials and support-disabled jobs keep their existing
-selection path. All grams continue to be priced at the selected model variant's
-rate; this change does not introduce separate ASA pricing or rewrite old quotes.
+support base and interface on the X2D. On the single-nozzle P2S, both support
+roles use the model filament and the prime tower is disabled. Material-code
+matching ignores case, spaces, hyphens and underscores. Other materials and
+support-disabled jobs keep their existing selection path. All grams are priced
+at the selected model variant's rate.
 
-`QuoteSessionSettingsService.resolveAsaSupportMachineCandidates` tries compatible
+`QuoteSessionSettingsService.resolveCfSupportMachineCandidates` tries compatible
 active X2D profiles first, then compatible P2S profiles if X2D slicing fails or X2D
 is unavailable. An explicitly selected X2D also permits P2S fallback; a selected
 P2S remains the chosen printer. A1 is excluded from
@@ -394,20 +395,43 @@ support/tower geometry and material use; these values are not desktop parity.
 
 `SlicerProfilePreparation.prepareAsaSupports` assigns the model to filament 1 and
 support base/interface to ASA in slot 2, with supports allowed to start on the
-model. CLI project options explicitly pin Manual mapping: `1,2` on X2D, `1,1` on
-P2S. X2D uses the original Direct Drive/Bowden variants, default nozzle volume
+model. The X2D CLI pins Manual mapping `1,2` and keeps the original
+Direct Drive/Bowden variants, default nozzle volume
 types, temperatures, flow limits and speed arrays. These project options must be
 passed on the command line because loading them only from a process preset can
 restore Auto For Flush and reverse the filament/nozzle mapping.
 
 The shared X2D print area is the intersection of both nozzle areas/heights:
-235.5 × 256 × 256 mm for the imported profiles. The prime-tower anchor is offset
-into that shared area; Orca's raw-mesh x=15 default is outside the auxiliary
-nozzle's reach. The prime tower remains enabled, mixed-material flushing into the
-model/supports stays disabled, and ASA keeps its ordinary filament classification.
-Uploaded 3MFs use converted geometry for these recipes so per-object overrides
-cannot undo the material policy. Originals remain stored. Virtual-volume split
-estimates extend both temporary nozzle volumes consistently.
+235.5 × 256 × 256 mm for the imported profiles. The CLI sets both prime-tower
+coordinates inside that area. The anchor is 15 mm from the shared left edge and
+56 mm from the rear edge, at X=35.5 and Y=200 on the bundled profiles. Orca's
+default X=15 is outside the auxiliary nozzle's reach. Its default Y=220 let
+the tower run past the rear edge and caused the CLI to reject both test meshes
+and the calculator to retry on the single-nozzle P2S. On a placement failure,
+the X2D job first tries arrangement and rotation with that anchor. It then
+tries the front-left, front-right and rear-right anchors in the shared area
+before the orientation retry and P2S fallback. Each attempt runs Orca's
+toolpath checks and uses freshly generated G-code. The prime tower remains
+enabled, mixed-material flushing into the model/supports stays disabled, and
+ASA keeps its ordinary filament classification.
+Both recipes slice converted 3MF geometry to enforce the quote's support
+assignments. This preserves explicit plate membership and the original
+attachment. X2D virtual-volume split estimates extend both temporary nozzle
+volumes consistently.
+
+The pinned [OrcaSlicer configuration](https://github.com/OrcaSlicer/OrcaSlicer/blob/v2.4.2/src/libslic3r/PrintConfig.cpp)
+defines both tower coordinates. Native OrcaSlicer 2.4.2 verified the CLI option
+`--wipe-tower-y` at 0.4 mm nozzle, 0.20 mm layers, 24% gyroid and ASA supports
+on the two reported STLs. The X2D sliced both, totaling 48,549 s and 194.08 g
+for PET-CF or 48,293 s and 163.79 g for PA12-CF. The totals include ASA and
+the material consumed by the tower and purging.
+The same two meshes and settings on P2S with same-material supports totaled
+21,085 s and 114.58 g for PET-CF or 20,775 s and 90.99 g for PA12-CF. The P2S
+G-code contained supports and one filament, with the prime tower disabled.
+To exercise the X2D recovery, a temporary `prime_volume=180` override enlarged
+the tower on both reported STLs. Orca rejected the rear-left toolpath and
+accepted the front-left placement. The bundled process profiles retain their
+normal purge volumes.
 
 The palette uses the selected variant's hex color and the ASA preset color
 (`filament_colour`/`default_filament_colour`, white when unspecified). Orca computes
@@ -443,9 +467,11 @@ to that STL, then run:
 ./gradlew test --tests '*Pa12AsaNativeSlicingTest' --rerun-tasks
 ```
 
-It verifies two positive filament consumptions, actual tool commands, Manual
-mapping, native time increases, and actual positive ASA support/interface extrusion
-at no more than the 0.4 mm Bowden's 1,000 mm/s². `PA12_ASA_CAPTURE_DIR` optionally retains the
+For P2S it verifies a single positive consumption, printed supports and the
+disabled prime tower. For X2D it verifies two positive consumptions, actual tool
+commands, Manual mapping, native time increases, and positive ASA support and
+interface extrusion at no more than the 0.4 mm Bowden's 1,000 mm/s².
+`PA12_ASA_CAPTURE_DIR` optionally retains the
 job configurations/G-code for local diagnosis. Desktop comparisons also require
 matching filament/process profiles, palette, orientation and support settings.
 
@@ -475,8 +501,7 @@ rejects remote Docker endpoints and requires the `printcalc` database in the exa
 local `print-calculator-db` container. Start the updated local backend before using it.
 API verification on the supplied STL: automatic selection returned X2D machine 4,
 PA12-CF Draft/ASA 17,338 s and 78.58 g; PET-CF Draft/ASA 17,417 s and 94.01 g.
-Before X2D provisioning the same PA12-CF API request selected P2S machine 3 and
-returned 31,902 s and 113.50 g. Both new sessions and their totals were read back.
+Both new sessions and their totals were read back.
 
 Validation on 2026-11-10: 617 backend tests passed and two opt-in tests were
 skipped; both separate native macOS material cases passed on the supplied STL.

@@ -26,17 +26,25 @@ class OrcaProfileResolverTest {
     @CsvSource({"PA12-CF,true,true", "PA12 CF,true,true", "pa12_cf,true,true",
             "PET-CF,true,true", "PET CF,true,true", "PET-CF,false,false",
             "PA12-CF,false,false", "PA6-CF,true,false", "PAHT-CF,true,false", "PLA,true,false"})
-    void enablesAsaOnlyForPa12CfWithSupports(String material, boolean supports, boolean expected) {
-        var profiles = new OrcaProfileResolver.ResolvedProfiles("machine", "model", null);
-        assertEquals(expected ? Optional.of("Generic ASA") : Optional.empty(),
+    void enablesAsaOnX2dOnlyForPetCfOrPa12CfWithSupports(String material, boolean supports, boolean expected) {
+        var profiles = new OrcaProfileResolver.ResolvedProfiles("Bambu Lab X2D 0.4 nozzle", "model", null);
+        assertEquals(expected ? Optional.of("Generic ASA @BBL X2D 0.4 nozzle") : Optional.empty(),
                 resolver.resolveAsaSupportProfile(profiles, variant(material), supports));
+        verifyNoInteractions(maps);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"PET-CF", "PA12-CF"})
+    void keepsOneFilamentOnP2sEvenWithAnAsaMapping(String material) {
+        var profiles = new OrcaProfileResolver.ResolvedProfiles("Bambu Lab P2S 0.4 nozzle", "model", new PrinterMachineProfile());
+        assertEquals(Optional.empty(), resolver.resolveAsaSupportProfile(profiles, variant(material), true));
         verifyNoInteractions(maps);
     }
 
     @Test
     void prefersThePrintersActiveAsaMappingWithoutUsingAnotherMaterial() {
         var machine = new PrinterMachineProfile();
-        var profiles = new OrcaProfileResolver.ResolvedProfiles("machine", "model", machine);
+        var profiles = new OrcaProfileResolver.ResolvedProfiles("Bambu Lab X2D 0.4 nozzle", "model", machine);
         MaterialOrcaProfileMap asa = mapping("ASA", "Configured ASA");
         when(maps.findByPrinterMachineProfileAndIsActiveTrue(machine))
                 .thenReturn(List.of(mapping("PLA", "Configured PLA"), asa));
@@ -44,7 +52,8 @@ class OrcaProfileResolverTest {
 
         when(maps.findByPrinterMachineProfileAndIsActiveTrue(machine))
                 .thenReturn(List.of(mapping("PLA", "Configured PLA")));
-        assertEquals(Optional.of("Generic ASA"), resolver.resolveAsaSupportProfile(profiles, variant("PA12-CF"), true));
+        assertEquals(Optional.of("Generic ASA @BBL X2D 0.4 nozzle"),
+                resolver.resolveAsaSupportProfile(profiles, variant("PA12-CF"), true));
     }
 
     @Test

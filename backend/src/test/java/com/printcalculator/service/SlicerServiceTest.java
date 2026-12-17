@@ -30,13 +30,13 @@ class SlicerServiceTest {
 
     @Test
     void buildSliceAttempts_includesRecoveryStrategies() {
-        var attempts = SlicerService.buildSliceAttempts();
+        var attempts = SlicerService.buildSliceAttempts(java.util.List.of());
 
         assertEquals(4, attempts.size());
-        assertEquals(new SlicerService.SliceAttempt(false, false, false), attempts.get(0));
-        assertEquals(new SlicerService.SliceAttempt(true, false, false), attempts.get(1));
-        assertEquals(new SlicerService.SliceAttempt(true, true, false), attempts.get(2));
-        assertEquals(new SlicerService.SliceAttempt(true, true, true), attempts.get(3));
+        assertEquals(new SlicerService.SliceAttempt(false, false, false, null), attempts.get(0));
+        assertEquals(new SlicerService.SliceAttempt(true, false, false, null), attempts.get(1));
+        assertEquals(new SlicerService.SliceAttempt(true, true, false, null), attempts.get(2));
+        assertEquals(new SlicerService.SliceAttempt(true, true, true, null), attempts.get(3));
     }
 
     @Test

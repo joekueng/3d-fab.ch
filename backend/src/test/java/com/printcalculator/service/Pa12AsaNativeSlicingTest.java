@@ -24,7 +24,7 @@ class Pa12AsaNativeSlicingTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"PA-CF", "PET-CF"})
-    void asaSupportsProduceTwoFilamentsAndIncreaseTheNativeEstimate(String material) throws Exception {
+    void x2dUsesAsaAndP2sUsesTheModelFilamentForSupports(String material) throws Exception {
         String executable = System.getenv("SLICER_PATH");
         assertNotNull(executable, "Set SLICER_PATH to OrcaSlicer 2.4.2");
         Path captureDir = System.getenv("PA12_ASA_CAPTURE_DIR") == null ? tempDir
@@ -59,12 +59,20 @@ class Pa12AsaNativeSlicingTest {
                 "sparse_infill_density", "15%", "sparse_infill_pattern", "grid");
         String p2sFilament = material.equals("PA-CF") ? "Generic PA-CF" : "Bambu PET-CF @BBL X1C";
         String x2dFilament = (material.equals("PA-CF") ? "Generic PA-CF" : "Bambu PET-CF") + " @BBL X2D 0.4 nozzle";
-        var single = slicer.slice(model, machine, p2sFilament, process, null, settings);
-        var multi = slicer.slice(model, machine, p2sFilament, process, null, settings, "Generic ASA", "#000000");
+        var p2sSettings = new java.util.HashMap<>(settings);
+        p2sSettings.put("support_filament", "0");
+        p2sSettings.put("support_interface_filament", "0");
+        p2sSettings.put("enable_prime_tower", "0");
+        var single = slicer.slice(model, machine, p2sFilament, process, null, p2sSettings);
         System.out.println(material + " P2S single material: " + single);
-        System.out.println(material + " P2S with ASA supports: " + multi);
         String p2sGcode = Files.readString(captured);
-        assertTrue(p2sGcode.contains("filament_map = 1,1"));
+        assertTrue(p2sGcode.contains("; FEATURE: Support"));
+        assertTrue(p2sGcode.contains("; enable_prime_tower = 0"));
+        assertFalse(p2sGcode.contains("; FEATURE: Prime tower"));
+        assertFalse(java.util.regex.Pattern.compile("(?m)^T1(?:\\s|$)").matcher(p2sGcode).find());
+        var p2sUsage = java.util.regex.Pattern.compile("(?m)^; filament used \\[g\\] = ([^\\r\\n]+)").matcher(p2sGcode);
+        assertTrue(p2sUsage.find());
+        assertTrue(Double.parseDouble(p2sUsage.group(1).trim()) > 0);
         String x2d = "Bambu Lab X2D 0.4 nozzle";
         String x2dProcess = profiles.findCompatibleProcessProfileName(x2d, new BigDecimal("0.24"), "draft")
                 .orElseThrow();
@@ -90,7 +98,6 @@ class Pa12AsaNativeSlicingTest {
         assertEquals(2, weights.length);
         assertTrue(Double.parseDouble(weights[0].trim()) > 0);
         assertTrue(Double.parseDouble(weights[1].trim()) > 0, "ASA must actually be extruded");
-        assertTrue(multi.printTimeSeconds() > single.printTimeSeconds(), "Use actual Orca tool-change time");
     }
 
     private void assertAuxiliarySupportAcceleration(String gcode) {

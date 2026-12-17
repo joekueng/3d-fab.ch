@@ -32,7 +32,7 @@ public class OrcaProfileResolver {
         this.variantOverrideRepo = variantOverrideRepo;
     }
 
-    public static boolean requiresAsaSupports(FilamentVariant variant, boolean supportsEnabled) {
+    public static boolean usesCfSupportRecipe(FilamentVariant variant, boolean supportsEnabled) {
         String material = variant != null && variant.getFilamentMaterialType() != null
                 ? variant.getFilamentMaterialType().getMaterialCode() : null;
         return supportsEnabled && material != null && java.util.Set.of("PA12CF", "PETCF")
@@ -65,9 +65,9 @@ public class OrcaProfileResolver {
 
     public Optional<String> resolveAsaSupportProfile(ResolvedProfiles profiles, FilamentVariant variant,
                                                      boolean supportsEnabled) {
-        if (!requiresAsaSupports(variant, supportsEnabled)) return Optional.empty();
-        // Reuse the configured ASA profile for this printer/nozzle when available.
-        // ASA is the only automatic support material policy, and only for PA12-CF and PET-CF.
+        if (!isX2dProfile(profiles.machineProfileName()) || !usesCfSupportRecipe(variant, supportsEnabled)) {
+            return Optional.empty();
+        }
         if (profiles.machineProfile() != null) {
             Optional<String> mapped = materialMapRepo
                     .findByPrinterMachineProfileAndIsActiveTrue(profiles.machineProfile()).stream()
@@ -77,8 +77,7 @@ public class OrcaProfileResolver {
                     .findFirst();
             if (mapped.isPresent()) return mapped;
         }
-        return Optional.of(isX2dProfile(profiles.machineProfileName())
-                ? x2dFilamentProfile("ASA", profiles.machineProfileName()) : "Generic ASA");
+        return Optional.of(x2dFilamentProfile("ASA", profiles.machineProfileName()));
     }
 
     public Optional<PrinterMachineProfile> resolveMachineProfile(PrinterMachine machine, BigDecimal nozzleDiameterMm) {
@@ -176,6 +175,9 @@ public class OrcaProfileResolver {
         }
         if (isX2dProfile(machineProfileName) && "PA12CF".equals(normalized)) {
             return x2dFilamentProfile("PA-CF", machineProfileName);
+        }
+        if (machineProfileName.startsWith("Bambu Lab P2S ") && "PA12CF".equals(normalized)) {
+            return "Generic PA-CF";
         }
         if ("PETCF".equals(normalized)) {
             return isX2dProfile(machineProfileName)

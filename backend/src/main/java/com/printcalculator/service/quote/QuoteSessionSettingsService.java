@@ -176,10 +176,10 @@ public class QuoteSessionSettingsService {
         );
     }
 
-    public List<PrinterMachine> resolveAsaSupportMachineCandidates(Long printerMachineId,
-                                                                   BigDecimal nozzleDiameter,
-                                                                   BigDecimal layerHeight,
-                                                                   String qualityHint) {
+    public List<PrinterMachine> resolveCfSupportMachineCandidates(Long printerMachineId,
+                                                                  BigDecimal nozzleDiameter,
+                                                                  BigDecimal layerHeight,
+                                                                  String qualityHint) {
         List<PrinterMachine> available = new java.util.ArrayList<>(resolvePrinterMachineCandidates(
                 printerMachineId, nozzleDiameter, layerHeight, qualityHint));
         if (printerMachineId != null && available.stream().anyMatch(machine ->
@@ -205,7 +205,7 @@ public class QuoteSessionSettingsService {
                 .toList();
         if (candidates.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "PA12-CF/PET-CF with ASA supports requires an active X2D or P2S profile for this nozzle and layer height");
+                    "PA12-CF/PET-CF with supports requires an active X2D or P2S profile for this nozzle and layer height");
         }
         return candidates;
     }
