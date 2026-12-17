@@ -43,8 +43,9 @@ final class SlicerProfilePreparation {
         }
     }
 
-    static void prepareAsaSupports(ObjectNode machineProfile, ObjectNode filamentProfile, ObjectNode supportFilamentProfile,
-                                   ObjectNode processProfile, String modelFilamentColor) throws IOException {
+    static List<TowerPosition> prepareAsaSupports(ObjectNode machineProfile, ObjectNode filamentProfile,
+                                                   ObjectNode supportFilamentProfile, ObjectNode processProfile,
+                                                   String modelFilamentColor) throws IOException {
         if (!"ASA".equalsIgnoreCase(supportFilamentProfile.path("filament_type").path(0).asText())) {
             throw new IOException("The engineering-material support profile must be ASA");
         }
@@ -53,7 +54,10 @@ final class SlicerProfilePreparation {
             throw new IOException("The X2D profile must contain both physical nozzles");
         }
         prepareX2dAccelerations(machineProfile, processProfile);
-        prepareDualNozzleVolumeAndTower(machineProfile, processProfile);
+        List<TowerPosition> towerPositions = prepareDualNozzleVolumeAndTower(machineProfile);
+        TowerPosition initialTower = towerPositions.getFirst();
+        processProfile.putArray("wipe_tower_x").add(Double.toString(initialTower.x()));
+        processProfile.putArray("wipe_tower_y").add(Double.toString(initialTower.y()));
         processProfile.putArray("filament_map").add("1").add("2");
         processProfile.put("filament_map_mode", "Manual");
         processProfile.put("support_filament", "2");
@@ -71,6 +75,7 @@ final class SlicerProfilePreparation {
         processProfile.putArray("filament_colour")
                 .add(resolveFilamentColor(filamentProfile, modelFilamentColor))
                 .add(resolveFilamentColor(supportFilamentProfile, null));
+        return towerPositions;
     }
 
     private static void prepareX2dAccelerations(ObjectNode machine, ObjectNode process) throws IOException {
@@ -137,7 +142,7 @@ final class SlicerProfilePreparation {
         return "#FFFFFF";
     }
 
-    private static void prepareDualNozzleVolumeAndTower(ObjectNode machine, ObjectNode process) throws IOException {
+    private static List<TowerPosition> prepareDualNozzleVolumeAndTower(ObjectNode machine) throws IOException {
         JsonNode areas = machine.path("extruder_printable_area");
         JsonNode heights = machine.path("extruder_printable_height");
         if (areas.size() != 2 || heights.size() != 2) {
@@ -174,10 +179,15 @@ final class SlicerProfilePreparation {
         machine.putArray("printable_area").add(minX + "x" + minY).add(maxX + "x" + minY)
                 .add(maxX + "x" + maxY).add(minX + "x" + maxY);
         machine.put("printable_height", Double.toString(height));
-        // Orca's raw-mesh anchor (15, 220) can put the tower outside the shared bed:
-        // the auxiliary nozzle starts at x=20.5, and the tower/brim grows behind the anchor.
-        process.putArray("wipe_tower_x").add(Double.toString(minX + 15));
-        // Leave 20 mm more rear clearance than Orca's default on the 256 mm bed.
-        process.putArray("wipe_tower_y").add(Double.toString(maxY - 56));
+        // The anchor needs room for the brim, and most of the tower grows rightward and rearward.
+        // Orca checks the complete toolpath after each placement.
+        double left = minX + Math.min(15, (maxX - minX) / 2);
+        double front = minY + Math.min(20, (maxY - minY) / 2);
+        double right = Math.max(left, maxX - 80);
+        double rear = Math.max(front, maxY - 56);
+        return List.of(new TowerPosition(left, rear), new TowerPosition(left, front),
+                new TowerPosition(right, front), new TowerPosition(right, rear)).stream().distinct().toList();
     }
+
+    record TowerPosition(double x, double y) {}
 }

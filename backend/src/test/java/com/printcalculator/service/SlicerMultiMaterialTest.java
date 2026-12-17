@@ -132,6 +132,48 @@ class SlicerMultiMaterialTest {
     }
 
     @Test
+    void triesOtherTowerPositionsBeforeChangingTheModelOrientation() throws Exception {
+        Path attempts = tempDir.resolve("attempts");
+        Path executable = Files.writeString(tempDir.resolve("slicer"), """
+                #!/bin/sh
+                printf '%%s\\n' "$*" >> '%s'
+                case " $* " in
+                  *" --wipe-tower-x 176.0 --wipe-tower-y 20.0 "*)
+                    if [ -f plate_1.gcode ]; then exit 1; fi
+                    cat > plate_1.gcode <<'GCODE'
+                ; total estimated time: 5h 46m
+                ; filament used [g] = 53.06, 32.38
+                GCODE
+                    exit 0
+                    ;;
+                esac
+                echo '; total estimated time: 9h' > plate_1.gcode
+                echo 'found gcode in unprintable area of multi extruder printers!' >&2
+                exit 154
+                """.formatted(attempts));
+        assertTrue(executable.toFile().setExecutable(true));
+        var profiles = new ProfileManager("profiles", mapper);
+        var slicer = spy(new SlicerService(executable.toString(), "assimp", profiles, new GCodeParser(), mapper,
+                mock(StepConversionService.class)));
+        doReturn(Optional.of(new ModelDimensions(100, 100, 100))).when(slicer).inspectModelDimensions(any());
+        Path input = Files.writeString(tempDir.resolve("part.stl"), "mesh");
+
+        var stats = slicer.slice(input.toFile(), "Bambu Lab X2D 0.4 nozzle", "Bambu PET-CF @BBL X2D 0.4 nozzle",
+                "0.20mm High Quality @BBL X2D", null, Map.of("enable_support", "1"),
+                "Generic ASA @BBL X2D 0.4 nozzle", "#000000");
+
+        var commands = Files.readAllLines(attempts);
+        assertEquals(5, commands.size());
+        assertTrue(commands.get(2).contains("--wipe-tower-x 35.5 --wipe-tower-y 200.0"));
+        assertTrue(commands.get(3).contains("--wipe-tower-x 35.5 --wipe-tower-y 20.0"));
+        assertTrue(commands.get(4).contains("--wipe-tower-x 176.0 --wipe-tower-y 20.0"));
+        assertTrue(commands.stream().allMatch(command -> command.contains("--filament-map 1,2 --nozzle-volume-type")));
+        assertTrue(commands.stream().noneMatch(command -> command.contains("--orient") || command.contains("--no-check")));
+        assertEquals(20_760, stats.printTimeSeconds());
+        assertEquals(85.44, stats.filamentWeightGrams(), 0.001);
+    }
+
+    @Test
     void rejectsAnIncorrectSupportProfileBeforeRunningTheCli() throws Exception {
         ProfileManager profiles = mock(ProfileManager.class);
         when(profiles.getMergedProfile(any(), any())).thenAnswer(invocation -> mapper.createObjectNode());

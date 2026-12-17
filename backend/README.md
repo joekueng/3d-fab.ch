@@ -407,7 +407,11 @@ coordinates inside that area. The anchor is 15 mm from the shared left edge and
 56 mm from the rear edge, at X=35.5 and Y=200 on the bundled profiles. Orca's
 default X=15 is outside the auxiliary nozzle's reach. Its default Y=220 let
 the tower run past the rear edge and caused the CLI to reject both test meshes
-and the calculator to retry on the single-nozzle P2S. The prime tower remains
+and the calculator to retry on the single-nozzle P2S. On a placement failure,
+the X2D job first tries arrangement and rotation with that anchor. It then
+tries the front-left, front-right and rear-right anchors in the shared area
+before the orientation retry and P2S fallback. Each attempt runs Orca's
+toolpath checks and uses freshly generated G-code. The prime tower remains
 enabled, mixed-material flushing into the model/supports stays disabled, and
 ASA keeps its ordinary filament classification.
 Both recipes slice converted 3MF geometry to enforce the quote's support
@@ -424,6 +428,10 @@ the material consumed by the tower and purging.
 The same two meshes and settings on P2S with same-material supports totaled
 21,085 s and 114.58 g for PET-CF or 20,775 s and 90.99 g for PA12-CF. The P2S
 G-code contained supports and one filament, with the prime tower disabled.
+To exercise the X2D recovery, a temporary `prime_volume=180` override enlarged
+the tower on both reported STLs. Orca rejected the rear-left toolpath and
+accepted the front-left placement. The bundled process profiles retain their
+normal purge volumes.
 
 The palette uses the selected variant's hex color and the ASA preset color
 (`filament_colour`/`default_filament_colour`, white when unspecified). Orca computes

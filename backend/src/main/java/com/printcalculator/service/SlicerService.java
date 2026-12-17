@@ -167,10 +167,9 @@ public class SlicerService {
         }
         ObjectNode supportFilamentProfile = supportFilamentName == null ? null
                 : profileManager.getMergedProfile(supportFilamentName, "filament");
-        if (supportFilamentProfile != null) {
-            SlicerProfilePreparation.prepareAsaSupports(machineProfile, filamentProfile, supportFilamentProfile, processProfile,
-                    modelFilamentColor);
-        }
+        List<SlicerProfilePreparation.TowerPosition> towerPositions = supportFilamentProfile == null ? List.of()
+                : SlicerProfilePreparation.prepareAsaSupports(machineProfile, filamentProfile, supportFilamentProfile,
+                processProfile, modelFilamentColor);
         // Per-object 3MF settings must not override the quote's explicit support assignments.
         boolean geometryOnly = supportFilamentProfile != null
                 || (processOverrides != null && processOverrides.containsKey("support_filament"));
@@ -227,7 +226,7 @@ public class SlicerService {
 
             List<SlicerInputVariant> slicerInputVariants = resolveSlicerInputVariants(
                     inputStl, inputModelPath, tempDir, geometryOnly);
-            List<SliceAttempt> sliceAttempts = buildSliceAttempts();
+            List<SliceAttempt> sliceAttempts = buildSliceAttempts(towerPositions);
             ModelProcessingException lastFailure = null;
 
             for (int variantIndex = 0; variantIndex < slicerInputVariants.size(); variantIndex++) {
@@ -248,9 +247,7 @@ public class SlicerService {
                             machineProfile.path("nozzle_diameter").size() == 2
                                     ? machineProfile.path("default_nozzle_volume_type").path(0).asText("Standard") + ","
                                       + machineProfile.path("default_nozzle_volume_type").path(1).asText("Standard")
-                                    : null,
-                            processProfile.path("wipe_tower_x").path(0).asText(null),
-                            processProfile.path("wipe_tower_y").path(0).asText(null)
+                                    : null
                     );
 
                     logger.info("Executing Slicer" + attempt.logSuffix() + " using " + inputVariant.label()
@@ -461,9 +458,7 @@ public class SlicerService {
                                              SlicerInputVariant inputVariant,
                                              Path nativeLogPath,
                                              boolean asaSupports,
-                                             String nozzleVolumeTypes,
-                                             String wipeTowerX,
-                                             String wipeTowerY) {
+                                             String nozzleVolumeTypes) {
         ProcessBuilder processBuilder = new ProcessBuilder();
         List<String> command = processBuilder.command();
         command.add(trustedSlicerPath);
@@ -494,12 +489,12 @@ public class SlicerService {
         if (nozzleVolumeTypes != null) {
             command.add("--nozzle-volume-type");
             command.add(nozzleVolumeTypes);
-            if (asaSupports && wipeTowerX != null && wipeTowerY != null) {
-                command.add("--wipe-tower-x");
-                command.add(wipeTowerX);
-                command.add("--wipe-tower-y");
-                command.add(wipeTowerY);
-            }
+        }
+        if (attempt.towerPosition() != null) {
+            command.add("--wipe-tower-x");
+            command.add(Double.toString(attempt.towerPosition().x()));
+            command.add("--wipe-tower-y");
+            command.add(Double.toString(attempt.towerPosition().y()));
         }
         command.add("--ensure-on-bed");
         // Omitting this flag enables automatic arrangement, whose 1 mm edge
@@ -560,13 +555,17 @@ public class SlicerService {
                 && SlicerModelInspector.exceedsPrintableVolume(dimensions.get(), volume.get());
     }
 
-    static List<SliceAttempt> buildSliceAttempts() {
-        return List.of(
-                new SliceAttempt(false, false, false),
-                new SliceAttempt(true, false, false),
-                new SliceAttempt(true, true, false),
-                new SliceAttempt(true, true, true)
-        );
+    static List<SliceAttempt> buildSliceAttempts(List<SlicerProfilePreparation.TowerPosition> towerPositions) {
+        var initialTower = towerPositions.isEmpty() ? null : towerPositions.getFirst();
+        var attempts = new ArrayList<>(List.of(
+                new SliceAttempt(false, false, false, initialTower),
+                new SliceAttempt(true, false, false, initialTower),
+                new SliceAttempt(true, true, false, initialTower)));
+        for (var position : towerPositions.stream().skip(1).toList()) {
+            attempts.add(new SliceAttempt(true, true, false, position));
+        }
+        attempts.add(new SliceAttempt(true, true, true, initialTower));
+        return attempts;
     }
 
     static String stripKnownModelExtension(String filename) {
@@ -625,7 +624,8 @@ public class SlicerService {
         );
     }
 
-    record SliceAttempt(boolean arrange, boolean allowRotations, boolean orient) {
+    record SliceAttempt(boolean arrange, boolean allowRotations, boolean orient,
+                        SlicerProfilePreparation.TowerPosition towerPosition) {
         String logSuffix() {
             if (!arrange && !allowRotations && !orient) {
                 return "";
@@ -640,6 +640,9 @@ public class SlicerService {
             }
             if (orient) {
                 flags.add("orient");
+            }
+            if (towerPosition != null) {
+                flags.add("tower at (" + towerPosition.x() + ", " + towerPosition.y() + ")");
             }
             return " (retry with " + String.join(" + ", flags) + ")";
         }
