@@ -101,13 +101,18 @@ describe('Admin asynchronous loading', () => {
         useValue: {
           getSessions: () => of([session]),
           getSessionStatistics: () => of(null),
-          getSessionDetail: () => of({
-            session,
-            items: [
-              { id: '1', originalFilename: 'first.stl', materialCode: 'PLA' },
-              { id: '2', originalFilename: 'second.stl', materialCode: 'PETG' },
-            ],
-          }),
+          getSessionDetail: () =>
+            of({
+              session,
+              items: [
+                { id: '1', originalFilename: 'first.stl', materialCode: 'PLA' },
+                {
+                  id: '2',
+                  originalFilename: 'second.stl',
+                  materialCode: 'PETG',
+                },
+              ],
+            }),
         },
       },
     ]);
@@ -126,7 +131,9 @@ describe('Admin asynchronous loading', () => {
     const detail: HTMLTableCellElement = table.querySelector('.detail-cell')!;
     expect(detail.colSpan).toBe(table.tHead!.rows[0].cells.length);
     expect(detail.querySelector('.detail-table')?.textContent).toContain('PLA');
-    expect(detail.querySelector('.detail-table')?.textContent).toContain('PETG');
+    expect(detail.querySelector('.detail-table')?.textContent).toContain(
+      'PETG',
+    );
   });
 
   it('retries session statistics independently of the list after a failure', async () => {
