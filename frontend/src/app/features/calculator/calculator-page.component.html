@@ -81,6 +81,7 @@
           (itemQuantityChange)="onUploadItemQuantityChange($event)"
           (printSettingsChange)="onUploadPrintSettingsChange($event)"
           (itemSettingsDiffChange)="onItemSettingsDiffChange($event)"
+          (allFilesRemoved)="onAllFilesRemoved()"
         ></app-upload-form>
       </app-card>
       @if (!loading() && result()?.sessionId) {

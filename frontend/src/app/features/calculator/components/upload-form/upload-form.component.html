@@ -95,6 +95,7 @@
               <button
                 type="button"
                 class="btn-remove"
+                [disabled]="loading()"
                 (click)="removeItem(i); $event.stopPropagation()"
                 [attr.title]="'CALC.REMOVE_FILE' | translate"
               >

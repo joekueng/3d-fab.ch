@@ -109,6 +109,7 @@ export class UploadFormComponent implements OnInit {
     quantity: number;
   }>();
   itemSettingsDiffChange = output<Record<string, ItemSettingsDiffInfo>>();
+  allFilesRemoved = output<void>();
   printSettingsChange = output<{
     mode: 'easy' | 'advanced';
     material: string;
@@ -647,6 +648,7 @@ export class UploadFormComponent implements OnInit {
   }
 
   removeItem(index: number) {
+    if (this.loading() || index < 0 || index >= this.items().length) return;
     let nextSelected: File | null = null;
 
     this.items.update((current) => {
@@ -669,6 +671,7 @@ export class UploadFormComponent implements OnInit {
     } else if (this.items().length === 0) {
       this.cancelPreview();
       this.selectedFile.set(null);
+      this.allFilesRemoved.emit();
     }
 
     this.emitItemSettingsDiffChange();

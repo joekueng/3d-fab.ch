@@ -85,6 +85,8 @@ earlier in-flight reads.
 Refresh keeps the current page and selection when possible and recovers an
 out-of-range page. On mobile, the order detail back action returns to the same
 list state. Session statistics can be retried independently of the sessions list.
+Print materials are shown per article in the expanded session details. A session
+may contain articles with different materials.
 
 ## Adding a New Feature
 
@@ -218,6 +220,12 @@ processing files sequentially with `concatMap`. Keep progress, partial failures,
 The server remains responsible for quota and concurrency enforcement. See the
 [backend admission contract](../backend/README.md#calculator-admission-and-slicing-capacity)
 for defaults, legacy compatibility and deployment order.
+
+Recalculating an active print quote must reuse its UUID, including after loading
+a saved quote or switching between basic and advanced mode. Restore the reusable
+session ID from the server response. Starting a new quote or removing the last
+model from a calculator quote clears the current session and URL. Ordered and
+CAD sessions retain their existing restrictions.
 
 ### Model uploads and previews
 

@@ -573,7 +573,7 @@ describe('CalculatorPageComponent', () => {
   });
 
   it('reuses one session during the current visit and resets it for a new quote', () => {
-    const { component, estimator } = createComponent();
+    const { component, estimator, router, route } = createComponent();
     const request = createDraftRequest();
     const result = createResult('session-1');
     estimator.calculate.and.returnValue(of(result));
@@ -591,12 +591,61 @@ describe('CalculatorPageComponent', () => {
     ]);
 
     component.onNewQuote();
+    expect(router.navigate).toHaveBeenCalledWith(['..', 'basic'], {
+      relativeTo: route,
+      queryParams: { session: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
     component.onCalculate(request);
     expect(estimator.calculate.calls.argsFor(2)).toEqual([request, null]);
   });
 
+  it('reuses the loaded session after changing material on a resumed quote', () => {
+    const { component, estimator, uploadForm } = createComponent('browser', {
+      session: 'session-1',
+    });
+    const result = createResult('session-1');
+    estimator.getLineItemContent.and.returnValue(of(new Blob(['mesh'])));
+    estimator.getQuoteSession.and.returnValue(
+      of({
+        session: {
+          id: 'session-1',
+          status: 'ACTIVE',
+          sessionType: 'PRINT_QUOTE',
+          materialCode: 'PLA',
+        },
+        items: [
+          {
+            id: 'line-1',
+            originalFilename: 'part-a.stl',
+            quantity: 1,
+            materialCode: 'PLA',
+          },
+        ],
+      }),
+    );
+    estimator.mapSessionToQuoteResult.and.returnValue(result);
+    estimator.calculate.and.returnValue(of(result));
+
+    component.ngOnInit();
+    expect(uploadForm.setFiles).toHaveBeenCalled();
+    component.onItemSettingsDiffChange({});
+
+    const draft = createDraftRequest();
+    const request: QuoteRequest = {
+      ...draft,
+      material: 'PETG',
+      items: draft.items.map((item) => ({ ...item, material: 'PETG' })),
+    };
+    component.onCalculate(request);
+
+    expect(estimator.calculate).toHaveBeenCalledWith(request, 'session-1');
+    expect(component.result()?.sessionId).toBe('session-1');
+  });
+
   it('starts a new session after all files are removed', () => {
-    const { component, estimator, uploadForm } = createComponent();
+    const { component, estimator, router, route } = createComponent();
     const request = createDraftRequest();
     const result = createResult('session-1');
     estimator.calculate.and.returnValue(of(result));
@@ -605,11 +654,14 @@ describe('CalculatorPageComponent', () => {
     );
 
     component.onCalculate(request);
-    Object.defineProperty(uploadForm, 'items', {
-      configurable: true,
-      value: () => [],
+    component.onAllFilesRemoved();
+    expect(component.result()).toBeNull();
+    expect(router.navigate).toHaveBeenCalledWith([], {
+      relativeTo: route,
+      queryParams: { session: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
     });
-    component.onItemSettingsDiffChange({});
     component.onCalculate(request);
 
     expect(estimator.calculate.calls.argsFor(1)).toEqual([request, null]);

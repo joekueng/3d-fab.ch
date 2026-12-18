@@ -598,6 +598,21 @@ describe('UploadFormComponent', () => {
     expect(component.previewLoading()).toBeFalse();
   });
 
+  it('signals a new quote only when the user removes the last file', () => {
+    const cleared = jasmine.createSpy('allFilesRemoved');
+    component.allFilesRemoved.subscribe(cleared);
+    const first = new File(['mesh'], 'first.stl');
+    const second = new File(['mesh'], 'second.stl');
+
+    component.setFiles([]);
+    component.setFiles([first, second], { autoSelect: false });
+    component.removeItem(0);
+    expect(cleared).not.toHaveBeenCalled();
+
+    component.removeItem(0);
+    expect(cleared).toHaveBeenCalledTimes(1);
+  });
+
   it('preserves different OBJ units and matching previews through a draft restore', () => {
     const first = new File(['first'], 'first.obj');
     const second = new File(['second'], 'second.obj');

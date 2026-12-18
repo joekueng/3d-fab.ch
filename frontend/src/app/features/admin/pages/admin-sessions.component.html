@@ -86,7 +86,6 @@
           <th>Sessione</th>
           <th>Data creazione</th>
           <th>Scadenza</th>
-          <th>Materiale</th>
           <th>Stato</th>
           <th>Ordine convertito</th>
           <th>Azioni</th>
@@ -108,7 +107,6 @@
             <td data-label="Scadenza">
               {{ session.expiresAt | date: "short" }}
             </td>
-            <td data-label="Materiale">{{ session.materialCode }}</td>
             <td data-label="Stato">{{ session.status }}</td>
             <td
               data-label="Ordine convertito"
@@ -149,7 +147,7 @@
             </td>
           </tr>
           <tr *ngIf="isDetailOpen(session.id)">
-            <td colspan="7" class="detail-cell">
+            <td colspan="6" class="detail-cell">
               <div *ngIf="isLoadingDetail(session.id)">
                 Caricamento dettaglio...
               </div>

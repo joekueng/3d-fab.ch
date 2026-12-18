@@ -204,6 +204,7 @@ export class CalculatorPageComponent
   private restoreDraftWhenViewReady = false;
   private quoteStateVersion = 0;
   private activeCalculationSessionId: string | null = null;
+  private sessionLoadSubscription?: Subscription;
   private resultScrollSubscription?: Subscription;
   private resultScrollFrame?: number;
 
@@ -248,6 +249,7 @@ export class CalculatorPageComponent
   }
 
   ngOnDestroy(): void {
+    this.sessionLoadSubscription?.unsubscribe();
     this.stopRateLimitTimer();
     this.cancelResultScroll();
   }
@@ -319,10 +321,13 @@ export class CalculatorPageComponent
   }
 
   loadSession(sessionId: string) {
+    this.sessionLoadSubscription?.unsubscribe();
     this.quoteStateVersion += 1;
     this.pendingSessionRestore = null;
+    this.activeCalculationSessionId = null;
     this.loading.set(true);
-    this.estimator.getQuoteSession(sessionId).subscribe({
+    const sessionRequest = this.estimator.getQuoteSession(sessionId);
+    this.sessionLoadSubscription = sessionRequest.subscribe({
       next: (data) => {
         if (
           typeof data?.redirectPath === 'string' &&
@@ -338,6 +343,13 @@ export class CalculatorPageComponent
             { replaceUrl: true },
           );
           return;
+        }
+        if (
+          data?.session?.status === 'ACTIVE' &&
+          data.session.sessionType === 'PRINT_QUOTE' &&
+          !data.session.convertedOrderId
+        ) {
+          this.activeCalculationSessionId = sessionId;
         }
         // 1. Map to Result
         const result = this.estimator.mapSessionToQuoteResult(data);
@@ -755,8 +767,21 @@ export class CalculatorPageComponent
   }
 
   onNewQuote() {
+    this.resetQuoteState();
+    this.mode.set('easy');
+    this.router.navigate(['..', 'basic'], {
+      relativeTo: this.route,
+      queryParams: { session: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+  }
+
+  private resetQuoteState(): void {
+    this.sessionLoadSubscription?.unsubscribe();
     this.quoteStateVersion += 1;
     this.pendingSessionRestore = null;
+    this.restoreDraftWhenViewReady = false;
     this.step.set('upload');
     this.result.set(null);
     this.requiresRecalculation.set(false);
@@ -767,7 +792,9 @@ export class CalculatorPageComponent
     this.cadSessionLocked.set(false);
     this.orderSuccess.set(false);
     this.activeCalculationSessionId = null;
-    this.switchMode('easy'); // Reset to default and sync URL
+    this.estimator.setPendingCalculatorDraft(null);
+    this.clearQuoteErrorState();
+    this.warningMessage.set(null);
   }
 
   private currentRequest: QuoteRequest | null = null;
@@ -785,9 +812,17 @@ export class CalculatorPageComponent
     diffByFileName: Record<string, { differences: string[] }>,
   ) {
     this.itemSettingsDiffByFileName.set(diffByFileName || {});
-    if (this.uploadForm?.items().length === 0) {
-      this.activeCalculationSessionId = null;
-    }
+  }
+
+  onAllFilesRemoved(): void {
+    if (this.cadSessionLocked()) return;
+    this.resetQuoteState();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { session: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   onConsult() {

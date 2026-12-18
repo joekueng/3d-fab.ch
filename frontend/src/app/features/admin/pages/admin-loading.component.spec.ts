@@ -87,6 +87,48 @@ describe('Admin asynchronous loading', () => {
     expect(fixture.componentInstance.loading).toBeFalse();
   });
 
+  it('shows materials per article in the session detail', async () => {
+    const session = {
+      id: 'session-1',
+      status: 'ACTIVE',
+      materialCode: 'PETG',
+      createdAt: '2026-12-17T14:00:00Z',
+      expiresAt: '2027-03-17T14:00:00Z',
+    };
+    const fixture = setup(AdminSessionsComponent, [
+      {
+        provide: AdminOperationsService,
+        useValue: {
+          getSessions: () => of([session]),
+          getSessionStatistics: () => of(null),
+          getSessionDetail: () => of({
+            session,
+            items: [
+              { id: '1', originalFilename: 'first.stl', materialCode: 'PLA' },
+              { id: '2', originalFilename: 'second.stl', materialCode: 'PETG' },
+            ],
+          }),
+        },
+      },
+    ]);
+    await fixture.whenStable();
+    const table: HTMLTableElement =
+      fixture.nativeElement.querySelector('.sessions-table');
+    const headings = Array.from(table.tHead!.rows[0].cells).map((cell) =>
+      cell.textContent?.trim(),
+    );
+    expect(headings).not.toContain('Materiale');
+
+    fixture.componentInstance.toggleSessionDetail(session);
+    fixture.changeDetectorRef.markForCheck();
+    await fixture.whenStable();
+
+    const detail: HTMLTableCellElement = table.querySelector('.detail-cell')!;
+    expect(detail.colSpan).toBe(table.tHead!.rows[0].cells.length);
+    expect(detail.querySelector('.detail-table')?.textContent).toContain('PLA');
+    expect(detail.querySelector('.detail-table')?.textContent).toContain('PETG');
+  });
+
   it('retries session statistics independently of the list after a failure', async () => {
     const firstStatistics = new Subject<AdminSessionStatistics>();
     const retryStatistics = new Subject<AdminSessionStatistics>();
