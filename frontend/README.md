@@ -227,6 +227,16 @@ session ID from the server response. Starting a new quote or removing the last
 model from a calculator quote clears the current session and URL. Ordered and
 CAD sessions retain their existing restrictions.
 
+Switching between basic and advanced for the same quote reuses the active
+calculator component and its files, preview and result. The route mode changes
+the available controls. Recalculation compares the effective per-file print
+settings, including presets, so switching to advanced with identical settings
+does not invalidate the quote. The calculator routes opt into this behavior
+through the [Angular route reuse strategy](https://angular.dev/api/router/BaseRouteReuseStrategy)
+(`@angular/router` 22.2.3, verified against the installed declarations and router
+tests on 2026-12-18; `node scripts/check-external-packages.mjs` passed all 46
+metadata checks).
+
 ### Model uploads and previews
 
 The calculator accepts STL, 3MF, OBJ and STEP/STP files up to the existing 200 MB upload

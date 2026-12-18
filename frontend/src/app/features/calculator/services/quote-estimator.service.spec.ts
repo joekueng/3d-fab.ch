@@ -126,6 +126,38 @@ describe('QuoteEstimatorService', () => {
     });
   }
 
+  it('sends the same verified TPU 85A nozzle and layer in quick mode', async () => {
+    const subscription = service
+      .calculate({
+        mode: 'easy',
+        material: 'TPU 85A',
+        quality: 'standard',
+        nozzleDiameter: 0.8,
+        layerHeight: 0.24,
+        items: [{ file: new File(['mesh'], 'flexible.stl'), quantity: 1 }],
+      })
+      .subscribe();
+    await Promise.resolve();
+    await Promise.resolve();
+    httpTesting
+      .expectOne(`${environment.apiUrl}/api/quote-sessions`)
+      .flush({ id: 'tpu-session', calculationId: 'permit' });
+    const upload = httpTesting.expectOne(
+      `${environment.apiUrl}/api/quote-sessions/tpu-session/line-items`,
+    );
+    const settings = JSON.parse(
+      await ((upload.request.body as FormData).get('settings') as Blob).text(),
+    );
+    expect(settings).toEqual(
+      jasmine.objectContaining({
+        material: 'TPU 85A',
+        nozzleDiameter: 0.8,
+        layerHeight: 0.24,
+      }),
+    );
+    subscription.unsubscribe();
+  });
+
   it('sends each OBJ unit with its original file and the calculation permit', async () => {
     const file = new File(['v 0 0 0'], 'inches.obj');
     const subscription = service

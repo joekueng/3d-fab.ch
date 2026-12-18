@@ -7,6 +7,7 @@ import {
   OnInit,
   inject,
   effect,
+  untracked,
   DestroyRef,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -230,16 +231,30 @@ export class UploadFormComponent implements OnInit {
       this.applySettingsLock(this.lockedSettings());
     });
 
+    let previousMode: 'easy' | 'advanced' | undefined;
     effect(() => {
-      if (this.mode() !== 'easy' || this.sameSettingsForAll()) {
-        return;
-      }
+      const mode = this.mode();
+      const modeChanged = previousMode !== undefined && previousMode !== mode;
+      previousMode = mode;
+      const synchronize =
+        mode === 'easy' && (!this.sameSettingsForAll() || modeChanged);
 
-      this.sameSettingsForAll.set(true);
-      this.form.get('syncAllItems')?.setValue(true, { emitEvent: false });
-      this.applyGlobalSettingsToAllItems();
-      this.emitPrintSettingsChange();
-      this.emitItemSettingsDiffChange();
+      if (!modeChanged && !synchronize) return;
+
+      untracked(() => {
+        if (synchronize) {
+          this.sameSettingsForAll.set(true);
+          this.form.get('syncAllItems')?.setValue(true, { emitEvent: false });
+          if (modeChanged) {
+            this.applyEasyPresetFromQuality(
+              String(this.form.get('quality')?.value || 'standard'),
+            );
+          }
+          this.applyGlobalSettingsToAllItems();
+        }
+        this.emitPrintSettingsChange();
+        this.emitItemSettingsDiffChange();
+      });
     });
 
     effect(() => {

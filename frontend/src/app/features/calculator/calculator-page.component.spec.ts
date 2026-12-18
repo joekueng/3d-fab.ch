@@ -420,48 +420,70 @@ describe('CalculatorPageComponent', () => {
     ]);
   });
 
-  it('stores the current draft before switching mode without a session', () => {
-    const { component, estimator, uploadForm } = createComponent();
-    const draftRequest = createDraftRequest();
-    uploadForm.getCurrentRequestDraft.and.returnValue(draftRequest);
-    (uploadForm.sameSettingsForAll as jasmine.Spy).and.returnValue(false);
-    (uploadForm.selectedFile as jasmine.Spy).and.returnValue(
-      draftRequest.items[0].file,
-    );
+  it('switches the calculator route without starting a calculation', () => {
+    const { component, estimator, router, route } = createComponent();
 
     component.switchMode('advanced');
 
-    expect(estimator.setPendingCalculatorDraft).toHaveBeenCalledWith({
-      request: draftRequest,
-      sameSettingsForAll: false,
-      selectedFileName: 'part-a.stl',
-      previewFiles: [],
+    expect(router.navigate).toHaveBeenCalledWith(['..', 'advanced'], {
+      relativeTo: route,
+      queryParamsHandling: 'preserve',
     });
+    expect(estimator.calculate).not.toHaveBeenCalled();
+    expect(estimator.setPendingCalculatorDraft).not.toHaveBeenCalled();
   });
 
-  it('stores files and previews before switching mode with a quote session', () => {
+  it('keeps a valid quote when only the calculator mode changes', () => {
     const { component, estimator, uploadForm } = createComponent(undefined, {
       session: 'session-1',
     });
     const draftRequest = createDraftRequest();
-    const previewFile = new File(['preview'], 'part-a-preview.stl', {
-      type: 'model/stl',
-    });
-    uploadForm.getCurrentRequestDraft.and.returnValue(draftRequest);
-    uploadForm.getPreviewFilesByIndex.and.returnValue([previewFile]);
-    (uploadForm.sameSettingsForAll as jasmine.Spy).and.returnValue(false);
-    (uploadForm.selectedFile as jasmine.Spy).and.returnValue(
-      draftRequest.items[0].file,
+    const result = createResult('session-1');
+    estimator.calculate.and.returnValue(of(result));
+    estimator.getQuoteSession.and.returnValue(
+      of({ session: { id: 'session-1' }, items: [] }),
     );
+    component.onCalculate(draftRequest);
 
     component.switchMode('advanced');
-
-    expect(estimator.setPendingCalculatorDraft).toHaveBeenCalledWith({
-      request: draftRequest,
-      sameSettingsForAll: false,
-      selectedFileName: 'part-a.stl',
-      previewFiles: [previewFile],
+    component.mode.set('advanced');
+    const quoteStateVersion = component['quoteStateVersion'];
+    const advancedDraft: QuoteRequest = { ...draftRequest, mode: 'advanced' };
+    uploadForm.getCurrentRequestDraft.and.returnValue(advancedDraft);
+    component.onUploadPrintSettingsChange({
+      mode: 'advanced',
+      material: 'PLA',
+      quality: 'standard',
+      nozzleDiameter: 0.4,
+      layerHeight: 0.2,
+      infillDensity: 15,
+      infillPattern: 'grid',
+      supportEnabled: true,
     });
+
+    expect(estimator.calculate).toHaveBeenCalledTimes(1);
+    expect(component.result()).toEqual(result);
+    expect(component.requiresRecalculation()).toBeFalse();
+    expect(component['quoteStateVersion']).toBe(quoteStateVersion);
+
+    uploadForm.getCurrentRequestDraft.and.returnValue({
+      ...advancedDraft,
+      items: advancedDraft.items.map((item) => ({
+        ...item,
+        layerHeight: 0.16,
+      })),
+    });
+    component.onUploadPrintSettingsChange({
+      mode: 'advanced',
+      material: 'PLA',
+      quality: 'standard',
+      nozzleDiameter: 0.4,
+      layerHeight: 0.16,
+      infillDensity: 15,
+      infillPattern: 'grid',
+      supportEnabled: true,
+    });
+    expect(component.requiresRecalculation()).toBeTrue();
   });
 
   it('restores a pending draft after view init when there is no session', () => {

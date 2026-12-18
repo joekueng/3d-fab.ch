@@ -20,6 +20,7 @@ export const CALCULATOR_ROUTES: Routes = [
     component: CalculatorPageComponent,
     data: {
       mode: 'easy',
+      reuseCalculatorMode: true,
       seoTitleKey: 'SEO.ROUTES.CALCULATOR.BASIC.TITLE',
       seoDescriptionKey: 'SEO.ROUTES.CALCULATOR.BASIC.DESCRIPTION',
     },
@@ -29,6 +30,7 @@ export const CALCULATOR_ROUTES: Routes = [
     component: CalculatorPageComponent,
     data: {
       mode: 'advanced',
+      reuseCalculatorMode: true,
       seoTitleKey: 'SEO.ROUTES.CALCULATOR.ADVANCED.TITLE',
       seoDescriptionKey: 'SEO.ROUTES.CALCULATOR.ADVANCED.DESCRIPTION',
     },

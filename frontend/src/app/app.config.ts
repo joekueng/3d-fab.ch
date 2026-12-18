@@ -11,8 +11,10 @@ import {
   withInMemoryScrolling,
   withViewTransitions,
   Router,
+  RouteReuseStrategy,
 } from '@angular/router';
 import { routes } from './app.routes';
+import { CalculatorRouteReuseStrategy } from './features/calculator/calculator-route-reuse.strategy';
 import {
   provideHttpClient,
   withFetch,
@@ -49,6 +51,7 @@ export const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
       }),
     ),
+    { provide: RouteReuseStrategy, useClass: CalculatorRouteReuseStrategy },
     provideHttpClient(
       withFetch(),
       withInterceptors([serverOriginInterceptor, adminAuthInterceptor]),

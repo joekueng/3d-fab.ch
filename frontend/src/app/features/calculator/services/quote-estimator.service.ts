@@ -814,9 +814,15 @@ export class QuoteEstimatorService {
     const normalizedQuality = normalizeQualityValue(
       item.quality || request.quality,
     );
+    const material = String(item.material || request.material || 'PLA');
     const easyPreset =
       request.mode === 'easy'
-        ? easyModePresetForQuality(normalizedQuality)
+        ? easyModePresetForQuality(
+            normalizedQuality,
+            false,
+            material,
+            item.nozzleDiameter ?? request.nozzleDiameter,
+          )
         : null;
 
     return {
@@ -824,7 +830,7 @@ export class QuoteEstimatorService {
       modelUnit: item.modelUnit ?? 'mm',
       complexityMode: request.mode === 'easy' ? 'BASIC' : 'ADVANCED',
       quantity: this.normalizeQuantity(item.quantity),
-      material: String(item.material || request.material || 'PLA'),
+      material,
       color: item.color || '#FFFFFF',
       filamentVariantId: item.filamentVariantId,
       quality: easyPreset ? easyPreset.quality : normalizedQuality,

@@ -459,6 +459,26 @@ describe('UploadFormComponent', () => {
     );
   });
 
+  it('preserves resolved quick settings when opening advanced controls', () => {
+    component.setFiles([new File(['mesh'], 'part.stl')]);
+    for (const material of ['PLA', 'PA', 'TPU 85A']) {
+      for (const quality of ['draft', 'standard', 'extra_fine']) {
+        fixture.componentRef.setInput('mode', 'easy');
+        fixture.detectChanges();
+        component.form.get('material')!.setValue(material);
+        component.form.get('quality')!.setValue(quality);
+        const quickDraft = component.getCurrentRequestDraft();
+
+        fixture.componentRef.setInput('mode', 'advanced');
+        fixture.detectChanges();
+
+        expect(component.getCurrentRequestDraft())
+          .withContext(`${material} ${quality}`)
+          .toEqual({ ...quickDraft, mode: 'advanced' });
+      }
+    }
+  });
+
   it('excludes the 0.2 mm nozzle for non-technical PLA-CF without restricting ordinary PLA', () => {
     fixture.componentRef.setInput('mode', 'advanced');
     fixture.detectChanges();

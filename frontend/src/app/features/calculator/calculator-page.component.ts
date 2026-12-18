@@ -291,9 +291,7 @@ export class CalculatorPageComponent
     this.applyPendingSessionRestoreIfNeeded();
 
     if (this.currentSessionId()) {
-      // Restore the in-memory files immediately when switching between the
-      // basic and advanced routes. The server refresh may replace this state
-      // afterwards, but the file cards and 3D preview never disappear.
+      // Restore the in-memory files immediately when returning to a quote.
       this.restorePendingDraftFallback(false);
       return;
     }
@@ -803,9 +801,11 @@ export class CalculatorPageComponent
     void _;
     if (this.isRestoringQuoteState) return;
     if (!this.result()) return;
-    this.quoteStateVersion += 1;
-    this.pendingSessionRestore = null;
     this.refreshRecalculationRequirement();
+    if (this.requiresRecalculation()) {
+      this.quoteStateVersion += 1;
+      this.pendingSessionRestore = null;
+    }
   }
 
   onItemSettingsDiffChange(
@@ -1062,18 +1062,14 @@ export class CalculatorPageComponent
   }
 
   switchMode(nextMode: 'easy' | 'advanced'): void {
-    if (this.cadSessionLocked()) return;
+    if (this.cadSessionLocked() || this.loading()) return;
 
     const targetPath = nextMode === 'easy' ? 'basic' : 'advanced';
     const currentPath = this.route.snapshot?.routeConfig?.path;
 
-    this.mode.set(nextMode);
-
     if (currentPath === targetPath) {
       return;
     }
-
-    this.persistPendingDraft();
 
     this.router.navigate(['..', targetPath], {
       relativeTo: this.route,
@@ -1162,7 +1158,10 @@ export class CalculatorPageComponent
             payload.items[preview.index]?.modelUnit ?? 'mm',
           );
         });
-        this.uploadForm.patchSettings(payload.session);
+        this.uploadForm.patchSettings({
+          ...payload.session,
+          quality: payload.items.at(-1)?.quality ?? payload.session.quality,
+        });
       }
 
       payload.items.forEach((item, index) => {
@@ -1504,7 +1503,6 @@ export class CalculatorPageComponent
     return [
       item.fileName,
       item.modelUnit ?? 'mm',
-      settings.mode,
       settings.material,
       settings.quality,
       settings.nozzleDiameter.toFixed(4),

@@ -54,7 +54,7 @@
           <div
             class="mode-option"
             [class.active]="mode() === 'easy'"
-            [class.disabled]="cadSessionLocked()"
+            [class.disabled]="cadSessionLocked() || loading()"
             (click)="switchMode('easy')"
           >
             {{ "CALC.MODE_EASY" | translate }}
@@ -62,7 +62,7 @@
           <div
             class="mode-option"
             [class.active]="mode() === 'advanced'"
-            [class.disabled]="cadSessionLocked()"
+            [class.disabled]="cadSessionLocked() || loading()"
             (click)="switchMode('advanced')"
           >
             {{ "CALC.MODE_ADVANCED" | translate }}

@@ -65,6 +65,22 @@ test('CALC-002: a real model produces a quote and a resumable session', async ({
   await expect(page.locator('app-quote-result app-price-breakdown')).toContainText('CHF');
   await expect(page.locator('app-session-email')).toBeVisible();
 
+  // Revealing advanced controls must retain the calculated quote and session.
+  const price = await page.locator('app-quote-result app-price-breakdown').innerText();
+  const calculationRequests: string[] = [];
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (request.method() === 'POST' && (path === '/api/quote-sessions' || /\/api\/quote-sessions\/[^/]+\/line-items$/.test(path)))
+      calculationRequests.push(path);
+  });
+  await page.locator('.mode-option').last().click();
+  await expect(page).toHaveURL(/\/it\/calculator\/advanced\?session=/);
+  expect(new URL(page.url()).searchParams.get('session')).toBe(sessionId);
+  await expect(page.locator('app-print-settings')).toBeVisible();
+  await expect(page.locator('app-quote-result app-price-breakdown')).toHaveText(price);
+  await expect(page.locator('app-quote-result .actions-right app-button button')).toBeEnabled();
+  expect(calculationRequests).toEqual([]);
+
   await page.locator('app-session-email .session-links app-button').first().click();
   await expect(page.getByRole('status').filter({ hasText: 'Link copiato.' })).toBeVisible();
   const link = await page.evaluate(() => navigator.clipboard.readText());
